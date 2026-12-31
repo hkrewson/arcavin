@@ -4,7 +4,7 @@ The [workflow](../.github/workflows/ci.yml) runs on GitHub-hosted Linux x64 runn
 
 | Event | Checks | GHCR publication |
 | --- | --- | --- |
-| Branch push or pull request | Code quality, browser tests and security | No |
+| Branch push (except `dependabot/**`) or pull request | Code quality, browser tests and security | No |
 | Monday at 07:17 UTC on the default branch | All checks plus production images, recovery rehearsal and integration suites | No |
 | Manual **Run workflow** | Same full run | No |
 | Push a version tag such as `v0.1.0-alpha.88` or `v1.0.0` | Same full run with tag validation | Only after the required jobs pass |

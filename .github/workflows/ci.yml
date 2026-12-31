@@ -2,7 +2,7 @@ name: Arcavin CI
 
 on:
   push:
-    branches: ['**']
+    branches-ignore: ['dependabot/**']
     tags: ['v*']
   pull_request:
   schedule:
