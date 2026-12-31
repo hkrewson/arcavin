@@ -27,6 +27,223 @@ dependencies = [
 ]
 
 [[package]]
+name = "arcavin-admin"
+version = "0.1.0"
+dependencies = [
+ "arcavin-metadata",
+ "sqlx",
+ "tokio",
+]
+
+[[package]]
+name = "arcavin-agent"
+version = "0.1.0"
+dependencies = [
+ "arcavin-agent-protocol",
+ "arcavin-connectors",
+ "reqwest",
+ "rustls",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "arcavin-agent-gateway"
+version = "0.1.0"
+dependencies = [
+ "arcavin-agents",
+ "arcavin-api",
+ "axum",
+ "hyper",
+ "hyper-util",
+ "rustls",
+ "rustls-pemfile",
+ "sqlx",
+ "tokio",
+ "tokio-rustls",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "arcavin-agent-protocol"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "serde",
+ "serde_json",
+ "sha2",
+ "utoipa",
+ "uuid",
+]
+
+[[package]]
+name = "arcavin-agents"
+version = "0.1.0"
+dependencies = [
+ "arcavin-agent-protocol",
+ "arcavin-domain",
+ "arcavin-metadata",
+ "arcavin-policy",
+ "chrono",
+ "getrandom 0.4.4",
+ "serde",
+ "serde_json",
+ "sha2",
+ "sqlx",
+ "utoipa",
+ "uuid",
+]
+
+[[package]]
+name = "arcavin-api"
+version = "0.1.0"
+dependencies = [
+ "arcavin-agent-protocol",
+ "arcavin-agents",
+ "arcavin-domain",
+ "arcavin-managed",
+ "arcavin-metadata",
+ "arcavin-policy",
+ "axum",
+ "chrono",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "tokio",
+ "tower",
+ "utoipa",
+ "uuid",
+]
+
+[[package]]
+name = "arcavin-connectors"
+version = "0.1.0"
+dependencies = [
+ "arcavin-agent-protocol",
+ "chrono",
+ "futures-util",
+ "serde",
+ "serde_json",
+ "sha2",
+ "sqlx",
+ "tokio",
+ "uuid",
+]
+
+[[package]]
+name = "arcavin-domain"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "utoipa",
+ "uuid",
+]
+
+[[package]]
+name = "arcavin-formula"
+version = "0.1.0"
+dependencies = [
+ "num-bigint",
+ "num-rational",
+ "num-traits",
+ "serde",
+ "uuid",
+]
+
+[[package]]
+name = "arcavin-managed"
+version = "0.1.0"
+dependencies = [
+ "arcavin-agent-protocol",
+ "arcavin-agents",
+ "arcavin-domain",
+ "arcavin-formula",
+ "arcavin-metadata",
+ "arcavin-policy",
+ "base64 0.22.1",
+ "chrono",
+ "serde",
+ "serde_json",
+ "sha2",
+ "sqlx",
+ "tokio",
+ "unicode-normalization",
+ "utoipa",
+ "uuid",
+]
+
+[[package]]
+name = "arcavin-mcp"
+version = "0.1.0"
+dependencies = [
+ "reqwest",
+ "serde_json",
+ "tokio",
+ "uuid",
+]
+
+[[package]]
+name = "arcavin-metadata"
+version = "0.1.0"
+dependencies = [
+ "arcavin-domain",
+ "arcavin-policy",
+ "argon2",
+ "chrono",
+ "getrandom 0.4.4",
+ "serde",
+ "serde_json",
+ "sha2",
+ "sqlx",
+ "tokio",
+ "utoipa",
+ "uuid",
+]
+
+[[package]]
+name = "arcavin-policy"
+version = "0.1.0"
+dependencies = [
+ "arcavin-domain",
+]
+
+[[package]]
+name = "arcavin-server"
+version = "0.1.0"
+dependencies = [
+ "arcavin-api",
+ "axum",
+ "sqlx",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "arcavin-worker"
+version = "0.1.0"
+dependencies = [
+ "arcavin-managed",
+ "arcavin-metadata",
+ "hex",
+ "reqwest",
+ "ring",
+ "rustls",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "uuid",
+]
+
+[[package]]
 name = "argon2"
 version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1553,223 +1770,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
-name = "arcavin-admin"
-version = "0.1.0"
-dependencies = [
- "arcavin-metadata",
- "sqlx",
- "tokio",
-]
-
-[[package]]
-name = "arcavin-agent"
-version = "0.1.0"
-dependencies = [
- "reqwest",
- "rustls",
- "arcavin-agent-protocol",
- "arcavin-connectors",
- "serde",
- "serde_json",
- "sha2",
- "tokio",
- "tracing",
- "tracing-subscriber",
-]
-
-[[package]]
-name = "arcavin-agent-gateway"
-version = "0.1.0"
-dependencies = [
- "axum",
- "hyper",
- "hyper-util",
- "rustls",
- "rustls-pemfile",
- "arcavin-agents",
- "arcavin-api",
- "sqlx",
- "tokio",
- "tokio-rustls",
- "tracing",
- "tracing-subscriber",
-]
-
-[[package]]
-name = "arcavin-agent-protocol"
-version = "0.1.0"
-dependencies = [
- "chrono",
- "serde",
- "serde_json",
- "sha2",
- "utoipa",
- "uuid",
-]
-
-[[package]]
-name = "arcavin-agents"
-version = "0.1.0"
-dependencies = [
- "chrono",
- "getrandom 0.4.4",
- "arcavin-agent-protocol",
- "arcavin-domain",
- "arcavin-metadata",
- "arcavin-policy",
- "serde",
- "serde_json",
- "sha2",
- "sqlx",
- "utoipa",
- "uuid",
-]
-
-[[package]]
-name = "arcavin-api"
-version = "0.1.0"
-dependencies = [
- "axum",
- "chrono",
- "arcavin-agent-protocol",
- "arcavin-agents",
- "arcavin-domain",
- "arcavin-managed",
- "arcavin-metadata",
- "arcavin-policy",
- "serde",
- "serde_json",
- "sqlx",
- "tokio",
- "tower",
- "utoipa",
- "uuid",
-]
-
-[[package]]
-name = "arcavin-connectors"
-version = "0.1.0"
-dependencies = [
- "chrono",
- "futures-util",
- "arcavin-agent-protocol",
- "serde",
- "serde_json",
- "sha2",
- "sqlx",
- "tokio",
- "uuid",
-]
-
-[[package]]
-name = "arcavin-domain"
-version = "0.1.0"
-dependencies = [
- "serde",
- "utoipa",
- "uuid",
-]
-
-[[package]]
-name = "arcavin-formula"
-version = "0.1.0"
-dependencies = [
- "num-bigint",
- "num-rational",
- "num-traits",
- "serde",
- "uuid",
-]
-
-[[package]]
-name = "arcavin-managed"
-version = "0.1.0"
-dependencies = [
- "base64 0.22.1",
- "chrono",
- "arcavin-agent-protocol",
- "arcavin-agents",
- "arcavin-domain",
- "arcavin-formula",
- "arcavin-metadata",
- "arcavin-policy",
- "serde",
- "serde_json",
- "sha2",
- "sqlx",
- "tokio",
- "unicode-normalization",
- "utoipa",
- "uuid",
-]
-
-[[package]]
-name = "arcavin-mcp"
-version = "0.1.0"
-dependencies = [
- "reqwest",
- "serde_json",
- "tokio",
- "uuid",
-]
-
-[[package]]
-name = "arcavin-metadata"
-version = "0.1.0"
-dependencies = [
- "argon2",
- "chrono",
- "getrandom 0.4.4",
- "arcavin-domain",
- "arcavin-policy",
- "serde",
- "serde_json",
- "sha2",
- "sqlx",
- "tokio",
- "utoipa",
- "uuid",
-]
-
-[[package]]
-name = "arcavin-policy"
-version = "0.1.0"
-dependencies = [
- "arcavin-domain",
-]
-
-[[package]]
-name = "arcavin-server"
-version = "0.1.0"
-dependencies = [
- "axum",
- "arcavin-api",
- "sqlx",
- "tokio",
- "tracing",
- "tracing-subscriber",
-]
-
-[[package]]
-name = "arcavin-worker"
-version = "0.1.0"
-dependencies = [
- "hex",
- "reqwest",
- "ring",
- "rustls",
- "arcavin-managed",
- "arcavin-metadata",
- "serde",
- "serde_json",
- "sqlx",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "uuid",
-]
-
-[[package]]
 name = "ryu"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2535,9 +2535,9 @@ dependencies = [
 
 [[package]]
 name = "uuid"
-version = "1.29.3"
+version = "1.30.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
+checksum = "22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
 dependencies = [
  "getrandom 0.4.4",
  "js-sys",
