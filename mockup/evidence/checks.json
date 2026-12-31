@@ -1,0 +1,63 @@
+{
+  "checks": [
+    "initial calculated cost",
+    "cost change recalculates",
+    "rename preserves stable reference",
+    "variable change recalculates",
+    "invalid draft preserves active value",
+    "invalid reference feedback",
+    "division by zero rejected",
+    "empty state recovery",
+    "source owned fields disabled",
+    "outage preserves stale snapshot",
+    "loading state",
+    "retry success",
+    "automation dry run",
+    "visual logical relationship creation",
+    "logical link enforcement visible",
+    "table occurrence added",
+    "self relationship via occurrence",
+    "many-to-many junction requirement",
+    "Data mobile document no overflow",
+    "Relationships mobile document no overflow",
+    "Interfaces mobile document no overflow",
+    "Variables 2 mobile document no overflow",
+    "Automations mobile document no overflow",
+    "Connections mobile document no overflow",
+    "Data integrity mobile document no overflow",
+    "keyboard focus sampled: {\"tag\":\"BUTTON\",\"outline\":\"solid\"}",
+    "reduced motion media",
+    "no JavaScript runtime errors"
+  ],
+  "a11y": [
+    {
+      "page": "Data",
+      "violations": []
+    },
+    {
+      "page": "Relationships",
+      "violations": []
+    },
+    {
+      "page": "Interfaces",
+      "violations": []
+    },
+    {
+      "page": "Variables 2",
+      "violations": []
+    },
+    {
+      "page": "Automations",
+      "violations": []
+    },
+    {
+      "page": "Connections",
+      "violations": []
+    },
+    {
+      "page": "Data integrity",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,69 @@
+{
+  "contract": "../../design-contract.md \u2014 P1-09 live Studio relationships",
+  "targetViewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Real-browser graph scans at both target viewports and the mobile related-record panel report zero WCAG 2 A/AA and 2.1 AA axe violations. Keyboard focus and reduced-motion preferences checked. This supplements manual review, not a complete accessibility certification."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Inspected desktop and mobile graph and related-record captures. Toolbar/navigation wrap; inspector and editor stack; diagram scroll stays contained; no document overflow."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Held the graph response and observed Loading relationships before releasing it. Existing table loading regressions pass."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "An empty real graph offers Add table occurrence; an unlinked relationship offers contextual creation/linking. New mirrors explain the first snapshot."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "A changed table version invalidates a reviewed native relationship; Studio reports conflict and requires a fresh review before apply. Network interruption exposes reload."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Failed graph refresh retains the last authorized graph with an explicit stale notice; successful reload returns connected status. Captured interrupted.png."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Real commands persist occurrences, native/platform relationships, contextual children and associations. Source discovery creates a mirror; a worker publishes its first snapshot and Studio displays the imported row and run history."
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "Reader can explore permitted relationships without authoring controls. Revoking child access removes related content. Backend integration checks enforce scope ceilings and source ownership."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "graph-desktop.png",
+      "observation": "Two occurrence nodes, native/platform relationship list, explicit endpoint inspector and contained diagram."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "graph-mobile.png",
+      "observation": "Wrapped navigation/actions, scrollable diagram, stacked relationship list and inspector."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "related-desktop.png",
+      "observation": "Parent grid with record editor and related child, contextual actions and successful link notice."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "related-mobile.png",
+      "observation": "Stacked record and related panels with labelled controls and no document overflow."
+    }
+  ],
+  "verification": {
+    "date": "2026-12-17",
+    "frontend": "Contract generation check, TypeScript and production build passed; 28 existing browser regressions passed.",
+    "integration": "Real isolated Studio browser workflows passed, including repeated native association edits, stale reviews, permission revocation and live mirror publication; 279 API assertions, 23 authenticated transport assertions and TLS rejection checks passed.",
+    "scope": "No Rust service changes or database migrations. Homelab deployment hardening and clean-target backup/restore remain outstanding."
+  }
+}

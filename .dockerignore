@@ -1,0 +1,14 @@
+.git
+node_modules
+target
+apps/web/dist
+mockup
+.env
+.env.*
+
+.local
+
+*.arcavin
+*.key
+*.pem
+*.dump

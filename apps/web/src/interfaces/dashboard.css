@@ -1,0 +1,105 @@
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-block: 0 16px;
+}
+.dashboard-tile {
+  min-width: 0;
+  container-type: inline-size;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  overflow-wrap: anywhere;
+}
+.dashboard-tile[data-wide="true"] {
+  grid-column: 1/-1;
+}
+.dashboard-tile .report-chart {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.dashboard-tile .report-chart figure {
+  margin: 0;
+  border: 0;
+}
+.dashboard-tile > p {
+  padding-inline: 16px;
+}
+.dashboard-control {
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.dashboard-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.dashboard-actions label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dashboard-picker h3 {
+  margin: 0;
+}
+@container preview (max-width:720px) {
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Keep the inspector's intrinsic sizing independent of the preview. */
+.pb-editor.dashboard-picker,
+.dashboard-control,
+.dashboard-control > label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.dashboard-control > label {
+  gap: 6px;
+}
+.dashboard-picker {
+  contain: inline-size;
+}
+.linked-filters {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.linked-filters :is(div, form, label) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.linked-filters :is(input, select, button) {
+  max-width: 100%;
+  min-width: 0;
+}
+.linked-filters .linked-chip {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+}
+.dashboard-tile .filter-note {
+  display: block;
+  padding: 8px 16px;
+}
+.dashboard-export {
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+.dashboard-export small[role="status"] {
+  flex-basis: 100%;
+}

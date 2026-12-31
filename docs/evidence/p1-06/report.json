@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-17",
+  "milestone": "P1-06",
+  "rust": "20 tests passed; strict Clippy and rustfmt passed.",
+  "contracts": "Rust-generated OpenAPI/TypeScript drift check, TypeScript checks and production React build passed.",
+  "browser": "28 existing browser regression tests passed. No new Studio surface is claimed.",
+  "integration": "147 API assertions and 23 transport assertions passed in the recorded run, plus TLS rejection checks. Polling timing can change API assertion totals. See integration.json for covered behaviors.",
+  "development": "Local agent and dedicated mTLS gateway are running. Synthetic PostgreSQL inventory discovery and both fixture rows were read through the agent. A read after managed-database outage/recovery also succeeded.",
+  "recovery": "Compose smoke and database outage/recovery passed. Docker disk exhaustion during verification was resolved by clearing only Arcavin build artifacts and reducing debug profiles. PostgreSQL recovered without resetting data volumes; temporary test databases were cleaned up.",
+  "boundaries": [
+    "Read-only PostgreSQL connectivity via API/CLI, not synchronization or remote writes.",
+    "UUID primary-key paging; per-request snapshots are not a consistent multi-page snapshot.",
+    "TLS trust and hostname verification exercised; source fixture uses explicitly opted-in plaintext.",
+    "Certificate issuance/renewal remains operator-managed; generated local certificates are development-only.",
+    "Local multi-container verification, not a physical multi-host deployment test.",
+    "CI workflow updated; no hosted CI run claimed."
+  ]
+}

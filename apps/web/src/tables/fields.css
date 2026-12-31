@@ -1,0 +1,423 @@
+.field-host {
+  display: contents;
+}
+.app .field-host button,
+.app .fd .fd-accent,
+.app .fd-bulk button,
+.app .fd-row [aria-pressed="true"],
+.app .fd-picker [aria-pressed="true"] {
+  color: var(--accent);
+}
+.vm .fd-new {
+  order: 5;
+  margin-left: auto;
+}
+.fd,
+.field-dialog.fd-editor {
+  width: min(460px, calc(100vw - 20px));
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--panel-radius);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  max-height: calc(100dvh - 22px);
+  padding: 0;
+  font-size: var(--body);
+}
+.fd::backdrop {
+  background: var(--scrim);
+}
+.fd.fd-switch {
+  inset: auto;
+  margin: 0;
+  width: min(410px, calc(100vw - 16px));
+}
+.fd.fd-switch::backdrop {
+  background: transparent;
+}
+.fd.fd-manager {
+  width: min(925px, 96vw);
+}
+.fd > div {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 26px);
+}
+.fd header,
+.fd footer,
+.fd-search,
+.fd-bulk,
+.fd-row,
+.fd-row label,
+.fd-options > div,
+.fd-advanced,
+.fd-check,
+.fd button,
+.fd-type button,
+.fd-cols span,
+.fd-type,
+.fd-options button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fd header,
+.fd footer {
+  justify-content: space-between;
+}
+.fd header h2 {
+  margin: 0;
+  font-size: var(--heading, 18px);
+}
+.fd header {
+  margin-bottom: 12px;
+}
+.fd footer {
+  margin: 7px 0;
+}
+.fd small,
+.fd-list > p,
+.fd-picker small,
+.fd-row > svg,
+.fd-cols,
+.app .fd-row button,
+.app .field-info {
+  color: var(--muted);
+}
+.fd svg,
+.field-info {
+  flex: none;
+}
+.fd-search input {
+  flex: 1;
+  min-width: 0;
+}
+.fd-search select {
+  width: 150px;
+}
+.fd-search button,
+.fd-bulk button {
+  white-space: nowrap;
+}
+.fd-bulk {
+  justify-content: flex-end;
+  margin: 5px 0;
+}
+.fd-bulk small {
+  margin-right: auto;
+}
+.fd-list {
+  overflow: auto;
+  min-height: 0;
+  max-height: min(44dvh, 380px);
+  border-block: 1px solid var(--line);
+}
+.fd-list .fd-row {
+  min-height: 41px;
+  padding: 2px;
+  gap: 5px;
+}
+.fd-row:hover {
+  background: var(--hover);
+}
+.app .fd .fd-row label {
+  flex: 1;
+  cursor: pointer;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-weight: 400;
+  font-size: var(--body);
+}
+.fd-row label span:last-child,
+.fd-cols strong,
+.fd-cols span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fd .fd-row input[type="checkbox"],
+.fd-editor .fd-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  min-height: 16px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--accent);
+}
+.fd-row > select {
+  padding: 0;
+  width: 23px;
+  min-width: 23px;
+  appearance: none;
+  border: none;
+  color: transparent;
+  cursor: grab;
+  background: radial-gradient(circle, var(--muted) 1.25px, transparent 1.45px)
+    center/6px 6px content-box;
+  height: 18px;
+  min-height: 18px;
+  padding-inline: 5.5px;
+}
+.fd-row > select option {
+  color: var(--ink);
+  background: var(--surface);
+}
+.app .fd-row button,
+.app button.field-info {
+  padding: 4px;
+  min-height: 30px;
+  min-width: 28px;
+  justify-content: center;
+}
+.app button.field-info {
+  font-size: 16px;
+  line-height: 1;
+}
+.app .studio-grid th > .field-info {
+  position: absolute;
+  right: 22px;
+  top: 9px;
+}
+.studio-grid th:has(.field-info) .column-name span:nth-child(2) {
+  padding-right: 21px;
+}
+.field-tip {
+  position: fixed;
+  z-index: 100;
+  width: max-content;
+  max-width: min(280px, 92vw);
+  font-weight: 400;
+  background: var(--ink);
+  color: var(--canvas);
+  font-size: var(--small);
+  border-radius: 5px;
+  padding: 9px 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.fd-mark {
+  min-width: 21px;
+  flex: none;
+  text-align: center;
+  color: var(--accent);
+  font-weight: 600;
+}
+.fd-manager .fd-list {
+  max-height: 60dvh;
+  margin: 15px 0;
+}
+.fd-entry {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+.fd .fd-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 1.45fr 1.1fr 0.85fr 1fr 18px;
+  gap: 10px;
+  text-align: left;
+  align-items: center;
+  width: 100%;
+  padding: 10px;
+  min-height: 46px;
+}
+.fd-list > .fd-cols {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--canvas);
+  font-size: var(--small);
+}
+.fd-entry .field-info {
+  position: absolute;
+  left: calc(30% - 34px);
+  top: 7px;
+}
+.fd-cols strong {
+  padding-right: 26px;
+  font-weight: 550;
+}
+.fd .fd-cols:disabled {
+  opacity: 1;
+}
+.fd-editor fieldset {
+  min-width: 0;
+}
+.fd-editor form > label {
+  display: block;
+}
+.fd-editor .fd-type {
+  align-items: stretch;
+  flex-direction: column;
+  margin-top: 8px;
+}
+.fd-type > button {
+  justify-content: flex-start;
+  border: 1px solid var(--line);
+  background: var(--canvas);
+}
+.fd-type > button svg {
+  margin-left: auto;
+}
+.fd-picker {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px;
+}
+.fd-picker > div {
+  max-height: 28dvh;
+  overflow: auto;
+}
+.fd-picker small {
+  display: block;
+  padding: 8px;
+  font-weight: 600;
+}
+.fd-picker button {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+}
+.fd-options > div {
+  margin: 5px 0;
+}
+.fd-options input {
+  min-width: 0;
+}
+.fd-options i,
+.fd-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: none;
+}
+.fd-dot {
+  margin-right: 5px;
+  width: 9px;
+  height: 9px;
+}
+.fd-editor form label.fd-check {
+  display: flex;
+}
+.fd-editor summary {
+  padding: 9px 0;
+  cursor: pointer;
+}
+.fd-advanced {
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.app .field-dialog .fd-danger {
+  color: var(--danger);
+}
+.fd-editor .field-actions {
+  position: sticky;
+  bottom: 0;
+  background: var(--surface);
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 680px) {
+  .fd.fd-switch {
+    margin: auto;
+    inset: 0;
+  }
+  .fd.fd-switch::backdrop {
+    background: var(--scrim);
+  }
+  .fd > div {
+    padding: 12px;
+  }
+  .fd .fd-cols {
+    grid-template-columns: 1fr 1fr 16px;
+    font-size: var(--small);
+    gap: 5px;
+    padding: 8px 4px;
+  }
+  .fd .fd-cols span:nth-child(n + 3) {
+    display: none;
+  }
+  .fd-entry .field-info {
+    left: calc(50% - 42px);
+  }
+  .fd-search {
+    flex-wrap: wrap;
+  }
+  .fd-search input {
+    flex-basis: 100%;
+  }
+  .fd-search select {
+    flex: 1;
+    width: 120px;
+    min-width: 110px;
+  }
+  .fd .fd-row {
+    gap: 2px;
+  }
+  .fd-row label {
+    gap: 5px;
+  }
+  .fd-row > select {
+    height: 32px;
+    cursor: pointer;
+  }
+  .fd-bulk {
+    gap: 1px;
+  }
+  .fd-bulk button {
+    padding: 5px;
+  }
+  .fd footer {
+    flex-wrap: wrap;
+  }
+  .fd-editor .field-actions {
+    position: static;
+  }
+}
+
+.app .fd header,
+.app .fd footer {
+  padding: 0;
+  border: 0;
+  gap: 8px;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.app .fd button.quiet,
+.app .fd-editor .fd-picker button.quiet,
+.app .fd-editor .fd-options button.quiet {
+  border: 0;
+  background: transparent;
+}
+.app .fd button.quiet:hover,
+.app .fd-editor .fd-picker button.quiet:hover,
+.app .fd-editor .fd-options button.quiet:hover {
+  background: var(--hover);
+}
+.app .fd .fd-cols {
+  justify-content: initial;
+  color: var(--ink);
+}
+.app .fd-list > .fd-cols {
+  color: var(--muted);
+}
+.app .fd > div > small {
+  margin-top: 6px;
+}
+.app .vm-bar .field-host button.quiet {
+  color: var(--accent);
+  font-weight: 600;
+}
+.fd-editor .fd-picker input {
+  margin-bottom: 5px;
+}
+.fd-editor .fd-editor-title {
+  font-size: var(--body);
+}

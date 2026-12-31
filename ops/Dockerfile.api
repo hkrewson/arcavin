@@ -1,0 +1,23 @@
+# syntax=docker/dockerfile:1
+FROM rust:1.100.1-bookworm@sha256:ee8a3230f0354f37138a93947f3e75893448215e160623e125340aa2da114b1d AS build
+WORKDIR /workspace
+COPY Cargo.toml Cargo.lock rust-toolchain.toml ./
+COPY crates ./crates
+COPY bins ./bins
+COPY contracts ./contracts
+RUN --mount=type=cache,target=/usr/local/cargo/registry \
+    --mount=type=cache,target=/workspace/target \
+    cargo build --locked --release -p arcavin-server -p arcavin-admin -p arcavin-worker -p arcavin-agent -p arcavin-agent-gateway -p arcavin-mcp && cp target/release/arcavin-mcp /arcavin-mcp && cp target/release/arcavin-server /arcavin-server && cp target/release/arcavin-admin /arcavin-admin && cp target/release/arcavin-worker /arcavin-worker && cp target/release/arcavin-agent /arcavin-agent && cp target/release/arcavin-agent-gateway /arcavin-agent-gateway
+
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends ca-certificates curl \
+    && rm -rf /var/lib/apt/lists/* && useradd --uid 10001 --no-create-home arcavin
+COPY --from=build /arcavin-server /usr/local/bin/arcavin-server
+COPY --from=build /arcavin-admin /usr/local/bin/arcavin-admin
+COPY --from=build /arcavin-worker /usr/local/bin/arcavin-worker
+COPY --from=build /arcavin-agent /usr/local/bin/arcavin-agent
+COPY --from=build /arcavin-agent-gateway /usr/local/bin/arcavin-agent-gateway
+COPY --from=build /arcavin-mcp /usr/local/bin/arcavin-mcp
+USER 10001:10001
+EXPOSE 8080
+ENTRYPOINT ["/usr/local/bin/arcavin-server"]

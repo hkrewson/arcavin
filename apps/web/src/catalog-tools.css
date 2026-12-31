@@ -1,0 +1,229 @@
+.app .work-nav .tn-actions,
+.header-menu {
+  position: fixed;
+  z-index: 40;
+  width: 205px;
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  padding: 5px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  box-shadow: 0 5px 18px #0002;
+}
+.header-actions {
+  position: relative;
+}
+.header-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  max-height: 50dvh;
+}
+.app .header-menu button,
+.app .work-nav .tn-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: none;
+  background: transparent;
+  font-size: var(--small);
+  color: var(--ink);
+  font-weight: 500;
+}
+.app .header-menu button:hover,
+.app .work-nav .tn-actions button:hover {
+  background: var(--selection);
+}
+.archive-action {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+.app .work-nav .tn-options > button[aria-label^="Add table"] {
+  font-size: 20px;
+}
+.app .folder-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 4px;
+  gap: 2px;
+}
+.app .folder-name input {
+  flex: 1;
+  width: 0;
+  min-width: 60px;
+  padding: 6px;
+}
+.app .work-nav .folder-name button {
+  width: 32px;
+  padding: 4px;
+  justify-content: center;
+}
+.app .table-context .rename-title,
+.app .table-info,
+.app .header-actions > button,
+.app .catalog-tool header button {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  padding: 4px;
+  letter-spacing: inherit;
+}
+.app .table-context .rename-title {
+  padding: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.app .table-context .table-info {
+  font-size: 17px;
+}
+.app .table-context .rename-title:hover,
+.app .table-info:hover {
+  color: var(--accent);
+}
+.app .catalog-tool {
+  width: min(480px, calc(100vw - 24px));
+  max-height: 90dvh;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  padding: 0;
+  background: var(--surface);
+  color: var(--ink);
+  margin: auto;
+}
+.catalog-tool::backdrop {
+  background: #07131077;
+}
+.catalog-tool form {
+  display: flex;
+  flex-direction: column;
+  max-height: 88dvh;
+}
+.catalog-tool header,
+.catalog-tool footer,
+.archive-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+}
+.catalog-tool header {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.app .catalog-tool header button {
+  font-size: 22px;
+  width: 36px;
+}
+.app .catalog-tool h2 {
+  font-size: 18px;
+  margin: 0;
+}
+.catalog-tool footer {
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+}
+.catalog-tool fieldset {
+  display: grid;
+  gap: 15px;
+  padding: 20px;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  overflow: auto;
+}
+.app .catalog-tool label {
+  display: block;
+  font-weight: 500;
+  font-size: var(--small);
+  overflow-wrap: anywhere;
+}
+.catalog-tool label :is(input:not([type="checkbox"]), select, textarea) {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  min-width: 0;
+}
+.catalog-tool :is(select, textarea, input:not([type="checkbox"])) {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font: inherit;
+  padding: 9px;
+}
+.catalog-tool p,
+.archive-row {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--small);
+  line-height: 1.5;
+}
+.catalog-tool form > p {
+  padding: 0 20px 14px;
+}
+.archive-row {
+  padding: 0;
+  flex-wrap: wrap;
+}
+.archive-row span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.csv-field {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  align-items: center;
+  font-size: var(--small);
+  overflow-wrap: anywhere;
+}
+@media (pointer: coarse) {
+  .app .header-menu button,
+  .app .work-nav .tn-actions button {
+    min-height: 44px;
+  }
+}
+.app .title-edit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.app .title-edit input {
+  font-size: 18px;
+  font-weight: 600;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.app .work-nav .tn-line > .tn-group {
+  gap: 5px;
+  padding-inline: 4px 0;
+}
+.app .table-context .table-options {
+  font-size: 17px;
+  line-height: 1;
+}
+.app .table-context .header-actions > button {
+  min-width: 36px;
+  min-height: 36px;
+}
+@media (max-width: 800px) {
+  .app .work-nav .tn-line .tn-options > button[aria-expanded] {
+    opacity: 1;
+  }
+  .app .table-context .header-actions > button,
+  .app .table-context .table-info {
+    min-width: 40px;
+    min-height: 44px;
+  }
+}

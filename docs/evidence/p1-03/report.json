@@ -1,0 +1,73 @@
+{
+  "contract": "../../design-contract.md — P1-03 managed table surface",
+  "targetViewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Keyboard field navigation and native labels verified in Playwright. WCAG 2 A/AA and 2.1 AA axe scans passed at both widths for the grid/editor; real browser scans also report zero violations. Focus styles remain visible; no animation is required. Not a comprehensive accessibility certification."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Rendered desktop and mobile screenshots inspected. Desktop keeps grid/editor side by side; mobile stacks them with horizontal scrolling contained inside the grid. Long table names wrap; no document overflow at either target width."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Held record response displays Loading table data and disables duplicate commands."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Real new table screenshot shows no records, with field/record creation guidance. Unsigned state asks for workspace access."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Browser tests preserve the decimal draft on revision conflict and retain the retry ID after an uncertain create result. Record reload and table reload provide explicit recovery."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Record-load failure shows a storage error and removes the previously loaded rows instead of presenting stale data as current. Database outage test confirms recovery."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Real React → Rust → PostgreSQL workflow created a table with five field types, created three records, edited an exact decimal and deleted a record after confirmation."
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "Real viewer sign-in shows read-only status and disabled record controls. API tests reject schema/write escalation, hidden tables and receipt replay after access revocation."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop.png",
+      "observation": "Real managed data, compact typed grid and contextual record form. Exact decimal value preserved in grid and input. Token never shown."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile.png",
+      "observation": "Top navigation wraps cleanly; toolbar actions fit; grid scroll stays inside its border; record form stacks below."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "empty.png",
+      "observation": "New physical managed table has no fields or records; controls offer the next action without mock records."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "read-only.png",
+      "observation": "Viewer sees managed values with read-only status and disabled inputs; schema, save and delete controls are absent."
+    }
+  ],
+  "verification": {
+    "date": "2026-12-17",
+    "rust": "11 tests passed; strict Clippy and rustfmt passed.",
+    "contracts": "Rust-generated OpenAPI and TypeScript checked for drift; TypeScript check and production build passed.",
+    "browser": "21 Playwright tests passed.",
+    "integration": "226 API assertions passed, including 100-field width, exact decimal values, concurrent retry deduplication, stale revisions, paging, authorization, DDL/data/audit/outbox/receipt rollback, migration checksums and restart persistence.",
+    "liveBrowser": "Isolated real CRUD and viewer workflow passed; live-check.json records zero runtime errors, zero persistent browser storage entries and passing desktop/mobile axe scans.",
+    "recovery": "Compose smoke and managed database outage/recovery checks passed. Fixture cleanup completed; development workspace retained.",
+    "ci": "Workflow updated; no hosted CI run claimed."
+  }
+}

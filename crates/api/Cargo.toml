@@ -1,0 +1,28 @@
+[package]
+name = "arcavin-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+arcavin-agents = { path = "../agents" }
+arcavin-agent-protocol = { path = "../agent-protocol" }
+arcavin-managed = { path = "../managed" }
+arcavin-domain = { path = "../domain" }
+arcavin-metadata = { path = "../metadata" }
+arcavin-policy = { path = "../policy" }
+uuid.workspace = true
+chrono.workspace = true
+axum.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+utoipa.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tower.workspace = true
+
+[lints]
+workspace = true

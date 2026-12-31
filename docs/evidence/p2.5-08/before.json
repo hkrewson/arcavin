@@ -1,0 +1,33 @@
+{
+  "entryGzipBytes": 132216,
+  "gridGzipBytes": 132216,
+  "medianGridMs": 97,
+  "medianTypingMs": 24,
+  "timings": [
+    {
+      "gridMs": 103,
+      "typingMs": 24,
+      "gridJs": 132216
+    },
+    {
+      "gridMs": 96,
+      "typingMs": 25,
+      "gridJs": 132216
+    },
+    {
+      "gridMs": 98,
+      "typingMs": 24,
+      "gridJs": 132216
+    },
+    {
+      "gridMs": 93,
+      "typingMs": 24,
+      "gridJs": 132216
+    },
+    {
+      "gridMs": 97,
+      "typingMs": 23,
+      "gridJs": 132216
+    }
+  ]
+}

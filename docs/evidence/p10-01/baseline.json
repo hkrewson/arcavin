@@ -1,0 +1,461 @@
+[
+  {
+    "connector": "postgresql",
+    "retry": false,
+    "stage": "before",
+    "parentId": "4471d90b-a6b4-4a66-8ad6-0e9e58ce4adb",
+    "childId": "a9eabd42-3ea5-4783-a186-0b63d5df4a25",
+    "parentState": "published",
+    "error": null,
+    "name": "North",
+    "count": 1,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "postgresql-delay-before.csv"
+  },
+  {
+    "connector": "postgresql",
+    "retry": false,
+    "stage": "queued",
+    "parentId": "4471d90b-a6b4-4a66-8ad6-0e9e58ce4adb",
+    "childId": "6fc1948a-4a5a-496f-bc47-e9a5cd385bf8",
+    "parentState": "queued",
+    "error": null,
+    "name": "North",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "postgresql-delay-queued.csv"
+  },
+  {
+    "connector": "postgresql",
+    "retry": false,
+    "stage": "staged",
+    "parentId": "4471d90b-a6b4-4a66-8ad6-0e9e58ce4adb",
+    "childId": "6fc1948a-4a5a-496f-bc47-e9a5cd385bf8",
+    "parentState": "staged",
+    "error": null,
+    "name": "North",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "postgresql-delay-staged.csv"
+  },
+  {
+    "connector": "postgresql",
+    "retry": false,
+    "stage": "recovered",
+    "parentId": "52fdadda-fba4-469c-ac92-78f40125336a",
+    "childId": "6fc1948a-4a5a-496f-bc47-e9a5cd385bf8",
+    "parentState": "published",
+    "error": null,
+    "name": "South",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "postgresql-delay-recovered.csv"
+  },
+  {
+    "connector": "postgresql",
+    "retry": true,
+    "stage": "before",
+    "parentId": "c051e7c6-64ac-4ca1-adda-306319851be3",
+    "childId": "b7e6d089-fd5b-46ca-8767-f7cfed5d1e8a",
+    "parentState": "published",
+    "error": null,
+    "name": "North",
+    "count": 1,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "postgresql-retry-before.csv"
+  },
+  {
+    "connector": "postgresql",
+    "retry": true,
+    "stage": "queued",
+    "parentId": "c051e7c6-64ac-4ca1-adda-306319851be3",
+    "childId": "85a3fbcb-f921-46a1-b59d-e67777ee69d1",
+    "parentState": "queued",
+    "error": null,
+    "name": "North",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "postgresql-retry-queued.csv"
+  },
+  {
+    "connector": "postgresql",
+    "retry": true,
+    "stage": "failed",
+    "parentId": "c051e7c6-64ac-4ca1-adda-306319851be3",
+    "childId": "85a3fbcb-f921-46a1-b59d-e67777ee69d1",
+    "parentState": "failed",
+    "error": "unsupported_schema",
+    "name": "North",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "postgresql-retry-failed.csv"
+  },
+  {
+    "connector": "postgresql",
+    "retry": true,
+    "stage": "staged",
+    "parentId": "c051e7c6-64ac-4ca1-adda-306319851be3",
+    "childId": "85a3fbcb-f921-46a1-b59d-e67777ee69d1",
+    "parentState": "staged",
+    "error": null,
+    "name": "North",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "postgresql-retry-staged.csv"
+  },
+  {
+    "connector": "postgresql",
+    "retry": true,
+    "stage": "recovered",
+    "parentId": "db68c3fc-40bb-4420-ad5e-af1feab36d6c",
+    "childId": "85a3fbcb-f921-46a1-b59d-e67777ee69d1",
+    "parentState": "published",
+    "error": null,
+    "name": "South",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "postgresql-retry-recovered.csv"
+  },
+  {
+    "connector": "mysql",
+    "retry": false,
+    "stage": "before",
+    "parentId": "90cd9bde-eb51-4f55-9e9f-9b7d7400cb35",
+    "childId": "3b218808-bcf0-4fa7-bc89-e346564dbb3e",
+    "parentState": "published",
+    "error": null,
+    "name": "North",
+    "count": 1,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "mysql-delay-before.csv"
+  },
+  {
+    "connector": "mysql",
+    "retry": false,
+    "stage": "queued",
+    "parentId": "90cd9bde-eb51-4f55-9e9f-9b7d7400cb35",
+    "childId": "161ffa04-63e6-467e-b3fd-ccc066dbb5c5",
+    "parentState": "queued",
+    "error": null,
+    "name": "North",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "mysql-delay-queued.csv"
+  },
+  {
+    "connector": "mysql",
+    "retry": false,
+    "stage": "staged",
+    "parentId": "90cd9bde-eb51-4f55-9e9f-9b7d7400cb35",
+    "childId": "161ffa04-63e6-467e-b3fd-ccc066dbb5c5",
+    "parentState": "staged",
+    "error": null,
+    "name": "North",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "mysql-delay-staged.csv"
+  },
+  {
+    "connector": "mysql",
+    "retry": false,
+    "stage": "recovered",
+    "parentId": "ee483d06-9d49-4779-90bf-795c1ca9ffb0",
+    "childId": "161ffa04-63e6-467e-b3fd-ccc066dbb5c5",
+    "parentState": "published",
+    "error": null,
+    "name": "South",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "mysql-delay-recovered.csv"
+  },
+  {
+    "connector": "mysql",
+    "retry": true,
+    "stage": "before",
+    "parentId": "9a484d43-294b-4867-a17e-9a4e2c1a4f4c",
+    "childId": "394acbe1-be4c-416c-9720-dcf2c2bd03f0",
+    "parentState": "published",
+    "error": null,
+    "name": "North",
+    "count": 1,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "mysql-retry-before.csv"
+  },
+  {
+    "connector": "mysql",
+    "retry": true,
+    "stage": "queued",
+    "parentId": "9a484d43-294b-4867-a17e-9a4e2c1a4f4c",
+    "childId": "2e3e34ea-8825-48fe-801e-f0a908e7267e",
+    "parentState": "queued",
+    "error": null,
+    "name": "North",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "mysql-retry-queued.csv"
+  },
+  {
+    "connector": "mysql",
+    "retry": true,
+    "stage": "failed",
+    "parentId": "9a484d43-294b-4867-a17e-9a4e2c1a4f4c",
+    "childId": "2e3e34ea-8825-48fe-801e-f0a908e7267e",
+    "parentState": "failed",
+    "error": "unsupported_schema",
+    "name": "North",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "mysql-retry-failed.csv"
+  },
+  {
+    "connector": "mysql",
+    "retry": true,
+    "stage": "staged",
+    "parentId": "9a484d43-294b-4867-a17e-9a4e2c1a4f4c",
+    "childId": "2e3e34ea-8825-48fe-801e-f0a908e7267e",
+    "parentState": "staged",
+    "error": null,
+    "name": "North",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "mysql-retry-staged.csv"
+  },
+  {
+    "connector": "mysql",
+    "retry": true,
+    "stage": "recovered",
+    "parentId": "12df607a-fb30-4674-95c1-f43e9e3622f6",
+    "childId": "2e3e34ea-8825-48fe-801e-f0a908e7267e",
+    "parentState": "published",
+    "error": null,
+    "name": "South",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "mysql-retry-recovered.csv"
+  },
+  {
+    "connector": "sqlite",
+    "retry": false,
+    "stage": "before",
+    "parentId": "d73b41e4-70f0-4778-9d69-74b597d34722",
+    "childId": "eea6c874-51de-4661-b09b-437f68ae64f9",
+    "parentState": "published",
+    "error": null,
+    "name": "North",
+    "count": 1,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "sqlite-delay-before.csv"
+  },
+  {
+    "connector": "sqlite",
+    "retry": false,
+    "stage": "queued",
+    "parentId": "d73b41e4-70f0-4778-9d69-74b597d34722",
+    "childId": "c5072d74-2ec2-4381-8f5a-00ca066eddfd",
+    "parentState": "queued",
+    "error": null,
+    "name": "North",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "sqlite-delay-queued.csv"
+  },
+  {
+    "connector": "sqlite",
+    "retry": false,
+    "stage": "staged",
+    "parentId": "d73b41e4-70f0-4778-9d69-74b597d34722",
+    "childId": "c5072d74-2ec2-4381-8f5a-00ca066eddfd",
+    "parentState": "staged",
+    "error": null,
+    "name": "North",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "sqlite-delay-staged.csv"
+  },
+  {
+    "connector": "sqlite",
+    "retry": false,
+    "stage": "recovered",
+    "parentId": "f2cc7efb-b071-4796-9b92-767364bb8c7e",
+    "childId": "c5072d74-2ec2-4381-8f5a-00ca066eddfd",
+    "parentState": "published",
+    "error": null,
+    "name": "South",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "sqlite-delay-recovered.csv"
+  },
+  {
+    "connector": "sqlite",
+    "retry": true,
+    "stage": "before",
+    "parentId": "5923f83b-4805-42ea-a9ac-d2cf1be2490b",
+    "childId": "6b133feb-6a93-4c97-94a6-d7cf6e8004c8",
+    "parentState": "published",
+    "error": null,
+    "name": "North",
+    "count": 1,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "sqlite-retry-before.csv"
+  },
+  {
+    "connector": "sqlite",
+    "retry": true,
+    "stage": "queued",
+    "parentId": "5923f83b-4805-42ea-a9ac-d2cf1be2490b",
+    "childId": "5afbaff3-93cb-43f5-ba81-ccf725dde18d",
+    "parentState": "queued",
+    "error": null,
+    "name": "North",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "sqlite-retry-queued.csv"
+  },
+  {
+    "connector": "sqlite",
+    "retry": true,
+    "stage": "failed",
+    "parentId": "5923f83b-4805-42ea-a9ac-d2cf1be2490b",
+    "childId": "5afbaff3-93cb-43f5-ba81-ccf725dde18d",
+    "parentState": "failed",
+    "error": "unsupported_schema",
+    "name": "North",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "sqlite-retry-failed.csv"
+  },
+  {
+    "connector": "sqlite",
+    "retry": true,
+    "stage": "staged",
+    "parentId": "5923f83b-4805-42ea-a9ac-d2cf1be2490b",
+    "childId": "5afbaff3-93cb-43f5-ba81-ccf725dde18d",
+    "parentState": "staged",
+    "error": null,
+    "name": "North",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "sqlite-retry-staged.csv"
+  },
+  {
+    "connector": "sqlite",
+    "retry": true,
+    "stage": "recovered",
+    "parentId": "5dc0758f-fa1a-4dc4-a7de-4864c1dbd05c",
+    "childId": "5afbaff3-93cb-43f5-ba81-ccf725dde18d",
+    "parentState": "published",
+    "error": null,
+    "name": "South",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "sqlite-retry-recovered.csv"
+  }
+]

@@ -1,0 +1,11 @@
+/* ThemeScope supplies validated values locally, including for nested previews. */
+.ry {
+  color-scheme: light;
+  font: var(--body)/1.45 var(--font);
+  color: var(--ink);
+  background: var(--surface);
+  accent-color: var(--accent);
+}
+.ry[data-theme="dark"] {
+  color-scheme: dark;
+}

@@ -1,0 +1,25 @@
+.report-freshness {
+  display: grid;
+  gap: 8px;
+  margin-block: 10px;
+  padding: 12px;
+  background: var(--canvas);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: var(--small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.report-freshness > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+}
+.report-freshness strong {
+  color: var(--ink);
+  flex: 1 0 min(100%, 150px);
+}
+.report-freshness small {
+  font: inherit;
+}

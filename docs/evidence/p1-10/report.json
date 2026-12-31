@@ -1,0 +1,19 @@
+{
+  "scope": "Local P1-10 verification",
+  "build": "Release container built. Rust formatting, strict adapter lint, 21 workspace tests, API contract check, TypeScript, JavaScript examples and Studio production build passed.",
+  "integration": {
+    "command": "npm run test:mcp",
+    "result": "Passed with disposable PostgreSQL, server, agent and stdio processes",
+    "combined_api_assertions": 287,
+    "authenticated_transport_assertions": 23,
+    "checks": [
+      "Initialization required, unknown tool denied, seven tools discovered and exercised",
+      "Table ceiling, page cursor, relationship traversal and unexpected workspace argument",
+      "HTTP error parity for read-only scope, invalid decimal, formula write, mirror source write and stale revision",
+      "Identical MCP and HTTP command retries return the same record and revision",
+      "Revocation blocks subsequent requests without restarting the adapter"
+    ]
+  },
+  "interoperability": "Independent @modelcontextprotocol/sdk 1.32.3 client connected to the packaged binary, pinged it, listed seven tools and received a tool error with networking disabled. This one-off client was installed outside the workspace.",
+  "limits": "The isolated API used loopback HTTP. External client configuration and remote HTTPS deployment were not exercised. The JavaScript contract is type-checked only."
+}

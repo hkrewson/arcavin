@@ -1,0 +1,412 @@
+aside {
+  width: 260px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: auto;
+}
+.tree .heading,
+.tree small,
+.count,
+.arch small,
+dialog small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.heading {
+  padding-left: 9px;
+  font-weight: 600;
+  justify-content: space-between;
+}
+.line,
+.inline,
+.toolbar,
+footer,
+.maprow,
+.arch {
+  display: flex;
+  align-items: center;
+}
+.line {
+  border-radius: 6px;
+  min-height: 37px;
+}
+.folder {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13px;
+}
+.grow {
+  min-width: 0;
+  flex: 1;
+}
+.grow span,
+.bar button,
+.title h1 button {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+.grow span {
+  min-width: 0;
+}
+svg {
+  flex: none;
+}
+.line button:not(.grow) {
+  padding: 7px 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.line:hover {
+  background: var(--hover);
+}
+.child {
+  padding-left: 16px;
+}
+.child svg {
+  color: var(--muted);
+}
+.active,
+.target {
+  background: var(--selection);
+  color: var(--accent);
+  font-weight: 600;
+}
+.active svg,
+.empty,
+.bar button {
+  color: var(--accent);
+}
+.empty {
+  margin-left: 22px;
+}
+.info {
+  color: var(--muted);
+  font-size: 17px !important;
+  font-weight: 400;
+}
+@media (hover: hover) and (pointer: fine) {
+  .line:not(:hover, :focus-within, .active) button[data-menu]:not(.add) {
+    opacity: 0;
+  }
+}
+.inline {
+  flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.inline input {
+  width: 90px;
+  flex: 1;
+  border: 1px solid var(--focus);
+  border-radius: 4px;
+  padding: 6px;
+}
+.inline small {
+  width: 100%;
+}
+.title {
+  gap: 3px;
+}
+.title h1 {
+  max-width: 65%;
+  min-width: 0;
+}
+.title h1 button {
+  padding: 3px 5px;
+  margin-left: -5px;
+  font: inherit;
+  letter-spacing: inherit;
+  max-width: 100%;
+}
+.bar button {
+  display: flex;
+  min-width: 0;
+}
+.bar small {
+  white-space: nowrap;
+}
+.more,
+.arch > div {
+  margin-left: auto;
+}
+.sync + .more {
+  margin-left: 6px;
+}
+.more {
+  letter-spacing: normal;
+}
+.toolbar {
+  margin: 14px 0 8px;
+  gap: 6px;
+  font-size: 14px;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+.switch {
+  position: relative;
+  color: var(--accent);
+  font-weight: 600;
+  padding: 7px 14px 7px 0;
+  border-right: 1px solid var(--line);
+}
+.switch select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.switch:focus-within {
+  outline: 2px solid var(--focus);
+}
+.search {
+  margin-left: auto;
+}
+.search input {
+  width: 115px;
+  padding: 5px;
+}
+th,
+td {
+  border-right: 1px solid var(--line);
+  padding: 0;
+}
+th:first-child,
+td:first-child {
+  width: 54px;
+  text-align: center;
+  color: var(--muted);
+  min-width: 48px;
+  font-size: 13px;
+}
+td:last-child,
+th:last-child {
+  border-right: none;
+}
+th button {
+  color: var(--ink);
+  height: 46px;
+}
+th small {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 500;
+}
+td input,
+td span {
+  display: block;
+  padding: 10px 16px;
+  min-width: 152px;
+  width: 100%;
+  height: 41px;
+}
+td:nth-child(2) input {
+  min-width: 215px;
+  font-weight: 500;
+}
+td input:focus {
+  outline-offset: -2px;
+}
+tfoot button {
+  color: var(--muted);
+  gap: 22px;
+  font-weight: 400;
+}
+.popup,
+.toast {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 22px #0003;
+  border-radius: 7px;
+  padding: 5px;
+  position: fixed;
+  z-index: 7;
+}
+.popup {
+  width: 236px;
+  overflow: auto;
+  max-height: calc(100dvh - 12px);
+}
+.popup button {
+  width: 100%;
+  height: 37px;
+  gap: 11px;
+}
+.popup svg {
+  color: var(--muted);
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 5px;
+}
+.toast {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  pointer-events: none;
+}
+dialog {
+  box-shadow: 0 12px 60px #0004;
+}
+dialog form {
+  display: grid;
+  padding: 20px;
+  gap: 16px;
+  min-width: 0;
+}
+dialog form > * {
+  min-width: 0;
+}
+dialog label:not(.check) {
+  display: grid;
+  gap: 6px;
+}
+dialog form :is(input, textarea, select) {
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  font: inherit;
+  width: 100%;
+  margin: 0;
+  border-radius: 5px;
+  padding: 9px;
+  min-width: 0;
+}
+dialog form input[type="checkbox"],
+dialog form input[type="radio"] {
+  width: 16px;
+  height: 16px;
+}
+dialog p {
+  margin: 0;
+}
+footer {
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+.maprow {
+  gap: 20px;
+  overflow-wrap: anywhere;
+}
+.maprow label {
+  flex: 1;
+}
+.maprow span {
+  max-width: 45%;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+[role="alert"] {
+  color: var(--danger, var(--ink));
+}
+.arch {
+  padding: 16px 0;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.arch > div {
+  margin: 0 auto 0 0;
+}
+article section h2 {
+  margin: 6px 0;
+}
+@media (max-width: 800px) {
+  .mobile aside {
+    display: block;
+    position: fixed;
+    z-index: 6;
+    left: 0;
+    width: min(320px, 90vw);
+  }
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    background: var(--scrim);
+  }
+  .bar small {
+    display: none;
+  }
+  .title h1 {
+    max-width: 59%;
+  }
+  .search {
+    margin: 0;
+  }
+  .toolbar {
+    gap: 4px;
+    font-size: 13px;
+  }
+  .line button:not(.grow) {
+    min-width: 35px;
+    justify-content: center;
+  }
+  .popup button {
+    min-height: 40px;
+  }
+  .toast {
+    width: max-content;
+    max-width: 92vw;
+  }
+}
+.title h1 {
+  width: fit-content;
+  overflow: visible;
+}
+.title h1 button {
+  padding-inline: 0;
+  margin-left: 0;
+}
+@media (min-width: 801px) {
+  .shell:not(.collapsed) .bar .toggle {
+    display: none;
+  }
+}
+.scroll {
+  max-height: calc(100dvh - 244px);
+  min-height: 96px;
+}
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+dialog form label {
+  margin: 0;
+  min-width: 0;
+}
+dialog form .check {
+  display: flex;
+}
+dialog form input[type="checkbox"],
+dialog form input[type="radio"] {
+  min-height: 0;
+}
+dialog form footer {
+  position: sticky;
+  bottom: 0;
+  background: var(--surface);
+  padding-block: 8px;
+}
+@media (max-width: 800px) {
+  .line button[data-menu] {
+    opacity: 1 !important;
+  }
+  .toast {
+    pointer-events: none;
+  }
+  .title .sync {
+    order: 5;
+    width: 100%;
+    margin-left: 0;
+  }
+}

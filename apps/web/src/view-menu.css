@@ -1,0 +1,372 @@
+.vm,
+.vm-bar,
+.vm-pins,
+.vm-pins > div,
+.vm-panel header,
+.vm-panel footer,
+.vm-list > div,
+.vm-actions > div {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 6px;
+}
+.vm {
+  border-bottom: 1px solid var(--line);
+  padding: 4px 0;
+  flex-wrap: wrap;
+}
+.vm-bar {
+  flex: 1;
+  flex-wrap: wrap;
+}
+.app .vm button,
+.app .vm-panel button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--small);
+  min-height: 36px;
+  padding: 6px 9px;
+}
+.app .vm button.quiet,
+.app .vm-panel button.quiet {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 500;
+}
+.app .vm button.quiet:hover,
+.app .vm-panel button.quiet:hover {
+  background: var(--hover);
+}
+.vm-switch span,
+.vm-open span,
+.vm-pins span,
+.vm-actions strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vm-switch {
+  max-width: min(48vw, 260px);
+}
+.vm-pins {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  border-left: 1px solid var(--line);
+  padding-left: 6px;
+}
+.vm-pins > div {
+  flex: none;
+  gap: 0;
+}
+.vm-pins span {
+  max-width: 160px;
+}
+.vm-pins > div:has([aria-pressed="true"]) {
+  border-bottom: 2px solid var(--accent);
+}
+.app .vm button.vm-switch,
+.app .vm-panel button.vm-new,
+.app .vm button[aria-pressed="true"],
+.app .vm-panel button[aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+.vm-share {
+  margin-left: auto;
+}
+.app dialog.vm-panel {
+  position: fixed;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  width: min(420px, 96vw);
+  max-width: 100vw;
+  max-height: 92dvh;
+  padding: 0;
+  overflow: auto;
+  box-shadow: 0 2px 8px #0002;
+}
+.app dialog.vm-float {
+  margin: 0;
+  width: min(370px, 96vw);
+}
+.vm-panel::backdrop {
+  background: var(--scrim);
+}
+.vm-float::backdrop {
+  background: transparent;
+}
+.vm-panel > div {
+  padding: 14px;
+}
+.app .vm-panel header {
+  justify-content: space-between;
+  margin-bottom: 8px;
+  background: transparent;
+  padding: 0;
+}
+.app .vm-panel h2 {
+  margin: 0;
+  font-size: 17px;
+}
+.vm-panel footer {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.vm-panel label {
+  display: block;
+  margin: 12px 0;
+}
+.app .vm-panel :is(textarea, input, select) {
+  display: block;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  font: inherit;
+  margin: 6px 0;
+  padding: 8px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--control);
+  border-radius: 5px;
+}
+.vm-panel p,
+.vm-panel small,
+.vm-actions strong {
+  font-size: var(--caption);
+  color: var(--muted);
+}
+.vm-panel small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.vm-list {
+  max-height: min(32dvh, 200px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.vm-list > div {
+  gap: 0;
+  border-radius: 4px;
+}
+.vm-active {
+  background: var(--selection);
+}
+.vm-open {
+  min-width: 0;
+  flex: 1;
+}
+.vm-panel svg,
+.vm svg {
+  flex: none;
+}
+.vm-actions {
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+  padding-top: 8px;
+}
+.vm-actions strong {
+  display: block;
+  margin: 4px 8px;
+}
+.app .vm-actions > button,
+.app .vm-panel .vm-type,
+.app .vm-panel .vm-new {
+  width: 100%;
+  justify-content: flex-start;
+}
+.app .vm-panel .vm-delete {
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  color: light-dark(#a02321, #ffb4bd);
+}
+.app .vm button.vm-info,
+.app .vm-panel button.vm-info {
+  color: var(--muted);
+  padding: 5px;
+}
+.vm-tip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  background: var(--ink);
+  color: var(--surface);
+  border: none;
+  border-radius: 5px;
+  padding: 8px 12px;
+  font: 14px/1.45 var(--font);
+  max-width: min(330px, calc(100vw - 36px));
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.vm-list button:focus-visible,
+.vm-pins button:focus-visible {
+  outline-offset: -2px;
+}
+@media (max-width: 650px) {
+  .app dialog.vm-panel {
+    inset: auto 0 0;
+    margin: 0;
+    width: 100%;
+    border-radius: 8px 8px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .vm-float::backdrop {
+    background: var(--scrim);
+  }
+  .app .vm-panel button,
+  .app .vm button {
+    min-height: 44px;
+  }
+  .app .vm-panel button.vm-info,
+  .app .vm button.vm-info {
+    min-width: 34px;
+    justify-content: center;
+  }
+  .vm-bar {
+    flex-basis: 100%;
+  }
+  .vm-pins {
+    flex: 1;
+    min-width: 74px;
+  }
+  .vm-pins span {
+    max-width: 90px;
+  }
+  .app .vm-panel :is(input, select, textarea) {
+    font-size: 16px;
+  }
+  .app .vm-panel .vm-open {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    text-align: left;
+    gap: 0 6px;
+  }
+  .vm-open svg {
+    grid-row: 1/3;
+  }
+  .vm-open small {
+    margin: 0;
+    grid-column: 2;
+  }
+}
+.vm-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.app .vm-tools button {
+  padding: 5px 7px;
+}
+.app .vm-tools button[aria-pressed="true"] {
+  background: var(--selection);
+  color: var(--accent);
+}
+.app dialog.vm-layout {
+  width: min(820px, 96vw);
+}
+.vm-editor.view-builder {
+  padding: 0;
+  border: 0;
+}
+.vm-editor section[hidden] {
+  display: none;
+}
+.vm-editor .view-columns label {
+  display: flex;
+  align-items: center;
+  margin: 2px;
+}
+.app .vm-editor input[type="checkbox"] {
+  width: auto;
+}
+.vm-preview {
+  overflow: auto;
+  max-height: 30dvh;
+  font-size: var(--small);
+}
+.vm-preview table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.vm-preview th,
+.vm-preview td {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vm-preview th {
+  background: var(--canvas);
+}
+.vm-panel .vm-modes {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+}
+.vm-panel .vm-modes button[aria-pressed="true"] {
+  background: var(--selection);
+}
+.vm-bar:has(.vm-pins) .vm-tools {
+  flex-basis: 100%;
+  order: 3;
+}
+.vm-pins {
+  flex: 1;
+  min-width: 100px;
+}
+.vm .vm-tools {
+  gap: 2px;
+}
+.vm .vm-tools button {
+  font-size: var(--small);
+}
+.app .vm-editor .view-columns label {
+  min-height: 32px;
+}
+.vm-editor footer span {
+  font-size: var(--caption);
+  color: var(--muted);
+}
+@media (max-width: 850px) {
+  .vm .vm-tools {
+    order: 3;
+    flex-basis: 100%;
+    gap: 0;
+  }
+  .app .vm .vm-tools button {
+    padding: 4px 7px;
+  }
+  .vm .vm-tools svg,
+  .vm .vm-custom svg,
+  .vm-share svg {
+    display: none;
+  }
+  .app .vm-bar {
+    gap: 2px;
+  }
+  .app .vm-bar button {
+    padding: 4px 6px;
+    font-size: 13px;
+  }
+  .app .vm-bar .vm-switch {
+    max-width: 40vw;
+  }
+  .vm .vm-pins {
+    min-width: 70px;
+  }
+  .vm .vm-pins:has(+ .vm-tools) ~ .vm-custom {
+    order: 4;
+  }
+  .vm .vm-bar:has(.vm-pins) .vm-tools {
+    flex-basis: auto;
+  }
+}

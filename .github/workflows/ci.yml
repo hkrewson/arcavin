@@ -1,0 +1,213 @@
+name: Arcavin CI
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  schedule:
+    - cron: '17 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - &node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Verify release version
+        if: github.ref_type == 'tag'
+        run: bash scripts/ci/version.sh "$GITHUB_REF_NAME"
+      - name: Install verified scanners
+        run: |
+          bash scripts/ci/tool.sh actionlint
+          bash scripts/ci/tool.sh gitleaks
+          bash scripts/ci/tool.sh trivy
+      - name: Validate workflows
+        run: |
+          actionlint
+          shellcheck scripts/ci/*.sh ops/homelab/build.sh
+          node --test scripts/ci/image-policy.test.mjs
+      - name: Scan history for secrets
+        run: gitleaks git --redact --no-banner --log-opts="--all" .
+      - name: Audit locked Rust and npm dependencies
+        run: |
+          trivy fs --scanners vuln --include-dev-deps --severity HIGH,CRITICAL --exit-code 1 --no-progress .
+          npm audit --audit-level=high
+          npm --prefix ops/script-runner audit --audit-level=high
+
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - *node
+      - run: npm ci
+      - name: Rust formatting, lint and tests
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --workspace --all-targets --locked -- -D warnings
+          cargo test --workspace --locked
+      - name: Contracts, types, Studio build and operator tests
+        run: |
+          npm run check
+          python3 -m unittest discover -s ops/homelab
+      - name: Browser and design checks
+        run: |
+          npx playwright install --with-deps chromium webkit firefox
+          npm run test:csv
+          npm run test:browser
+          npm run test:phase-three:browser
+          npx playwright test --config playwright.responsive.config.ts brand.spec.ts
+          node scripts/studio-performance.mjs
+          npm run test:themes
+          npm run test:theme-package
+          npm run test:gallery
+          npm run test:brand
+
+  codeql:
+    if: github.event.repository.private == false || vars.CODEQL_ENABLED == 'true'
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [rust, javascript-typescript, python, actions]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          category: /language:${{ matrix.language }}
+
+  containers:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref_type == 'tag')
+    needs: security
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      ARCAVIN_IMAGE: arcavin-server:ci
+      STUDIO_IMAGE: arcavin-studio:ci
+      SCRIPT_IMAGE: arcavin-script-runner:ci
+    outputs:
+      artifact: ${{ steps.bundle.outputs.artifact-id }}
+    steps:
+      - *checkout
+      - *node
+      - run: bash scripts/ci/tool.sh trivy
+      - name: Build production images
+        run: npm run build:homelab
+      - name: Scan all three images and generate CycloneDX inventories
+        run: bash scripts/ci/scan-images.sh
+      - name: Retain image scan results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image-reports-${{ github.run_attempt }}
+          path: reports/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Block critical and fixable high findings
+        run: node scripts/ci/image-policy.mjs
+      - name: Exercise isolated recovery, automation and remote import
+        run: npm run test:homelab
+      - name: Hand off scanned images
+        id: bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: images-${{ github.run_attempt }}
+          path: images/
+          if-no-files-found: error
+          retention-days: 2
+
+  integration:
+    needs: containers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [workspace, schedules, pairs]
+    steps:
+      - *checkout
+      - *node
+      - &download
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.containers.outputs.artifact }}
+          merge-multiple: true
+          path: images
+      - &load
+        name: Verify and load the scanned archives
+        working-directory: images
+        run: |
+          sha256sum --check SHA256SUMS
+          for name in server studio script-runner; do
+            docker load --input "$name.tar"
+            docker image inspect "arcavin-$name:ci" --format '{{.Id}}'
+          done
+      - name: Run integration suite
+        run: bash scripts/ci/integration.sh "${{ matrix.suite }}"
+      - name: Report service status
+        if: failure()
+        run: docker compose ps -a
+      - name: Stop disposable services
+        if: always()
+        run: docker compose down --volumes
+
+  publish:
+    needs: [security, quality, codeql, containers, integration]
+    if: >-
+      !cancelled() && github.event_name == 'push' && github.ref_type == 'tag'
+      && startsWith(github.ref, 'refs/tags/v')
+      && needs.security.result == 'success' && needs.quality.result == 'success'
+      && needs.containers.result == 'success' && needs.integration.result == 'success'
+      && (needs.codeql.result == 'success' || (needs.codeql.result == 'skipped'
+      && github.event.repository.private && vars.CODEQL_ENABLED != 'true'))
+    permissions:
+      contents: read
+      actions: read
+      packages: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - *download
+      - *load
+      - name: Publish versioned images to GHCR
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          for name in server studio script-runner; do
+            ref="ghcr.io/${GITHUB_REPOSITORY,,}-$name:$GITHUB_REF_NAME"
+            docker tag "arcavin-$name:ci" "$ref"
+            docker push "$ref"
+            echo "- $ref" >> "$GITHUB_STEP_SUMMARY"
+          done

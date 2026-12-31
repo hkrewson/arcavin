@@ -1,0 +1,23 @@
+{
+  "name": "@arcavin/themes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/theme.ts",
+    "./react": "./src/index.tsx",
+    "./styles.css": "./src/components.css"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && node build.mjs"
+  }
+}

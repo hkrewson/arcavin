@@ -1,0 +1,203 @@
+.view-totals {
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  margin-bottom: 14px;
+  font-size: var(--small);
+  color: var(--ink);
+  background: var(--surface);
+  container-type: inline-size;
+}
+.view-totals > header,
+.view-totals label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.view-totals > header {
+  padding: 14px;
+  justify-content: space-between;
+}
+.view-totals h2,
+.view-totals h3,
+.summary-field dl,
+.summary-field dd {
+  margin: 0;
+}
+.view-totals h2 {
+  font-size: var(--body);
+}
+.view-totals p,
+.summary-field dt {
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.view-totals > p {
+  padding: 0 14px 12px;
+}
+.view-totals select {
+  max-width: min(100%, 220px);
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--control);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 7px;
+  min-height: 36px;
+}
+.summary-list {
+  max-height: min(360px, 45vh);
+  overflow: auto;
+}
+.summary-field {
+  display: grid;
+  grid-template-columns: 1fr 5fr;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.summary-field h3 {
+  font-size: inherit;
+}
+.summary-field dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 0.65fr)) repeat(
+      4,
+      minmax(0, 1.2fr)
+    );
+  gap: 10px;
+}
+.summary-field dl > div {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+.summary-field dt {
+  font-size: var(--caption);
+  margin: 0 0 4px;
+}
+.summary-field dd {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+@container (max-width:820px) {
+  .summary-field {
+    grid-template-columns: 1fr;
+  }
+  .summary-field dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (max-width:480px) {
+  .summary-field dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.summary-chart {
+  border-top: 1px solid var(--line);
+  padding: 12px 14px;
+}
+.chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 12px;
+}
+.summary-chart ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.summary-chart li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) 10ch 8ch;
+  align-items: center;
+  gap: 12px;
+  min-height: 34px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.summary-chart li > :nth-last-child(-n + 2) {
+  text-align: right;
+}
+.summary-chart li > :last-child {
+  color: var(--muted);
+}
+.chart-track,
+.chart-track span {
+  display: block;
+  height: 10px;
+  background: var(--canvas);
+  border-radius: var(--radius);
+}
+.chart-track span {
+  background: var(--accent);
+}
+@container (max-width: 540px) {
+  .summary-chart li {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 6px;
+    padding: 6px 0;
+  }
+  .chart-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+@media (forced-colors: active) {
+  .chart-track span {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+.view-totals .quiet[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.group-report table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.group-report caption {
+  text-align: left;
+  font-weight: 600;
+  padding: 6px 0 12px;
+  overflow-wrap: anywhere;
+}
+.group-report :is(td, th) {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 9px 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+.group-report th:first-child {
+  position: sticky;
+  left: 0;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 9ch;
+  max-width: min(28ch, 36cqi);
+}
+.group-report thead th {
+  background: var(--canvas);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.group-report thead th:first-child {
+  z-index: 2;
+}
+.group-report tbody tr:hover > * {
+  background: var(--selection);
+}

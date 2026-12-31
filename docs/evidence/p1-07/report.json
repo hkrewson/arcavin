@@ -1,0 +1,60 @@
+{
+  "contract": "../../design-contract.md \u2014 P1-07 source mirrors",
+  "targetViewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Real Studio scans have zero WCAG 2 A/AA and 2.1 AA axe violations at both viewports; native controls remain. This is not comprehensive accessibility certification."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Inspected desktop/mobile captures: status wraps, grid scroll stays contained, editor stacks beneath the grid on mobile; no document overflow."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Existing grid loading regressions pass; live connection status remains visible."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "A complete empty snapshot retains records as absent; initial staging leaves an empty mirror unpublished. Verified through real API checks."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Captured revoked-request failure shows previous published data retained, with local annotations intact."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Private staged rows are not visible; tested record/schema counts remain unchanged before publication."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Fixture mirror publishes and Studio permits saving a local annotation while source outputs remain read only."
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "API rejects non-owner mirror creation and source field edits; Studio hides create/delete actions and displays source ownership."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop.png",
+      "observation": "Failed sync retains previously published source rows and local note; read-only source outputs and absent provenance in contextual editor."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile.png",
+      "observation": "Wrapped failure/freshness notice, bounded grid scroll and stacked local editor."
+    }
+  ],
+  "verification": {
+    "date": "2026-12-17",
+    "rust": "21 Rust tests; formatting and strict Clippy passed.",
+    "frontend": "Contract check, TypeScript check, production build and 28 browser regression tests passed.",
+    "integration": "263 API assertions plus 23 authenticated transport assertions and TLS rejection checks; concurrent source commit, two-worker publication, durable restart, outbox rollback, schema/row/byte/decimal rejection, schedules, cancellation and revocation all passed. Real Studio browser checks passed at both target viewports.",
+    "regression": "Compose smoke and 575 managed/formula/background-job API assertions passed, including killed-worker recovery and superseded generations. Local Inventory mirror published 2 fixture rows; its calculation generation is current."
+  }
+}

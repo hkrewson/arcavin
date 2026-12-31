@@ -1,0 +1,136 @@
+{
+  "browser": "156.0.8078.4",
+  "viewport": {
+    "width": 375,
+    "height": 812
+  },
+  "input": "Keyboard and simulated touch",
+  "focusAfterDismissal": "Cancel pair refresh",
+  "focusAfterCancellation": "series + volumes · Manual refresh cancelled",
+  "checks": [
+    {
+      "stage": "preview",
+      "axe": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "passed": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "color-contrast",
+        "form-field-multiple-labels",
+        "label",
+        "nested-interactive",
+        "select-name"
+      ],
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "stage": "dismissed",
+      "axe": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "passed": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "color-contrast",
+        "label-content-name-mismatch",
+        "nested-interactive"
+      ],
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "stage": "repair",
+      "axe": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "passed": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "color-contrast",
+        "label-content-name-mismatch",
+        "nested-interactive"
+      ],
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "stage": "history",
+      "axe": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "passed": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "color-contrast",
+        "label-content-name-mismatch",
+        "list",
+        "listitem",
+        "nested-interactive",
+        "scrollable-region-focusable"
+      ],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "stage": "expanded history",
+      "axe": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "passed": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "color-contrast",
+        "label-content-name-mismatch",
+        "list",
+        "listitem",
+        "nested-interactive"
+      ],
+      "incomplete": [],
+      "violations": []
+    }
+  ]
+}

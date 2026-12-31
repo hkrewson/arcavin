@@ -1,0 +1,8 @@
+﻿"Panel","Title","Field","Category","Metric","Value","Records","Notes","Checked UTC","Source captured UTC","Mirror published UTC"
+"Source","Mirror","","","View version","1","","Paired mirror","2026-12-31T04:59:46.372634840Z","2026-12-31T04:59:42.020451Z","2026-12-31T04:59:43.502156Z"
+"Publication","40399452-9411-4551-a070-d67b2ffcde6f","","","Version","1","","","2026-12-31T04:59:46.372634840Z","2026-12-31T04:59:42.020451Z","2026-12-31T04:59:43.502156Z"
+"Summary 1","","","","count","2","2","2 included · 0 errors","2026-12-31T04:59:46.372634840Z","2026-12-31T04:59:42.020451Z","2026-12-31T04:59:43.502156Z"
+"Summary 2","","Double pages","","sum","280","2","2 included · 0 errors","2026-12-31T04:59:46.372634840Z","2026-12-31T04:59:42.020451Z","2026-12-31T04:59:43.502156Z"
+"Chart 1","Pages","sqlite paired volumes","","Base mirror","","","Published together","2026-12-31T04:59:46.372634840Z","2026-12-31T04:59:42.020451Z","2026-12-31T04:59:43.502156Z"
+"Chart 1","Pages","sqlite paired series","","Parent mirror","","","Published together","2026-12-31T04:59:46.372634840Z","2026-12-31T04:59:42.536280Z","2026-12-31T04:59:43.502156Z"
+"Chart 1","Pages","sqlite paired series · title","South","sum · pages","140","2","72796d6d-6150-8000-8000-000000000001","2026-12-31T04:59:46.372634840Z","2026-12-31T04:59:42.020451Z","2026-12-31T04:59:43.502156Z"

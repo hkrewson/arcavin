@@ -1,0 +1,94 @@
+:is(.view-totals, .dashboard-tile) button.drill-link {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: var(--control);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  position: static;
+}
+:is(.view-totals, .dashboard-tile) button.drill-link:hover {
+  text-decoration-color: currentColor;
+}
+.summary-chart li:has(.stretch) {
+  position: relative;
+}
+.drill-link.stretch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.drill-link.stretch:focus-visible::after {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+dialog.report-drill {
+  box-sizing: border-box;
+  width: min(1100px, 96vw);
+  max-height: 90dvh;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  padding: clamp(12px, 2vw, 24px);
+  overflow-wrap: anywhere;
+  font-size: var(--small);
+}
+.report-drill::backdrop {
+  background: rgb(0 0 0 / 42%);
+}
+.report-drill header,
+.report-drill footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.report-drill footer {
+  margin-top: 14px;
+}
+.report-drill h2 {
+  font-size: var(--body);
+  margin: 0;
+}
+.drill-table {
+  overflow: auto;
+  max-height: 55dvh;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.drill-table table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  text-align: left;
+}
+.drill-table th,
+.drill-table td {
+  min-width: 14ch;
+  max-width: 44ch;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.drill-table th {
+  position: sticky;
+  top: 0;
+  background: var(--canvas);
+  z-index: 1;
+}
+.drill-table tr:hover {
+  background: var(--selection);
+}

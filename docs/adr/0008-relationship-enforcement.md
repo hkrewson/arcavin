@@ -1,0 +1,5 @@
+# Separate native references from platform-owned associations
+
+Accepted for P1-08. Table occurrences are persistent named contexts, not table copies. Initial relationships use the parent's intrinsic unique record UUID and one-to-many cardinality. Native child fields receive checked local PostgreSQL constraints; platform associations live in Arcavin metadata and survive mirrored record absence. This keeps imported source ownership intact and avoids claiming cross-host foreign-key enforcement. General junctions and custom/composite keys require a later explicit schema-authoring operation.
+
+Both commands live in the managed module because constraint creation, contextual record creation, platform associations and audit/outbox must commit together. Record deletion and link creation serialize on endpoint rows to protect platform references. Arbitrary runtime DDL remains unavailable; the migration-owned provisioning function accepts a catalog relationship UUID and validates compatible local tables/fields before creating the native constraint.

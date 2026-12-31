@@ -1,0 +1,63 @@
+{
+  "contract": "../../docs/design-contract.md; Simple, clean, modern interface with a compact workspace with formula inspector and relationship graph.",
+  "targetViewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Axe WCAG 2 A/AA and 2.1 AA scans found no violations on all seven section screens after graph-label contrast correction. Keyboard Tab reached a native button with a solid visible outline. Inputs have accessible labels. Reduced-motion media checked. Prototype review only, not full accessibility certification."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Rendered desktop and narrow screenshots inspected. Grid/graph use contained scrolling, inspector stacks on narrow screens, text wraps, and all seven section screens have no document horizontal overflow at 390x844. Native controls and alternative graph selectors avoid requiring precision pointer dragging."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Simulated sync displays connecting progress and disables duplicate sync; loading.png."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Search with no matches shows clear-filters recovery; empty.png."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Unknown reference and divide-by-zero drafts rejected while active calculated values remain; formula-error.png."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Simulated agent outage marks retained source data stale, offers retry; partial.png."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Cost edits, variable edits, field rename, relationship creation and sync retry confirmed by browser assertions; checks.json."
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "Source-owned mirror disables four cost inputs and displays read-only explanation; permission.png."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop.png",
+      "observation": "Grid and formula inspector side by side; full-page capture includes rename control below initial viewport."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "graph-created.png",
+      "observation": "Native and logical edges, repeated Services occurrence, and selected relationship inspector visible."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile.png",
+      "observation": "Contained table scrolling and stacked formula panel; full-page capture from narrow viewport."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "graph-mobile.png",
+      "observation": "Graph scroll region above readable inspector and keyboard-accessible relationship list."
+    }
+  ]
+}

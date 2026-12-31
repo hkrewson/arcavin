@@ -1,0 +1,7 @@
+﻿"Panel","Title","Field","Category","Metric","Value","Records","Notes","Checked UTC","Source captured UTC","Mirror published UTC"
+"Source","Mirror","","","View version","1","","published","2026-12-31T03:22:52.257815093Z","2026-12-31T03:22:45.378169Z","2026-12-31T03:22:45.705986Z"
+"Publication","9edfe82c-1125-49cb-ab1d-970b3cda6853","","","Version","1","","","2026-12-31T03:22:52.257815093Z","2026-12-31T03:22:45.378169Z","2026-12-31T03:22:45.705986Z"
+"Summary 1","","","","count","2","2","2 included · 0 errors","2026-12-31T03:22:52.257815093Z","2026-12-31T03:22:45.378169Z","2026-12-31T03:22:45.705986Z"
+"Chart 1","Pages","postgresql delay volumes","","Base mirror","","","","2026-12-31T03:22:52.257815093Z","2026-12-31T03:22:45.378169Z","2026-12-31T03:22:45.705986Z"
+"Chart 1","Pages","postgresql delay series","","Parent mirror","","","","2026-12-31T03:22:52.257815093Z","2026-12-31T03:22:42.837618Z","2026-12-31T03:22:43.529218Z"
+"Chart 1","Pages","postgresql delay series · title","North","sum · pages","140","2","72796d6d-6150-8000-8000-000000000001","2026-12-31T03:22:52.257815093Z","2026-12-31T03:22:45.378169Z","2026-12-31T03:22:45.705986Z"

@@ -1,0 +1,24 @@
+# Disposable secondary project used only by the acceptance rehearsal.
+services:
+  agent:
+    networks: [edge, source-only]
+    depends_on:
+      source: {condition: service_healthy}
+  source:
+    image: postgres:17-bookworm@sha256:d37cf83f425854e3332fe14def56d7f1562ee512fe7b7888b9754e3b62d32a85
+    environment:
+      POSTGRES_DB: source_fixture
+      POSTGRES_PASSWORD: disposable-source-only
+    volumes:
+      - ../../tests/fixtures/source.sql:/docker-entrypoint-initdb.d/001.sql:ro
+    networks: [source-only]
+    healthcheck:
+      test: ["CMD","pg_isready","-h","127.0.0.1","-U","postgres","-d","source_fixture"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+networks:
+  edge:
+    external: true
+    name: arcavin-lab-${ARCAVIN_SITE}_edge
+  source-only: {internal: true}

@@ -1,0 +1,12 @@
+[package]
+name = "arcavin-policy"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+arcavin-domain = { path = "../domain" }
+
+[lints]
+workspace = true

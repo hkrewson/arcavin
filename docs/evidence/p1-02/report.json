@@ -1,0 +1,65 @@
+{
+  "contract": "../../design-contract.md — P1-02 Access surface",
+  "targetViewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Keyboard sign-in and axe WCAG 2 A/AA and 2.1 AA checks passed for unsigned/signed Access at desktop and mobile widths. Not a comprehensive accessibility certification."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Live screenshots inspected: desktop navigation and aligned detail rows; mobile top navigation, stacked name/save controls, readable scope and expiry, no horizontal overflow."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Pending identity response disables duplicate sign-in."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Unsigned view explains token access and contains no workspace data."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Invalid credentials and malformed identity response deny access; stale rename shows refresh guidance."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Storage failure is visible while previously confirmed identity remains displayed; server still enforces every request."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Live owner token sign-in against Rust/PostgreSQL succeeded. Browser test verifies revision-bearing rename and disconnect."
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "Viewer has no rename control; integration tests deny unauthorized writes and hidden tables."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop.png",
+      "observation": "Account overview captured with the current Arcavin interface and synthetic data."
+    },
+    {
+      "viewport": "390x900",
+      "artifact": "mobile.png",
+      "observation": "Account overview at phone width captured with the current Arcavin interface and synthetic data."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "disconnected.png",
+      "observation": "Sign-in form captured with the current Arcavin interface and synthetic data."
+    }
+  ],
+  "verification": {
+    "rust": "10 passing tests; strict Clippy and formatting",
+    "browser": "14 passing tests",
+    "integration": "Isolated identity test exercises policy, transaction rollback, restart and migration checksum drift; see npm run test:identity.",
+    "live": "live-check.json: no runtime errors, no persistent browser storage, no overflow"
+  },
+  "captureNote": "Screenshots refreshed for Arcavin on 2026-12-31. Original phase results describe the earlier milestone."
+}

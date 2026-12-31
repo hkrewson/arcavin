@@ -1,0 +1,61 @@
+{
+  "contract": "../../design-contract.md \u2014 P1-04 formulas and variables",
+  "targetViewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Keyboard reference insertion and native controls exercised by Playwright. Real and mocked desktop/mobile axe scans passed. Not a comprehensive accessibility certification."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Inspected rendered desktop and mobile screenshots: desktop editor and variables sit side by side; mobile stacks panels with wrapping reference controls and a contained scrolling record grid."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Existing managed-table loading tests pass. Formula save requires a current valid server preview; edits invalidate previous preview results."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Real empty.png captures a new formula panel before variables or definitions exist; dependencies show explanatory empty content."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Cycle preview preserves the draft and disables saving; real invalid-draft.png captures this path. API rollback tests preserve active definitions."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Existing record-load failure tests remove stale rows and provide recovery. Formula runtime errors use explicit error values, with dependency errors propagated."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Real browser created three scopes of variables, previewed and saved a formula, renamed/changed a variable, and recomputed after a base record edit."
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "Read-only UI test hides configuration writes. API checks deny editor/viewer schema escalation and scoped-owner global-variable writes."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop.png",
+      "observation": "Reference picker, server preview and scoped-variable editor fit the desktop surface."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile.png",
+      "observation": "Editor and variables stack; form controls fit; record grid scroll is contained."
+    }
+  ],
+  "verification": {
+    "date": "2026-12-17",
+    "rust": "16 tests passed; rustfmt and strict Clippy passed.",
+    "contracts": "Generated contract drift, TypeScript and production build checks passed.",
+    "browser": "25 Playwright tests passed.",
+    "integration": "304 API assertions passed in the formula suite, including earlier managed/identity behavior. Real browser workflow also passed; live-check.json records no runtime errors and zero axe violations.",
+    "ci": "Workflow updated to run the combined formula browser integration; no hosted CI run claimed."
+  }
+}

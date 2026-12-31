@@ -1,0 +1,156 @@
+.batch-tools,
+.batch-dialog footer,
+.batch-dialog .batch-clear {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.batch-tools {
+  margin: 0 0 10px;
+  font-size: var(--small);
+}
+.batch-tools button {
+  padding: 6px 10px;
+  min-height: 32px;
+}
+.studio-grid th input[type="checkbox"],
+.batch-dialog input[type="checkbox"] {
+  width: 16px;
+  min-height: 16px;
+  height: 16px;
+  vertical-align: middle;
+  margin: 0 5px;
+  accent-color: var(--green);
+}
+.batch-dialog {
+  color: inherit;
+  width: min(580px, 94vw);
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  padding: 22px;
+  max-height: 88vh;
+}
+.batch-dialog::backdrop {
+  background: var(--scrim);
+}
+.batch-dialog fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.batch-dialog h2 {
+  font-size: 19px;
+  margin: 0;
+}
+.batch-dialog p,
+.batch-dialog table {
+  font-size: var(--small);
+  line-height: 1.5;
+}
+.batch-dialog label {
+  margin-block: 10px;
+  overflow-wrap: anywhere;
+}
+.batch-dialog footer {
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+.batch-dialog .danger {
+  background: var(--danger);
+  color: var(--danger-bg);
+  border: 0;
+  border-radius: var(--radius);
+  padding: 10px 14px;
+}
+.batch-mapping {
+  max-height: 30vh;
+  overflow: auto;
+}
+.batch-dialog .batch-mapping label {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 1.5fr);
+  gap: 12px;
+  align-items: center;
+}
+.batch-preview {
+  overflow: auto;
+  max-height: 20vh;
+}
+.batch-preview table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.batch-preview :is(th, td) {
+  border: 1px solid var(--line);
+  text-align: left;
+  padding: 6px;
+  white-space: pre-wrap;
+  min-width: 66px;
+  overflow-wrap: anywhere;
+}
+.batch-preview th {
+  background: var(--canvas);
+}
+.studio-grid tr:has(input[type="checkbox"]:checked) td {
+  background: var(--hover);
+}
+.range-preview {
+  background: var(--surface);
+  color: var(--ink);
+  width: min(720px, 94vw);
+  overflow-wrap: anywhere;
+}
+.range-list {
+  max-height: 46vh;
+  overflow: auto;
+  font-size: var(--small);
+}
+.range-list > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+  gap: 8px;
+  padding: 10px 4px;
+  border-top: 1px solid var(--line);
+}
+.range-list span {
+  white-space: pre-wrap;
+}
+.range-list b {
+  grid-column: 1/-1;
+}
+.range-list b,
+.range-preview [role="alert"] {
+  color: var(--danger);
+}
+.history-dialog {
+  background: var(--surface);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.history-list {
+  overflow: auto;
+  max-height: 50vh;
+  font-size: var(--small);
+}
+.history-list article {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.history-list article p {
+  margin: 6px 0;
+}
+.history-list summary {
+  cursor: pointer;
+}
+.history-list details {
+  margin-bottom: 8px;
+}
+.history-list time,
+.history-list small {
+  color: var(--muted);
+}
+.history-dialog [role="alert"] {
+  color: var(--danger);
+}

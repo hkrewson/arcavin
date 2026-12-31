@@ -1,0 +1,49 @@
+{
+  "device": "iPhone 17 Pro",
+  "browser": "Safari",
+  "fixture": "Built Studio panels with disposable PostgreSQL mirrors and restricted actions",
+  "viewportCssPixels": 402,
+  "documentWidthCssPixels": 402,
+  "pair": {
+    "firstPass": {
+      "afterDismissal": "VoiceOver returned to Cancel pair refresh and read the button.",
+      "afterAction": "VoiceOver read the panel heading and continued down the page."
+    },
+    "retest": {
+      "change": "Focus the status of the affected pair after the action refreshes the panel.",
+      "safariStates": [
+        "queued",
+        "cancelled",
+        "queued",
+        "extracting",
+        "published"
+      ],
+      "documentFocus": "Pair status",
+      "listener": "VoiceOver announced status at each stage the listener reported. Safari recorded the final publication after that report. The exact final spoken wording was not separately confirmed."
+    }
+  },
+  "single": {
+    "safariStates": [
+      "queued",
+      "extracting attempt 1",
+      "extracting attempt 2",
+      "source query timed out",
+      "queued",
+      "published"
+    ],
+    "documentFocusAfterStart": "Sync progress",
+    "documentFocusAfterDismissal": "Cancel sync",
+    "documentFocusAfterRetry": "Sync progress",
+    "retryPublishedRows": 10002,
+    "listener": "The initial cursor position was unclear. VoiceOver began reading the manual sync section after a delay, announced the timeout and landed on Manual, published after retry.",
+    "originalDismissal": "Safari reported Cancel sync, but VoiceOver landed on the transfer description.",
+    "retest": {
+      "change": "Keep syncing replaces Cancel sync on the same button during confirmation. A separate button confirms cancellation.",
+      "documentFocus": [
+        "Keep syncing",
+        "Cancel sync"
+      ],
+      "listener": "VoiceOver landed on Cancel sync after Keep syncing."
+    }
+  }
+}

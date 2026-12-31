@@ -1,0 +1,8 @@
+﻿"Panel","Title","Field","Category","Metric","Value","Records","Notes","Checked UTC","Source captured UTC","Mirror published UTC"
+"Source","Mirror","","","View version","1","","Paired mirror","2026-12-31T18:53:58.644132843Z","2026-12-31T18:53:54.768232Z","2026-12-31T18:53:55.541339Z"
+"Publication","ae54982b-8249-48e9-8cb0-bef1d4a3aab4","","","Version","1","","","2026-12-31T18:53:58.644132843Z","2026-12-31T18:53:54.768232Z","2026-12-31T18:53:55.541339Z"
+"Summary 1","","","","count","2","2","2 included · 0 errors","2026-12-31T18:53:58.644132843Z","2026-12-31T18:53:54.768232Z","2026-12-31T18:53:55.541339Z"
+"Summary 2","","Double pages","","sum","280","2","2 included · 0 errors · Calculated live while the cache updates","2026-12-31T18:53:58.644132843Z","2026-12-31T18:53:54.768232Z","2026-12-31T18:53:55.541339Z"
+"Chart 1","Pages","sqlite edit_volumes edit_volumes_volumes","","Base mirror","","","Published together","2026-12-31T18:53:58.644132843Z","2026-12-31T18:53:54.768232Z","2026-12-31T18:53:55.541339Z"
+"Chart 1","Pages","sqlite edit_volumes edit_volumes_series","","Parent mirror","","","Published together","2026-12-31T18:53:58.644132843Z","2026-12-31T18:53:54.262985Z","2026-12-31T18:53:55.541339Z"
+"Chart 1","Pages","sqlite edit_volumes edit_volumes_series · title","South","sum · pages","140","2","72796d6d-6150-8000-8000-000000000001","2026-12-31T18:53:58.644132843Z","2026-12-31T18:53:54.768232Z","2026-12-31T18:53:55.541339Z"

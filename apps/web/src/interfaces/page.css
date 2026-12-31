@@ -1,0 +1,223 @@
+.pb-editor,
+.pb-sections,
+.pb-field,
+.pb-editor label,
+.pb-detail dl,
+.pb-detail dl > div,
+.pb-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.pb-editor {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.pb-editor input {
+  padding: 8px;
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  min-width: 0;
+}
+.pb-editor label {
+  font-weight: 600;
+}
+.pb-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px;
+}
+.pb-row button,
+.pb-previews button {
+  font: inherit;
+  min-width: 32px;
+  min-height: 34px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.pb-row button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.pb-row .pb-name {
+  text-align: left;
+  padding: 6px;
+  overflow-wrap: anywhere;
+}
+.pb-field {
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px;
+  cursor: grab;
+}
+.pb-field select {
+  font-size: var(--caption);
+}
+.pb-row button[aria-pressed="true"],
+.pb-previews button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--selection);
+  border-color: currentColor;
+  font-weight: 600;
+}
+.pb-canvas,
+.pb-collection,
+.pb-detail {
+  min-width: 0;
+}
+.pb-previews {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.pb-previews strong {
+  margin-right: auto;
+}
+.pb-viewport {
+  container: preview / inline-size;
+  margin-inline: auto;
+}
+.pb-viewport:not([data-size="fit"]) {
+  padding: 10px;
+  border: 1px dashed var(--control);
+  border-radius: var(--panel-radius);
+  background: var(--canvas);
+}
+.pb-viewport[data-size="phone"] {
+  max-width: 375px;
+}
+.pb-viewport[data-size="tablet"] {
+  max-width: 768px;
+}
+.pb-collection {
+  container: records / inline-size;
+}
+.pb-page {
+  align-items: start;
+  gap: 14px;
+}
+.pb-detail {
+  container: detail / inline-size;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+}
+.pb-detail > section,
+.pb-title {
+  padding: 16px;
+}
+.pb-title {
+  background: var(--selection);
+  border-radius: var(--panel-radius) var(--panel-radius) 0 0;
+}
+.pb-title span,
+.pb-detail p {
+  font-size: var(--caption);
+  color: var(--muted);
+}
+.pb-title h3 {
+  margin-top: 6px;
+}
+.pb-detail > section {
+  border-top: 1px solid var(--line);
+}
+.pb-detail h4 {
+  margin: 0 0 14px;
+  font-size: var(--body);
+}
+.pb-detail dl {
+  margin: 0;
+  gap: 16px;
+}
+.pb-detail dl > div {
+  gap: 4px;
+  padding: 0;
+  border: 0;
+}
+.pb-detail dd {
+  white-space: pre-wrap;
+}
+.if-records li[data-selected="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.if-records h3 button {
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 0;
+  min-height: 30px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.if-records h3 button:hover {
+  text-decoration: underline;
+}
+@container preview (min-width:650px) {
+  .pb-page[data-position="right"] {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  .pb-page[data-position="left"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+  .pb-page[data-position="left"] .pb-detail {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .pb-page:is([data-position="left"], [data-position="right"]) .pb-detail {
+    position: sticky;
+    top: 12px;
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+  }
+}
+@container detail (min-width:330px) {
+  .pb-detail dl[data-columns="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.pb-detail h4 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pb-edit {
+  font-size: var(--small);
+  color: var(--accent);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  min-height: 30px;
+}
+.pb-back {
+  margin: 0 16px 16px;
+}
+.pb-detail {
+  scroll-margin-block-start: 12px;
+}
+.pb-collection .board-card:has(.board-open[aria-pressed="true"]),
+.pb-collection :is(.cal-open, .tl-row, .gallery-card)[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  background: var(--selection);
+  color: var(--ink);
+}
+.if-modes > label {
+  display: grid;
+  gap: 6px;
+  flex-basis: 100%;
+  min-width: 0;
+}

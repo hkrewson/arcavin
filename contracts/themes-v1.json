@@ -1,0 +1,179 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "arcavin-classic",
+    "name": "Classic",
+    "light": {
+      "canvas": "#f6f7fb",
+      "surface": "#ffffff",
+      "ink": "#1e2339",
+      "muted": "#5a647a",
+      "line": "#dee2ec",
+      "control": "#788980",
+      "hover": "#eff2f8",
+      "accent": "#1658c7",
+      "pressed": "#143b98",
+      "on-accent": "#ffffff",
+      "focus": "#1658c7",
+      "selection": "#e3eeff",
+      "success": "#106247",
+      "success-bg": "#def3e9",
+      "info": "#24599a",
+      "info-bg": "#e6efff",
+      "warn": "#80500a",
+      "warn-bg": "#fff1ce",
+      "danger": "#a12b3c",
+      "danger-bg": "#ffe7eb",
+      "secondary": "#6240a3",
+      "secondary-bg": "#efe9ff"
+    },
+    "dark": {
+      "canvas": "#10131e",
+      "surface": "#181c2a",
+      "ink": "#f5f6fc",
+      "muted": "#aeb6ca",
+      "line": "#33394c",
+      "control": "#81968b",
+      "hover": "#24293d",
+      "accent": "#8cbaff",
+      "pressed": "#c2deff",
+      "on-accent": "#091831",
+      "focus": "#8cbaff",
+      "selection": "#1a3157",
+      "success": "#9ce3c9",
+      "success-bg": "#204738",
+      "info": "#b1cfff",
+      "info-bg": "#253e61",
+      "warn": "#ffda93",
+      "warn-bg": "#4c391d",
+      "danger": "#ffb6c1",
+      "danger-bg": "#522b35",
+      "secondary": "#d6beff",
+      "secondary-bg": "#3f315c"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "arcavin-graphite",
+    "name": "Graphite",
+    "tokens": {
+      "layout": {
+        "radius": 4,
+        "panelRadius": 7
+      },
+      "effects": {
+        "shadow": "none"
+      }
+    },
+    "light": {
+      "canvas": "#f4f5f6",
+      "ink": "#202329",
+      "muted": "#505660",
+      "line": "#d8dbe0",
+      "hover": "#eaecf0",
+      "control": "#767d89",
+      "accent": "#323740",
+      "pressed": "#181b21",
+      "focus": "#454b58",
+      "selection": "#e3e6eb"
+    },
+    "dark": {
+      "canvas": "#151619",
+      "surface": "#212329",
+      "ink": "#fafafa",
+      "muted": "#bfc2ca",
+      "line": "#40444d",
+      "hover": "#32353b",
+      "accent": "#e1e3e9",
+      "pressed": "#ffffff",
+      "on-accent": "#191b20",
+      "focus": "#c7ccd7",
+      "selection": "#393e49"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "arcavin-indigo",
+    "name": "Indigo",
+    "tokens": {
+      "layout": {
+        "radius": 10,
+        "panelRadius": 16
+      }
+    },
+    "light": {
+      "canvas": "#f6f6ff",
+      "ink": "#22243f",
+      "muted": "#575a77",
+      "line": "#dedff1",
+      "hover": "#eeefff",
+      "control": "#787f9b",
+      "accent": "#4945be",
+      "pressed": "#35318c",
+      "focus": "#5445c4",
+      "selection": "#e8e8ff"
+    },
+    "dark": {
+      "canvas": "#141528",
+      "surface": "#20213b",
+      "ink": "#f3f3ff",
+      "muted": "#c2c3e0",
+      "line": "#414462",
+      "hover": "#323454",
+      "accent": "#babaff",
+      "pressed": "#d7d7ff",
+      "on-accent": "#22204d",
+      "focus": "#c1baff",
+      "selection": "#383966"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "arcavin-high-contrast",
+    "name": "High Contrast",
+    "tokens": {
+      "layout": {
+        "radius": 2,
+        "panelRadius": 4,
+        "gridRowHeight": 40
+      },
+      "typography": {
+        "fontSize": 16
+      },
+      "icons": {
+        "stroke": 2.2,
+        "size": 19
+      },
+      "effects": {
+        "shadow": "none"
+      }
+    },
+    "light": {
+      "canvas": "#ffffff",
+      "surface": "#ffffff",
+      "ink": "#000000",
+      "muted": "#121212",
+      "line": "#383838",
+      "control": "#000000",
+      "hover": "#e2ecff",
+      "accent": "#00288c",
+      "pressed": "#000000",
+      "focus": "#760075",
+      "selection": "#c1f5df"
+    },
+    "dark": {
+      "canvas": "#000000",
+      "surface": "#000000",
+      "ink": "#ffffff",
+      "muted": "#ffffff",
+      "line": "#cecece",
+      "control": "#ffffff",
+      "hover": "#203645",
+      "accent": "#ffed70",
+      "pressed": "#ffffff",
+      "on-accent": "#000000",
+      "focus": "#52faff",
+      "selection": "#004a42"
+    }
+  }
+]

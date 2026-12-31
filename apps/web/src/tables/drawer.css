@@ -1,0 +1,163 @@
+.record-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(440px, 100vw);
+  height: 100dvh;
+  max-width: 100%;
+  max-height: 100dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  padding: 0;
+  z-index: 15;
+  scroll-padding-top: 155px;
+  scroll-padding-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+.drawer-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface);
+  padding: 12px 18px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.drawer-line,
+.drawer-table {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--small);
+  color: var(--muted);
+}
+.drawer-table {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.drawer-table svg {
+  flex: none;
+}
+.ry .drawer-line .r-btn {
+  padding: 5px 8px;
+  min-width: 32px;
+}
+.drawer-title {
+  font-size: var(--section);
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 6px 0 10px;
+  outline: none;
+}
+.record-drawer .record-editor {
+  padding: 18px 22px 32px;
+  margin: 0;
+  border: none;
+  max-width: none;
+}
+.record-drawer .record-field {
+  margin: 12px 0;
+}
+.record-drawer .record-field > label:first-child {
+  font-size: var(--small);
+}
+.record-drawer .record-meta {
+  margin: 6px 0 12px;
+}
+.record-drawer .related-panel {
+  padding-top: 16px;
+}
+.record-drawer .related-list > div {
+  background: var(--canvas);
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin: 8px 0;
+}
+.record-drawer .related-list .text-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.record-drawer .related-list svg {
+  flex: none;
+}
+.drawer-head p {
+  margin: 4px 0;
+  max-height: 12dvh;
+  overflow: auto;
+}
+@media (min-width: 1101px) {
+  .data-area:has(.record-drawer) {
+    padding-right: 440px;
+  }
+}
+@media (max-width: 1100px) {
+  body:has(.record-drawer[open]) {
+    overflow: hidden;
+  }
+  .record-drawer::backdrop {
+    background: var(--scrim);
+  }
+}
+@media (max-width: 800px) {
+  .record-drawer {
+    width: 100vw;
+    border: none;
+  }
+
+  .drawer-head {
+    padding: 8px 12px;
+  }
+  .record-drawer .record-editor {
+    padding: 16px;
+  }
+}
+.record-drawer .record-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.record-drawer .record-actions > button {
+  font-size: var(--small);
+  padding: 6px 8px;
+}
+.record-drawer .draft-label {
+  color: var(--muted);
+}
+.record-drawer .drawer-title:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+@media (max-height: 500px) {
+  .record-drawer .drawer-head {
+    position: static;
+  }
+  .record-drawer {
+    scroll-padding-block-start: 12px;
+  }
+}
+@media (max-width: 420px) {
+  .ry .drawer-line .r-btn {
+    min-height: 40px;
+  }
+  .record-drawer .drawer-line {
+    gap: 3px;
+  }
+  .drawer-head {
+    padding-inline: 10px;
+  }
+}

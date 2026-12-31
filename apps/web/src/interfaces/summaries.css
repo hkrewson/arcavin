@@ -1,0 +1,62 @@
+.summary-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.summary-grid article {
+  display: grid;
+  flex: 1 1 175px;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+.summary-grid article[data-chart="true"] {
+  flex-basis: 100%;
+}
+.summary-grid h3 {
+  margin: 0;
+  font-size: inherit;
+}
+.summary-grid strong {
+  font-size: 1.65rem;
+  line-height: 1.25;
+}
+.summary-grid small {
+  color: var(--muted);
+}
+.summary-bars {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 4px 0;
+  padding: 0;
+}
+.summary-bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+}
+.summary-bars li > div {
+  grid-column: 1/-1;
+  background: var(--canvas);
+  border-radius: 4px;
+}
+.summary-bars li > div > div {
+  height: 8px;
+  background: var(--accent);
+  border-radius: inherit;
+}
+.pb-field.summary-option {
+  cursor: default;
+}
+.summary-option select {
+  min-width: 0;
+  width: 100%;
+}

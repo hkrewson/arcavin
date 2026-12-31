@@ -1,0 +1,7 @@
+﻿"Panel","Title","Field","Category","Metric","Value","Records","Notes","Checked UTC","Source captured UTC","Mirror published UTC"
+"Source","Mirror","","","View version","1","","published","2026-12-31T03:23:43.704699922Z","2026-12-31T03:23:36.702075Z","2026-12-31T03:23:37.050831Z"
+"Publication","01302b30-4f51-4eb5-90f8-bebad77368c2","","","Version","1","","","2026-12-31T03:23:43.704699922Z","2026-12-31T03:23:36.702075Z","2026-12-31T03:23:37.050831Z"
+"Summary 1","","","","count","2","2","2 included · 0 errors","2026-12-31T03:23:43.704699922Z","2026-12-31T03:23:36.702075Z","2026-12-31T03:23:37.050831Z"
+"Chart 1","Pages","mysql retry retry_volumes","","Base mirror","","","","2026-12-31T03:23:43.704699922Z","2026-12-31T03:23:36.702075Z","2026-12-31T03:23:37.050831Z"
+"Chart 1","Pages","mysql retry retry_series","","Parent mirror","","","","2026-12-31T03:23:43.704699922Z","2026-12-31T03:23:34.166763Z","2026-12-31T03:23:34.955263Z"
+"Chart 1","Pages","mysql retry retry_series · title","North","sum · pages","140","2","72796d6d-6150-8000-8000-000000000001","2026-12-31T03:23:43.704699922Z","2026-12-31T03:23:36.702075Z","2026-12-31T03:23:37.050831Z"

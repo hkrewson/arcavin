@@ -1,0 +1,66 @@
+.linked-level,
+.linked-picker,
+.linked-level label,
+.linked-picker label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+}
+.linked-picker,
+.linked-level .linked-level {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.linked-picker > div,
+.linked-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.linked-picker > div {
+  background: var(--canvas);
+  padding: 6px;
+  border-radius: var(--radius);
+}
+.linked-level h4,
+.linked-level h5,
+.linked-level p {
+  margin: 0;
+}
+.linked-level h5 {
+  font-size: var(--body);
+}
+.linked-level input,
+.linked-entry {
+  width: 100%;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--control);
+  color: inherit;
+  padding: 9px;
+  font: inherit;
+  border-radius: var(--radius);
+}
+.linked-entry {
+  text-align: left;
+  cursor: pointer;
+  border-color: var(--line);
+  color: var(--accent);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.linked-entry:hover,
+.linked-entry:focus-visible {
+  background: var(--selection);
+}
+.linked-level label,
+.linked-picker label {
+  font-weight: 600;
+}
+.linked-level select,
+.linked-picker select {
+  width: 100%;
+  font-weight: 400;
+}

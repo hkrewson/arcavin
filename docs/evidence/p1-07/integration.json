@@ -1,0 +1,22 @@
+{
+  "checks": [
+    "repeatable-read snapshot across concurrent source commit",
+    "complete bounded snapshot with marker",
+    "owner authorization",
+    "request retry deduplication",
+    "one active run per mirror",
+    "two workers publish once",
+    "restart from private staging",
+    "typed exact decimal/null/zero import",
+    "source ownership enforced",
+    "local annotation preservation",
+    "absent and reappearing rows",
+    "atomic publication and audit/outbox rollback",
+    "row and byte bounds, decimal overflow and schema drift preserve prior publication",
+    "empty snapshot",
+    "definition cancellation",
+    "scheduled run",
+    "staging cleanup",
+    "revoked token cannot publish staged snapshot"
+  ]
+}

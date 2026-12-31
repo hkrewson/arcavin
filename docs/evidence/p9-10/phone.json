@@ -1,0 +1,26 @@
+{
+  "device": "iPhone 17 Pro",
+  "browser": "Safari",
+  "fixture": "Studio sync panel, disposable PostgreSQL mirror",
+  "viewportCssPixels": 402,
+  "documentWidthCssPixels": 402,
+  "observedLiveRegionText": [
+    "Manual sync, large transfer, full snapshot, published, attempt 1",
+    "Manual sync, large transfer, full snapshot, queued",
+    "Manual sync, large transfer, full snapshot, extracting, attempt 1",
+    "Manual sync, large transfer, full snapshot, extracting, attempt 2",
+    "Manual sync, large transfer, full snapshot, failed, attempt 2, Source query timed out",
+    "Manual sync, large transfer, full snapshot, queued",
+    "Manual sync, large transfer, full snapshot, published, attempt 1"
+  ],
+  "documentFocusAfterStart": "Sync progress",
+  "documentFocusAfterRetry": "Sync progress",
+  "retryPublishedRows": 10002,
+  "notes": "DOM observations only. No audio recorded.",
+  "cancellationSession": {
+    "confirmed": "Cancelled by owner",
+    "documentFocusAfterDismissal": "Cancel sync",
+    "stateAfterDismissal": "extracting",
+    "attempt": 2
+  }
+}

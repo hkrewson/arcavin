@@ -1,0 +1,50 @@
+.link-picker {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 12px;
+  border-radius: var(--panel-radius);
+  font-size: var(--small);
+  overflow-wrap: anywhere;
+}
+.link-matches,
+.link-selection > div {
+  max-height: min(32vh, 260px);
+  overflow: auto;
+}
+.related-panel .link-matches label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.link-matches label:has(:checked) {
+  background: var(--canvas);
+}
+.link-matches small {
+  display: block;
+  color: var(--muted);
+}
+.related-panel .link-matches input {
+  width: 17px;
+  height: 17px;
+  min-height: 17px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--green);
+}
+.link-selection {
+  margin-block: 10px;
+}
+.link-selection button.quiet {
+  white-space: normal;
+  max-width: 100%;
+  padding: 6px;
+  margin: 3px;
+}
+.link-picker [role="alert"] {
+  color: var(--danger);
+}

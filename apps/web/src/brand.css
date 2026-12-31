@@ -1,0 +1,17 @@
+.arcavin-logo {
+  display: inline-flex;
+  width: 136px;
+  max-width: 100%;
+}
+.arcavin-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.arcavin-logo img + img,
+[data-theme="dark"] .arcavin-logo img:first-child {
+  display: none;
+}
+[data-theme="dark"] .arcavin-logo img + img {
+  display: block;
+}

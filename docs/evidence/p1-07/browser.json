@@ -1,0 +1,20 @@
+{
+  "scans": [
+    {
+      "viewport": "1440x900",
+      "violations": 0
+    },
+    {
+      "viewport": "390x844",
+      "violations": 0
+    }
+  ],
+  "runtimeErrors": [],
+  "checks": [
+    "source fields read only",
+    "record create/delete hidden",
+    "local annotation saved",
+    "absent record provenance",
+    "failure retains published data"
+  ]
+}

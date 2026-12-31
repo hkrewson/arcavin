@@ -1,0 +1,954 @@
+{
+  "postgres": "17.7 (Debian 17.7-3.pgdg12+1)",
+  "before": {
+    "rows": 0,
+    "logicalBatchBytes": 0,
+    "encodedBytes": 0,
+    "memberRows": 0,
+    "bytes": 0,
+    "batches": 0,
+    "attempts": 0,
+    "allocatedBytes": 557056
+  },
+  "cycles": [
+    {
+      "paired": false,
+      "cycle": 1,
+      "timings": {
+        "large": {
+          "queueMs": 105,
+          "publishedMs": 1293
+        },
+        "parent": {
+          "queueMs": 1290,
+          "publishedMs": 5723
+        },
+        "child": {
+          "queueMs": 3612,
+          "publishedMs": 6693
+        },
+        "standard": {
+          "queueMs": 4008,
+          "publishedMs": 7230
+        }
+      },
+      "largeSource": [
+        30.061,
+        34.646
+      ],
+      "warehouse": {
+        "bothSamples": 0,
+        "maxGapMs": 9.904,
+        "parentMs": [
+          164.163,
+          168.674
+        ],
+        "childMs": [
+          144.203,
+          148.726
+        ]
+      },
+      "workerPeakBytes": [
+        5476352,
+        20234240,
+        5431296,
+        5226496,
+        7274496,
+        7233536,
+        6189056,
+        5922816,
+        5488640,
+        4927488,
+        5664768
+      ],
+      "staging": [
+        {
+          "rows": 10002,
+          "logicalBatchBytes": 12145570,
+          "encodedBytes": 10000000,
+          "memberRows": 0,
+          "bytes": 11608290,
+          "batches": 20,
+          "attempts": 1,
+          "allocatedBytes": 14606336
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 14606336
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 14606336
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 14606336
+        },
+        {
+          "rows": 1000,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 1000,
+          "bytes": 160968,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 14688256
+        },
+        {
+          "rows": 1000,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 1000,
+          "bytes": 160968,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 14688256
+        },
+        {
+          "rows": 2000,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 2000,
+          "bytes": 325932,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 14778368
+        },
+        {
+          "rows": 1000,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 1000,
+          "bytes": 164964,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 14786560
+        },
+        {
+          "rows": 1003,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 1000,
+          "bytes": 165635,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 14786560
+        },
+        {
+          "rows": 3,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 671,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 14786560
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 14786560
+        }
+      ],
+      "after": {
+        "rows": 0,
+        "logicalBatchBytes": 0,
+        "encodedBytes": 0,
+        "memberRows": 0,
+        "bytes": 0,
+        "batches": 0,
+        "attempts": 0,
+        "allocatedBytes": 14786560
+      }
+    },
+    {
+      "paired": false,
+      "cycle": 2,
+      "timings": {
+        "large": {
+          "queueMs": 112,
+          "publishedMs": 948
+        },
+        "parent": {
+          "queueMs": 944,
+          "publishedMs": 3771
+        },
+        "child": {
+          "queueMs": 1675,
+          "publishedMs": 4731
+        },
+        "standard": {
+          "queueMs": 2051,
+          "publishedMs": 5260
+        }
+      },
+      "largeSource": [
+        29.906,
+        34.222
+      ],
+      "warehouse": {
+        "bothSamples": 0,
+        "maxGapMs": 6.145,
+        "parentMs": [
+          166.359,
+          170.944
+        ],
+        "childMs": [
+          144.741,
+          149.076
+        ]
+      },
+      "workerPeakBytes": [
+        6172672,
+        20316160,
+        7225344,
+        5390336,
+        6049792,
+        5398528,
+        6438912,
+        6012928,
+        8015872,
+        4968448,
+        5230592
+      ],
+      "staging": [
+        {
+          "rows": 10002,
+          "logicalBatchBytes": 12145570,
+          "encodedBytes": 10000000,
+          "memberRows": 0,
+          "bytes": 11608290,
+          "batches": 20,
+          "attempts": 1,
+          "allocatedBytes": 28966912
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 28966912
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 28966912
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 28966912
+        },
+        {
+          "rows": 1000,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 1000,
+          "bytes": 160968,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 29057024
+        },
+        {
+          "rows": 1000,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 1000,
+          "bytes": 160968,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 29057024
+        },
+        {
+          "rows": 2000,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 2000,
+          "bytes": 325932,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 29138944
+        },
+        {
+          "rows": 1000,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 1000,
+          "bytes": 164964,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 29138944
+        },
+        {
+          "rows": 1003,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 1000,
+          "bytes": 165635,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 29138944
+        },
+        {
+          "rows": 3,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 671,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 29138944
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 29138944
+        }
+      ],
+      "after": {
+        "rows": 0,
+        "logicalBatchBytes": 0,
+        "encodedBytes": 0,
+        "memberRows": 0,
+        "bytes": 0,
+        "batches": 0,
+        "attempts": 0,
+        "allocatedBytes": 29138944
+      }
+    },
+    {
+      "paired": false,
+      "cycle": 3,
+      "timings": {
+        "large": {
+          "queueMs": 107,
+          "publishedMs": 1135
+        },
+        "parent": {
+          "queueMs": 1132,
+          "publishedMs": 4026
+        },
+        "child": {
+          "queueMs": 1879,
+          "publishedMs": 4958
+        },
+        "standard": {
+          "queueMs": 2283,
+          "publishedMs": 5522
+        }
+      },
+      "largeSource": [
+        31.177,
+        35.813
+      ],
+      "warehouse": {
+        "bothSamples": 0,
+        "maxGapMs": 9.829,
+        "parentMs": [
+          153.055,
+          157.508
+        ],
+        "childMs": [
+          170.751,
+          175.113
+        ]
+      },
+      "workerPeakBytes": [
+        7495680,
+        21618688,
+        5173248,
+        5386240,
+        7233536,
+        7757824,
+        6316032,
+        5492736,
+        6172672,
+        7757824,
+        5660672
+      ],
+      "staging": [
+        {
+          "rows": 10002,
+          "logicalBatchBytes": 12145570,
+          "encodedBytes": 10000000,
+          "memberRows": 0,
+          "bytes": 11608290,
+          "batches": 20,
+          "attempts": 1,
+          "allocatedBytes": 43663360
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 43663360
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 43663360
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 43663360
+        },
+        {
+          "rows": 1000,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 1000,
+          "bytes": 160968,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 43753472
+        },
+        {
+          "rows": 1000,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 1000,
+          "bytes": 160968,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 43753472
+        },
+        {
+          "rows": 2000,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 2000,
+          "bytes": 325932,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 43851776
+        },
+        {
+          "rows": 1000,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 1000,
+          "bytes": 164964,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 43851776
+        },
+        {
+          "rows": 1003,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 1000,
+          "bytes": 165635,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 43851776
+        },
+        {
+          "rows": 3,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 671,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 43851776
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 43851776
+        }
+      ],
+      "after": {
+        "rows": 0,
+        "logicalBatchBytes": 0,
+        "encodedBytes": 0,
+        "memberRows": 0,
+        "bytes": 0,
+        "batches": 0,
+        "attempts": 0,
+        "allocatedBytes": 43851776
+      }
+    },
+    {
+      "paired": true,
+      "cycle": 1,
+      "timings": {
+        "large": {
+          "queueMs": 105,
+          "publishedMs": 1214
+        },
+        "parent": {
+          "queueMs": 111,
+          "publishedMs": 3290
+        },
+        "child": {
+          "queueMs": 111,
+          "publishedMs": 3290
+        },
+        "standard": {
+          "queueMs": 791,
+          "publishedMs": 4015
+        }
+      },
+      "largeSource": [
+        31.24,
+        35.728
+      ],
+      "warehouse": {
+        "bothSamples": 62,
+        "maxGapMs": 5.992,
+        "parentMs": [
+          156.171,
+          160.781
+        ],
+        "childMs": [
+          316.678,
+          321.505
+        ]
+      },
+      "workerPeakBytes": [
+        4972544,
+        5230592,
+        21733376,
+        5443584,
+        7270400,
+        5226496,
+        6934528,
+        5455872
+      ],
+      "staging": [
+        {
+          "rows": 10002,
+          "logicalBatchBytes": 12145570,
+          "encodedBytes": 10000000,
+          "memberRows": 0,
+          "bytes": 11608290,
+          "batches": 20,
+          "attempts": 1,
+          "allocatedBytes": 58351616
+        },
+        {
+          "rows": 10002,
+          "logicalBatchBytes": 12145570,
+          "encodedBytes": 10000000,
+          "memberRows": 0,
+          "bytes": 11608290,
+          "batches": 20,
+          "attempts": 1,
+          "allocatedBytes": 58376192
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 58376192
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 58376192
+        },
+        {
+          "rows": 2000,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 2000,
+          "bytes": 325932,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 58392576
+        },
+        {
+          "rows": 2003,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 2000,
+          "bytes": 326603,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 58392576
+        },
+        {
+          "rows": 3,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 671,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 58392576
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 58392576
+        }
+      ],
+      "after": {
+        "rows": 0,
+        "logicalBatchBytes": 0,
+        "encodedBytes": 0,
+        "memberRows": 0,
+        "bytes": 0,
+        "batches": 0,
+        "attempts": 0,
+        "allocatedBytes": 58392576
+      }
+    },
+    {
+      "paired": true,
+      "cycle": 2,
+      "timings": {
+        "large": {
+          "queueMs": 105,
+          "publishedMs": 1536
+        },
+        "parent": {
+          "queueMs": 111,
+          "publishedMs": 3609
+        },
+        "child": {
+          "queueMs": 110,
+          "publishedMs": 3609
+        },
+        "standard": {
+          "queueMs": 1130,
+          "publishedMs": 4344
+        }
+      },
+      "largeSource": [
+        32.836,
+        37.665
+      ],
+      "warehouse": {
+        "bothSamples": 69,
+        "maxGapMs": 6.046,
+        "parentMs": [
+          168.755,
+          173.751
+        ],
+        "childMs": [
+          321.185,
+          325.942
+        ]
+      },
+      "workerPeakBytes": [
+        7782400,
+        5230592,
+        21057536,
+        5230592,
+        7237632,
+        4968448,
+        5214208,
+        7753728
+      ],
+      "staging": [
+        {
+          "rows": 10002,
+          "logicalBatchBytes": 12145570,
+          "encodedBytes": 10000000,
+          "memberRows": 0,
+          "bytes": 11608290,
+          "batches": 20,
+          "attempts": 1,
+          "allocatedBytes": 59424768
+        },
+        {
+          "rows": 10002,
+          "logicalBatchBytes": 12145570,
+          "encodedBytes": 10000000,
+          "memberRows": 0,
+          "bytes": 11608290,
+          "batches": 20,
+          "attempts": 1,
+          "allocatedBytes": 59424768
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 59424768
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 59424768
+        },
+        {
+          "rows": 2000,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 2000,
+          "bytes": 325932,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 59580416
+        },
+        {
+          "rows": 2003,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 2000,
+          "bytes": 326603,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 59580416
+        },
+        {
+          "rows": 3,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 671,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 59580416
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 59580416
+        }
+      ],
+      "after": {
+        "rows": 0,
+        "logicalBatchBytes": 0,
+        "encodedBytes": 0,
+        "memberRows": 0,
+        "bytes": 0,
+        "batches": 0,
+        "attempts": 0,
+        "allocatedBytes": 59580416
+      }
+    },
+    {
+      "paired": true,
+      "cycle": 3,
+      "timings": {
+        "large": {
+          "queueMs": 117,
+          "publishedMs": 1402
+        },
+        "parent": {
+          "queueMs": 123,
+          "publishedMs": 3505
+        },
+        "child": {
+          "queueMs": 122,
+          "publishedMs": 3505
+        },
+        "standard": {
+          "queueMs": 991,
+          "publishedMs": 4221
+        }
+      },
+      "largeSource": [
+        32.037,
+        35.673
+      ],
+      "warehouse": {
+        "bothSamples": 65,
+        "maxGapMs": 10.368,
+        "parentMs": [
+          161.913,
+          166.935
+        ],
+        "childMs": [
+          318.373,
+          323.261
+        ]
+      },
+      "workerPeakBytes": [
+        5136384,
+        6701056,
+        21733376,
+        7278592,
+        6692864,
+        4919296,
+        5234688,
+        4943872
+      ],
+      "staging": [
+        {
+          "rows": 10002,
+          "logicalBatchBytes": 12145570,
+          "encodedBytes": 10000000,
+          "memberRows": 0,
+          "bytes": 11608290,
+          "batches": 20,
+          "attempts": 1,
+          "allocatedBytes": 60604416
+        },
+        {
+          "rows": 10002,
+          "logicalBatchBytes": 12145570,
+          "encodedBytes": 10000000,
+          "memberRows": 0,
+          "bytes": 11608290,
+          "batches": 20,
+          "attempts": 1,
+          "allocatedBytes": 60604416
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 60604416
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 60604416
+        },
+        {
+          "rows": 2000,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 2000,
+          "bytes": 325932,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 60776448
+        },
+        {
+          "rows": 2003,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 2000,
+          "bytes": 326603,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 60776448
+        },
+        {
+          "rows": 3,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 671,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 60776448
+        },
+        {
+          "rows": 0,
+          "logicalBatchBytes": 0,
+          "encodedBytes": 0,
+          "memberRows": 0,
+          "bytes": 0,
+          "batches": 0,
+          "attempts": 0,
+          "allocatedBytes": 60776448
+        }
+      ],
+      "after": {
+        "rows": 0,
+        "logicalBatchBytes": 0,
+        "encodedBytes": 0,
+        "memberRows": 0,
+        "bytes": 0,
+        "batches": 0,
+        "attempts": 0,
+        "allocatedBytes": 60776448
+      }
+    }
+  ]
+}

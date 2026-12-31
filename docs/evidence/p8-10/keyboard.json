@@ -1,0 +1,32 @@
+{
+  "browser": "156.0.8078.4",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "axe": {
+    "name": "axe-core",
+    "version": "4.14.1"
+  },
+  "passed": [
+    "aria-allowed-attr",
+    "aria-conditional-attr",
+    "aria-deprecated-role",
+    "aria-prohibited-attr",
+    "aria-required-attr",
+    "aria-roles",
+    "aria-valid-attr-value",
+    "aria-valid-attr",
+    "button-name",
+    "color-contrast",
+    "form-field-multiple-labels",
+    "label",
+    "list",
+    "listitem",
+    "nested-interactive",
+    "select-name",
+    "summary-name"
+  ],
+  "incomplete": [],
+  "violations": []
+}

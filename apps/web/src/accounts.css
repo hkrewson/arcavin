@@ -1,0 +1,347 @@
+.account-form,
+.token-alternate,
+.access-panel form:has(#access-token) {
+  max-width: 430px;
+}
+.account-form p,
+.people p {
+  color: var(--muted);
+  font-size: var(--small);
+  line-height: 1.6;
+}
+.account-tabs,
+.people-actions,
+.invite,
+.grant {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.account-tabs {
+  margin-top: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.account-tabs button,
+.people-actions button {
+  background: transparent;
+  color: var(--green);
+  padding: 10px;
+  border: 0;
+  font-weight: 600;
+  font-size: var(--small);
+}
+.account-tabs [aria-pressed="true"] {
+  border-bottom: 3px solid var(--green);
+}
+.access-panel .account-form input,
+.access-panel .invite input {
+  margin-top: 8px;
+}
+.account-form .primary {
+  margin-top: 16px;
+  width: 100%;
+}
+.token-alternate,
+.people,
+.password-change {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.token-alternate {
+  color: var(--muted);
+  font-size: var(--small);
+}
+.access-panel summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+  font-size: var(--body);
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+.people summary span {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: var(--caption);
+  color: var(--muted);
+}
+.people fieldset {
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+.people details {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 0;
+}
+.people select,
+.people-actions button {
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 10px;
+  max-width: 100%;
+  font-size: var(--small);
+  color: var(--green);
+}
+.people .grant {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+.invite {
+  align-items: end;
+  margin: 16px 0;
+}
+.access-panel .invite label {
+  margin: 0;
+}
+.invite select {
+  display: block;
+  margin-top: 8px;
+  height: 43px;
+}
+.invite .primary {
+  min-height: 43px;
+}
+.acl,
+.saved-views {
+  margin: 22px 0;
+  min-width: 0;
+}
+.acl {
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  padding: 18px;
+  background: var(--surface);
+}
+.acl h3,
+.acl h4 {
+  margin: 8px 0 6px;
+}
+.acl h4 {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.acl select,
+.view-bar select {
+  display: block;
+  width: 100%;
+  margin: 7px 0 0;
+  padding: 9px;
+  border: 1px solid var(--control);
+  background: var(--surface);
+  color: var(--green);
+  border-radius: var(--radius);
+  font: inherit;
+}
+.acl .grant select {
+  max-width: 220px;
+  margin: 0;
+}
+.acl .grant {
+  margin: 10px 0;
+}
+.acl small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.acl .membership,
+.view-config[open] {
+  background: var(--canvas);
+  padding: 12px;
+  border-radius: var(--radius);
+  font-size: var(--small);
+}
+.acl .text-button {
+  margin: 8px;
+}
+.acl .check-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.acl .check-list label {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.acl .check-list input {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: var(--green);
+}
+.view-bar,
+.view-bar label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--small);
+  font-weight: 600;
+}
+.view-bar {
+  margin: 14px 0;
+}
+.view-bar select {
+  width: auto;
+  max-width: min(70vw, 380px);
+  margin: 0;
+}
+.work-nav .nav-section {
+  display: block;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 10px;
+  margin: 14px 8px 4px;
+}
+.access-panel:has(.people) {
+  max-width: 940px;
+  margin-inline: auto;
+}
+.access-panel:has(.people) > dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.access-panel:has(.people) > dl > div {
+  display: block;
+  padding: 12px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.access-panel:has(.people) > dl dd {
+  text-align: left;
+  margin: 6px 0 0;
+  font-size: var(--small);
+}
+.access-panel .people {
+  margin-top: 18px;
+}
+.people .account-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+  font-size: var(--small);
+  color: var(--muted);
+}
+.people .account-filters input {
+  max-width: 320px;
+  margin: 0;
+  padding: 10px;
+}
+.people details summary span {
+  background: var(--canvas);
+  padding: 4px 8px;
+  border-radius: var(--radius);
+}
+.people .acl input[type="search"] {
+  max-width: 340px;
+  padding: 9px 12px;
+}
+.people .invite {
+  padding: 14px;
+  background: var(--canvas);
+  border-radius: var(--radius);
+}
+.people .invite label {
+  min-width: 0;
+}
+.people .invite label:first-child {
+  flex: 1 1 220px;
+}
+.people .account-tabs {
+  margin-bottom: 16px;
+}
+.people .account-tabs button[aria-pressed="true"] {
+  background: var(--selection);
+}
+.people .grant select {
+  max-width: 100%;
+}
+.people .acl .grant select {
+  width: min(100%, 220px);
+}
+@media (max-width: 620px) {
+  .people .invite {
+    padding: 10px;
+  }
+  .people .invite label:first-child {
+    flex-basis: 100%;
+  }
+  .people .acl {
+    padding: 12px;
+  }
+  .people .acl .grant select {
+    width: 100%;
+  }
+}
+
+.login-shell {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 4vw, 48px);
+  background:
+    radial-gradient(ellipse at top, var(--selection), transparent 75%),
+    var(--canvas);
+  color: var(--ink);
+  font: var(--body) var(--font, system-ui);
+}
+.login-frame {
+  width: min(100%, 444px);
+  min-width: 0;
+  padding: clamp(18px, 5vw, 38px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: calc(2 * var(--radius));
+  box-shadow: 0 14px 46px #122e2510;
+}
+.login-frame main,
+.login-frame .access-panel {
+  padding: 0;
+  margin: 0;
+}
+.login-brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 19px;
+  font-weight: 700;
+}
+.login-frame h1 {
+  font-size: clamp(20px, 5vw, 25px);
+  margin: 26px 0 0;
+  letter-spacing: -0.03em;
+}
+.login-frame .primary,
+.login-frame .access-panel input {
+  width: 100%;
+  max-width: none;
+  min-height: 44px;
+}
+.login-frame .account-tabs button {
+  flex: auto;
+}
+.login-frame .token-option {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 18px;
+}
+.login-frame summary {
+  font-size: var(--small);
+  color: var(--accent);
+}

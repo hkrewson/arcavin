@@ -1,0 +1,8 @@
+﻿"Panel","Title","Field","Category","Metric","Value","Records","Notes","Checked UTC","Source captured UTC","Mirror published UTC"
+"Source","Mirror","","","View version","1","","Paired mirror","2026-12-31T18:52:20.392951172Z","2026-12-31T18:52:16.425400Z","2026-12-31T18:52:17.285779Z"
+"Publication","d5efc9b3-184f-40a4-8525-02e1c84bb83a","","","Version","1","","","2026-12-31T18:52:20.392951172Z","2026-12-31T18:52:16.425400Z","2026-12-31T18:52:17.285779Z"
+"Summary 1","","","","count","2","2","2 included · 0 errors","2026-12-31T18:52:20.392951172Z","2026-12-31T18:52:16.425400Z","2026-12-31T18:52:17.285779Z"
+"Summary 2","","Double pages","","sum","280","2","2 included · 0 errors · Calculated live while the cache updates","2026-12-31T18:52:20.392951172Z","2026-12-31T18:52:16.425400Z","2026-12-31T18:52:17.285779Z"
+"Chart 1","Pages","postgresql edit_volumes edit_volumes_volumes","","Base mirror","","","Published together","2026-12-31T18:52:20.392951172Z","2026-12-31T18:52:16.425400Z","2026-12-31T18:52:17.285779Z"
+"Chart 1","Pages","postgresql edit_volumes edit_volumes_series","","Parent mirror","","","Published together","2026-12-31T18:52:20.392951172Z","2026-12-31T18:52:15.915457Z","2026-12-31T18:52:17.285779Z"
+"Chart 1","Pages","postgresql edit_volumes edit_volumes_series · title","South","sum · pages","140","2","72796d6d-6150-8000-8000-000000000001","2026-12-31T18:52:20.392951172Z","2026-12-31T18:52:16.425400Z","2026-12-31T18:52:17.285779Z"

@@ -1,0 +1,18 @@
+{
+  "transportChecks": 53,
+  "checks": [
+    "TLS trust and required client identity",
+    "no header spoofing",
+    "single-use certificate-bound enrollment",
+    "expiry rotation revocation",
+    "workspace administration policy",
+    "source-bound jobs and local allowlists",
+    "retry deduplication and fenced results",
+    "read-only source permissions",
+    "exact decimals/null/zero and UUID paging",
+    "quoted identifiers and unsupported key schema",
+    "bounded results",
+    "disconnect and gateway restart recovery",
+    "no source credentials or enrollment secrets in metadata/logs"
+  ]
+}

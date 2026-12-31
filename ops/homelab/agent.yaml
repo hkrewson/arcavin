@@ -1,0 +1,21 @@
+name: arcavin-remote
+services:
+  agent:
+    image: ${ARCAVIN_IMAGE:-arcavin-homelab:local}
+    user: "${RUN_UID:?}:${RUN_GID:?}"
+    entrypoint: [/usr/local/bin/arcavin-agent]
+    env_file:
+      - path: ${AGENT_DIR:?}/.env
+        required: false
+    environment: {ARCAVIN_AGENT_CONFIG: /agent/config.json}
+    volumes:
+      - ${AGENT_DIR:?}:/agent:ro
+    restart: unless-stopped
+    read_only: true
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    logging:
+      driver: local
+      options: {max-size: "10m", max-file: "3"}

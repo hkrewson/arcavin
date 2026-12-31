@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../apps/web/public/favicon.svg" /><title>Arcavin · Interactive concept</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="prototype">INTERACTIVE CONCEPT <span>Sample data · changes reset on reload · no connected databases</span></div>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><img width="28" height="28" alt="" src="../apps/web/public/favicon.svg"> Arcavin <span class="version">01</span></div>
+  <div class="workspace-label">HOME LAB <span>⌄</span></div>
+  <button class="workspace active" data-page="data">◫ &nbsp; Operations</button>
+  <p class="nav-label">IN THIS DATASET</p>
+  <button class="table-nav selected" data-table="managed"><span>▤ &nbsp; Services</span><small>6</small></button>
+  <button class="table-nav" data-table="synced"><span>⇄ &nbsp; Source inventory</span><small>4</small></button>
+  <button data-page="graph">◇ &nbsp; Relationship graph</button>
+  <div class="sidebar-bottom"><div class="avatar">HK</div><div>HomeLab workspace<small>Local concept · owner view</small></div></div>
+</aside>
+<main>
+  <header><div><div class="breadcrumb">HomeLab <span>/</span> Operations</div><h1>Operations <span class="pill neutral">Dataset</span></h1></div><div class="header-note"><span class="dot"></span> In-memory demo</div></header>
+  <nav class="tabs" aria-label="Workspace sections"><button data-page="data" class="selected">Data</button><button data-page="graph">Relationships</button><button data-page="interfaces">Interfaces</button><button data-page="variables">Variables <span>2</span></button><button data-page="automations">Automations</button><button data-page="connections">Connections</button><button data-page="integrity">Data integrity</button></nav>
+  <section id="page" aria-label="Workspace content"></section>
+  <div id="notice" role="status" aria-live="polite">Ready. Select a cell to edit, or explore the formula panel.</div>
+</main>
+</div>
+<script src="graph.js"></script><script src="app.js"></script>
+</body></html>

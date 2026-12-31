@@ -1,0 +1,44 @@
+dialog.if-form {
+  width: min(460px, 94vw);
+  max-height: 90dvh;
+  margin: auto;
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+  font-size: var(--body);
+}
+.if-form::backdrop {
+  background: rgb(10 26 22 / 40%);
+}
+.if-form .record-editor {
+  padding: 0;
+  border: 0;
+}
+.if-form .record-editor fieldset {
+  min-width: 0;
+}
+.if-form .if-context {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+.if-form .if-review {
+  background: var(--selection);
+  padding: 14px;
+  margin-bottom: 16px;
+  border-radius: var(--radius);
+}
+.if-form h2 {
+  font-size: var(--section);
+  margin: 0;
+}
+.if-form [role="alert"] {
+  font-weight: 600;
+}
+.if-form .record-field input:not([type="checkbox"]),
+.if-form select {
+  width: 100%;
+  min-width: 0;
+}

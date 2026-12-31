@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-17",
+  "scope": "P1-08 persistent API/CLI relationship foundation; live Studio graph is P1-09",
+  "rust": {
+    "tests_passed": 21,
+    "format": "pass",
+    "clippy": "pass"
+  },
+  "contracts": "OpenAPI generation/parity, TypeScript and production build passed",
+  "integration": {
+    "api_assertions": 369,
+    "authenticated_transport_assertions": 23,
+    "tls_rejection_checks": "pass",
+    "evidence": "integration.json"
+  },
+  "regression": {
+    "managed_formula_jobs_api_assertions": 574,
+    "compose_smoke": "pass",
+    "browser_tests_passed": 28
+  },
+  "local_demo": "Native relationship and contextual child creation verified; repeat invocation preserves identities",
+  "limits": [
+    "one-to-many only",
+    "intrinsic UUID parent key",
+    "native constraints on ordinary managed tables only",
+    "immutable relationship definitions",
+    "no graph authoring UI yet"
+  ]
+}

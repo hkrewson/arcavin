@@ -1,0 +1,27 @@
+{
+  "workflow": [
+    "create table/dataset/global variables",
+    "insert field reference",
+    "server preview",
+    "save formula",
+    "reject self-cycle",
+    "rename and change variable",
+    "edit record and recompute read-only output"
+  ],
+  "scans": [
+    {
+      "viewport": "1440x900",
+      "violations": 0
+    },
+    {
+      "viewport": "390x844",
+      "violations": 0
+    }
+  ],
+  "runtimeErrors": [],
+  "persistentStorage": {
+    "local": 0,
+    "session": 0
+  },
+  "evaluation": "Rust server; on read/write, no background notifications yet"
+}

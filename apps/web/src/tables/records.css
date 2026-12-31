@@ -1,0 +1,211 @@
+.entry-bar,
+.record-pop,
+.batch-tools.record-bulk {
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 4px;
+  width: fit-content;
+  max-width: 100%;
+  font-size: var(--small);
+}
+.entry-bar {
+  position: sticky;
+  bottom: 12px;
+  z-index: 3;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.entry-bar button:not(.primary),
+.record-pop button,
+.record-rail button,
+.entry-trigger button,
+.entry-active button {
+  padding: 6px 10px;
+  background: transparent;
+  color: inherit;
+  border: none;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.entry-bar button.entry-plus,
+.entry-trigger button,
+.entry-active button {
+  color: var(--green);
+  font-size: 20px;
+}
+.entry-bar button.entry-plus {
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+}
+.entry-bar button:hover,
+.record-pop button:hover,
+.record-rail button:hover,
+.entry-trigger:hover :is(th, td) {
+  background: var(--hover);
+}
+.record-pop {
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0;
+  min-width: 205px;
+  max-height: 80dvh;
+  overflow: auto;
+}
+.entry-bar .record-pop {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 0;
+}
+dialog.record-pop {
+  position: fixed;
+  inset: auto;
+}
+dialog.record-pop::backdrop {
+  background: transparent;
+}
+.record-pop button {
+  justify-content: flex-start;
+}
+.record-pop button.danger,
+.entry-bar [role="alert"] {
+  color: var(--danger, var(--ink));
+}
+.batch-tools.record-bulk {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  width: max-content;
+  max-width: 96vw;
+  max-height: 45vh;
+  overflow: auto;
+  padding: 6px 12px;
+}
+.studio-grid .record-rail div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.app .studio-grid .record-rail button {
+  padding: 0;
+  min-width: 32px;
+  min-height: 32px;
+  color: var(--green);
+}
+.record-rail > span {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .studio-grid tr:not(:hover, :focus-within, .picked) .record-rail div {
+    opacity: 0;
+  }
+  .record-rail > span {
+    display: block;
+    position: absolute;
+    inset: 0;
+    align-content: center;
+    pointer-events: none;
+  }
+  tr:is(:hover, :focus-within, .picked) .record-rail > span {
+    display: none;
+  }
+}
+.studio-grid .entry-trigger td {
+  cursor: text;
+  color: var(--muted);
+  padding: 6px 11px;
+  font-size: var(--small);
+}
+.studio-grid tr.entry-active td {
+  padding: 0;
+}
+.studio-grid .entry-active :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--row);
+  border: 0;
+  border-radius: 0;
+  background: var(--hover);
+  padding: 6px 11px;
+}
+.studio-grid .entry-active :focus {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.record-drawer.record-wide {
+  inset: 0;
+  margin: auto;
+  width: min(900px, 94vw);
+  height: 88dvh;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.record-wide::backdrop {
+  background: var(--scrim);
+}
+body:has(.record-wide[open]) {
+  overflow: hidden;
+}
+.data-area:has(.record-wide) {
+  padding-right: 0;
+}
+.batch-dialog textarea {
+  display: block;
+  width: 100%;
+}
+@media (max-width: 700px) {
+  .entry-bar:has(.entry-plus) button:not(.entry-plus),
+  .record-drawer .record-resize {
+    display: none;
+  }
+  .entry-bar button.entry-plus {
+    border: none;
+    width: 44px;
+    height: 44px;
+  }
+  .record-drawer.record-wide {
+    width: 100vw;
+    height: 100dvh;
+  }
+}
+.record-comments {
+  padding: 16px 20px;
+  overflow-wrap: anywhere;
+}
+.record-comments textarea {
+  width: 100%;
+  display: block;
+  margin: 10px 0;
+}
+.record-comments article {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.record-comments article p {
+  white-space: pre-wrap;
+}
+.record-comments time {
+  color: var(--muted);
+  font-size: var(--small);
+}
+.drawer-head .drawer-line {
+  flex-wrap: wrap;
+}
+@media (min-width: 801px) {
+  .record-wide
+    .record-body:has(.record-comments):has(> div:nth-child(2):not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 36%);
+  }
+  .record-wide .record-comments {
+    border-left: 1px solid var(--line);
+  }
+}

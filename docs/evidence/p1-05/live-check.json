@@ -1,0 +1,25 @@
+{
+  "workflow": [
+    "two authenticated open clients",
+    "variable change in second client",
+    "automatic grid update in first client",
+    "unsaved draft preserved",
+    "worker stopped: current reads with pending status",
+    "worker restart and durable completion"
+  ],
+  "scans": [
+    {
+      "viewport": "1440x900",
+      "violations": 0
+    },
+    {
+      "viewport": "390x844",
+      "violations": 0
+    }
+  ],
+  "runtimeErrors": [],
+  "storage": {
+    "local": 0,
+    "session": 0
+  }
+}

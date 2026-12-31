@@ -1,0 +1,7 @@
+﻿"Panel","Title","Field","Category","Metric","Value","Records","Notes","Checked UTC","Source captured UTC","Mirror published UTC"
+"Source","Mirror","","","View version","1","","published","2026-12-31T03:23:10.695134087Z","2026-12-31T03:23:02.645952Z","2026-12-31T03:23:03.099852Z"
+"Publication","7f229410-43e1-4868-8403-e6477e240e0b","","","Version","1","","","2026-12-31T03:23:10.695134087Z","2026-12-31T03:23:02.645952Z","2026-12-31T03:23:03.099852Z"
+"Summary 1","","","","count","2","2","2 included · 0 errors","2026-12-31T03:23:10.695134087Z","2026-12-31T03:23:02.645952Z","2026-12-31T03:23:03.099852Z"
+"Chart 1","Pages","postgresql retry retry_volumes","","Base mirror","","","","2026-12-31T03:23:10.695134087Z","2026-12-31T03:23:02.645952Z","2026-12-31T03:23:03.099852Z"
+"Chart 1","Pages","postgresql retry retry_series","","Parent mirror","","","","2026-12-31T03:23:10.695134087Z","2026-12-31T03:23:00.106613Z","2026-12-31T03:23:00.951388Z"
+"Chart 1","Pages","postgresql retry retry_series · title","North","sum · pages","140","2","72796d6d-6150-8000-8000-000000000001","2026-12-31T03:23:10.695134087Z","2026-12-31T03:23:02.645952Z","2026-12-31T03:23:03.099852Z"

@@ -1,0 +1,429 @@
+{
+  "postgres": "17.7 (Debian 17.7-3.pgdg12+1)",
+  "before": {
+    "databaseBytes": 10988691,
+    "stagingBytes": 24576,
+    "rows": 0,
+    "batches": 0,
+    "attempts": 0
+  },
+  "cycles": [
+    {
+      "count": 0,
+      "mode": "standard",
+      "locks": null,
+      "workerPeakBytes": [
+        8241152,
+        5177344,
+        8310784
+      ],
+      "staging": [],
+      "timings": [
+        {
+          "table": "inventory",
+          "queueMs": 162,
+          "publishedMs": 733
+        }
+      ],
+      "after": {
+        "databaseBytes": 11136147,
+        "stagingBytes": 40960,
+        "rows": 0,
+        "batches": 0,
+        "attempts": 0
+      }
+    },
+    {
+      "count": 0,
+      "mode": "standard",
+      "locks": null,
+      "workerPeakBytes": [
+        8110080,
+        8052736,
+        5046272
+      ],
+      "staging": [],
+      "timings": [
+        {
+          "table": "inventory",
+          "queueMs": 104,
+          "publishedMs": 625
+        }
+      ],
+      "after": {
+        "databaseBytes": 11136147,
+        "stagingBytes": 40960,
+        "rows": 0,
+        "batches": 0,
+        "attempts": 0
+      }
+    },
+    {
+      "count": 0,
+      "mode": "standard",
+      "locks": null,
+      "workerPeakBytes": [
+        6811648,
+        6803456,
+        6971392
+      ],
+      "staging": [],
+      "timings": [
+        {
+          "table": "inventory",
+          "queueMs": 108,
+          "publishedMs": 566
+        }
+      ],
+      "after": {
+        "databaseBytes": 11136147,
+        "stagingBytes": 40960,
+        "rows": 0,
+        "batches": 0,
+        "attempts": 0
+      }
+    },
+    {
+      "count": 1,
+      "mode": "full",
+      "locks": {
+        "overlapSamples": 0,
+        "maxGapMs": 2.776,
+        "large_itemsMs": [
+          29.13,
+          33.691
+        ],
+        "wide_itemsMs": [
+          null,
+          null
+        ]
+      },
+      "workerPeakBytes": [
+        10117120,
+        19914752,
+        8593408,
+        9633792,
+        8060928,
+        8122368,
+        9113600
+      ],
+      "staging": [
+        {
+          "rows": 10002,
+          "encodedBytes": 10000000,
+          "logicalBytes": 12145570,
+          "batches": 20
+        }
+      ],
+      "timings": [
+        {
+          "table": "large_items",
+          "queueMs": 99,
+          "publishedMs": 836
+        },
+        {
+          "table": "inventory",
+          "queueMs": 834,
+          "publishedMs": 3910
+        }
+      ],
+      "after": {
+        "databaseBytes": 43814035,
+        "stagingBytes": 14114816,
+        "rows": 0,
+        "batches": 0,
+        "attempts": 0
+      }
+    },
+    {
+      "count": 1,
+      "mode": "edit",
+      "locks": {
+        "overlapSamples": 0,
+        "maxGapMs": 2.605,
+        "large_itemsMs": [
+          31.433,
+          36.009
+        ],
+        "wide_itemsMs": [
+          null,
+          null
+        ]
+      },
+      "workerPeakBytes": [
+        8806400,
+        8015872,
+        9834496,
+        7589888,
+        8114176
+      ],
+      "staging": [
+        {
+          "rows": 10002,
+          "encodedBytes": 10000000,
+          "logicalBytes": 2164255,
+          "batches": 11
+        }
+      ],
+      "timings": [
+        {
+          "table": "large_items",
+          "queueMs": 110,
+          "publishedMs": 849
+        },
+        {
+          "table": "inventory",
+          "queueMs": 846,
+          "publishedMs": 1850
+        }
+      ],
+      "after": {
+        "databaseBytes": 46541971,
+        "stagingBytes": 14852096,
+        "rows": 0,
+        "batches": 0,
+        "attempts": 0
+      }
+    },
+    {
+      "count": 1,
+      "mode": "unchanged",
+      "locks": {
+        "overlapSamples": 0,
+        "maxGapMs": 2.62,
+        "large_itemsMs": [
+          30.177,
+          34.795
+        ],
+        "wide_itemsMs": [
+          null,
+          null
+        ]
+      },
+      "workerPeakBytes": [
+        10375168,
+        8114176,
+        8269824,
+        9920512,
+        7356416,
+        5746688
+      ],
+      "staging": [
+        {
+          "rows": 10002,
+          "encodedBytes": 10000000,
+          "logicalBytes": 2163262,
+          "batches": 11
+        }
+      ],
+      "timings": [
+        {
+          "table": "large_items",
+          "queueMs": 99,
+          "publishedMs": 828
+        },
+        {
+          "table": "inventory",
+          "queueMs": 825,
+          "publishedMs": 2078
+        }
+      ],
+      "after": {
+        "databaseBytes": 50818195,
+        "stagingBytes": 17096704,
+        "rows": 0,
+        "batches": 0,
+        "attempts": 0
+      }
+    },
+    {
+      "count": 2,
+      "mode": "full",
+      "locks": {
+        "overlapSamples": 0,
+        "maxGapMs": 2.644,
+        "large_itemsMs": [
+          32.07,
+          36.721
+        ],
+        "wide_itemsMs": [
+          32.976,
+          37.316
+        ]
+      },
+      "workerPeakBytes": [
+        10379264,
+        20418560,
+        8634368,
+        8101888,
+        7491584,
+        19529728,
+        8065024
+      ],
+      "staging": [
+        {
+          "rows": 10002,
+          "encodedBytes": 10000000,
+          "logicalBytes": 12145570,
+          "batches": 20
+        },
+        {
+          "rows": 10002,
+          "encodedBytes": 10000000,
+          "logicalBytes": 12145570,
+          "batches": 20
+        }
+      ],
+      "timings": [
+        {
+          "table": "large_items",
+          "queueMs": 100,
+          "publishedMs": 1202
+        },
+        {
+          "table": "wide_items",
+          "queueMs": 1778,
+          "publishedMs": 2814
+        },
+        {
+          "table": "inventory",
+          "queueMs": 1198,
+          "publishedMs": 4982
+        }
+      ],
+      "after": {
+        "databaseBytes": 100174995,
+        "stagingBytes": 46137344,
+        "rows": 0,
+        "batches": 0,
+        "attempts": 0
+      }
+    },
+    {
+      "count": 2,
+      "mode": "edit",
+      "locks": {
+        "overlapSamples": 0,
+        "maxGapMs": 2.971,
+        "large_itemsMs": [
+          29.614,
+          34.283
+        ],
+        "wide_itemsMs": [
+          32.819,
+          37.156
+        ]
+      },
+      "workerPeakBytes": [
+        5140480,
+        7471104,
+        4878336,
+        6967296,
+        4911104,
+        6868992,
+        4968448
+      ],
+      "staging": [
+        {
+          "rows": 10002,
+          "encodedBytes": 10000000,
+          "logicalBytes": 2164255,
+          "batches": 11
+        },
+        {
+          "rows": 10002,
+          "encodedBytes": 10000000,
+          "logicalBytes": 2164255,
+          "batches": 11
+        }
+      ],
+      "timings": [
+        {
+          "table": "large_items",
+          "queueMs": 114,
+          "publishedMs": 1039
+        },
+        {
+          "table": "wide_items",
+          "queueMs": 1583,
+          "publishedMs": 2609
+        },
+        {
+          "table": "inventory",
+          "queueMs": 1036,
+          "publishedMs": 3159
+        }
+      ],
+      "after": {
+        "databaseBytes": 108145811,
+        "stagingBytes": 49954816,
+        "rows": 0,
+        "batches": 0,
+        "attempts": 0
+      }
+    },
+    {
+      "count": 2,
+      "mode": "unchanged",
+      "locks": {
+        "overlapSamples": 0,
+        "maxGapMs": 3.426,
+        "large_itemsMs": [
+          29.943,
+          34.576
+        ],
+        "wide_itemsMs": [
+          29.412,
+          33.783
+        ]
+      },
+      "workerPeakBytes": [
+        7479296,
+        7114752,
+        5230592,
+        5136384,
+        5451776,
+        7393280,
+        5664768
+      ],
+      "staging": [
+        {
+          "rows": 10002,
+          "encodedBytes": 10000000,
+          "logicalBytes": 2163262,
+          "batches": 11
+        },
+        {
+          "rows": 10002,
+          "encodedBytes": 10000000,
+          "logicalBytes": 2163262,
+          "batches": 11
+        }
+      ],
+      "timings": [
+        {
+          "table": "large_items",
+          "queueMs": 104,
+          "publishedMs": 863
+        },
+        {
+          "table": "wide_items",
+          "queueMs": 1416,
+          "publishedMs": 2442
+        },
+        {
+          "table": "inventory",
+          "queueMs": 859,
+          "publishedMs": 2978
+        }
+      ],
+      "after": {
+        "databaseBytes": 67218579,
+        "stagingBytes": 8986624,
+        "rows": 0,
+        "batches": 0,
+        "attempts": 0
+      }
+    }
+  ]
+}

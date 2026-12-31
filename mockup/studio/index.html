@@ -1,0 +1,1529 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'"
+  />
+  <link rel="icon" href="../../apps/web/public/favicon.svg" /><title>Arcavin Studio · Interactive study</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --line: #e4e9e7;
+      --muted: #65746f;
+      --green: #11664f;
+      --pale: #e1f1e9;
+      --bg: #f6f8f7;
+    }
+    body {
+      margin: 0;
+      color: #23332f;
+      font:
+        14px/1.42 -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+      border: 1px solid var(--line);
+      background: white;
+      padding: 8px 10px;
+      border-radius: 7px;
+      min-width: 0;
+    }
+    button {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: transparent;
+      border-color: transparent;
+      white-space: nowrap;
+      font-weight: 500;
+      padding: 7px 9px;
+    }
+    button:hover,
+    .menu button:hover {
+      background: #ecf1ef;
+    }
+    button:focus-visible,
+    input:focus,
+    select:focus {
+      outline: 2px solid #218360;
+      outline-offset: -2px;
+    }
+    svg {
+      width: 17px;
+      height: 17px;
+      flex: none;
+      vertical-align: middle;
+    }
+    #app {
+      display: grid;
+      grid-template-columns: 222px minmax(0, 1fr);
+      height: 100dvh;
+    }
+    aside {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      border-right: 1px solid var(--line);
+      padding: 0 13px;
+      overflow: auto;
+    }
+    .brand,
+    header {
+      display: flex;
+      align-items: center;
+      min-height: 60px;
+      gap: 11px;
+    }
+    .brand {
+      padding-left: 9px;
+      font-weight: 700;
+      font-size: 21px;
+      letter-spacing: -0.8px;
+    }
+    .brand svg {
+      height: 29px;
+      width: 29px;
+    }
+    header {
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      padding: 0 24px;
+      font-size: 13px;
+    }
+    header strong {
+      color: #263632;
+    }
+    .grow {
+      flex: 1;
+    }
+    nav button,
+    aside button,
+    .menu button {
+      width: 100%;
+      justify-content: flex-start;
+      gap: 11px;
+      min-height: 37px;
+    }
+    nav button {
+      margin-bottom: 2px;
+      color: #42514d;
+    }
+    .active,
+    button.active:hover {
+      color: var(--green);
+      background: var(--pale);
+      font-weight: 600;
+    }
+    small,
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 400;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      margin: 25px 10px 9px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 1.3px;
+      font-weight: 650;
+      font-size: 11px;
+    }
+    .eyebrow button {
+      width: 24px;
+      height: 24px;
+      min-height: 0;
+      padding: 2px;
+      justify-content: center;
+    }
+    .profile {
+      border-top: 1px solid var(--line);
+      padding: 17px 7px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .profile small {
+      display: block;
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 25px;
+      letter-spacing: -0.85px;
+    }
+    h2 {
+      font-size: 20px;
+      letter-spacing: -0.5px;
+    }
+    .title,
+    .bar,
+    footer,
+    .line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .title {
+      padding: 21px 24px 10px;
+      gap: 13px;
+    }
+    .title .icon {
+      display: grid;
+      place-items: center;
+      background: var(--pale);
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      color: var(--green);
+    }
+    .title svg {
+      width: 21px;
+      height: 21px;
+    }
+    .primary {
+      background: var(--green);
+      color: white;
+      padding: 8px 14px;
+      font-weight: 600;
+    }
+    .primary:hover {
+      background: #084f3d;
+    }
+    .bar {
+      padding: 4px 17px 12px;
+      gap: 2px;
+      font-size: 13px;
+      color: #45564f;
+    }
+    .bar button {
+      height: 34px;
+    }
+    .sep {
+      height: 18px;
+      border-left: 1px solid var(--line);
+      margin: 0 7px;
+    }
+    .bar input {
+      width: 165px;
+      padding: 6px 9px;
+    }
+    .grid {
+      overflow: auto;
+      flex: 1;
+      border-top: 1px solid #dbe2df;
+    }
+    table {
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 100%;
+      table-layout: fixed;
+      font-size: 13.5px;
+    }
+    th,
+    td {
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 0;
+      text-align: left;
+      white-space: nowrap;
+      height: 43px;
+      background: white;
+    }
+    th {
+      height: 38px;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #f6f8f7;
+      font-size: 13px;
+      color: #43524c;
+    }
+    th button,
+    td button {
+      width: 100%;
+      border-radius: 0;
+      justify-content: flex-start;
+      height: 100%;
+      padding: 0 12px;
+      overflow: hidden;
+    }
+    th button {
+      font-weight: 600;
+      gap: 7px;
+    }
+    th svg {
+      width: 15px;
+      color: #71817b;
+    }
+    th button svg:not(:first-child):last-child {
+      margin-left: auto;
+      width: 13px;
+    }
+    td button {
+      font-weight: 400;
+    }
+    td button:hover {
+      background: #eaf4ef;
+    }
+    tr:hover td {
+      background: #f7faf9;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      color: #77827d;
+      font-size: 12px;
+    }
+    td:first-child button,
+    th:last-child button {
+      justify-content: center;
+      padding: 0;
+    }
+    td:nth-child(2) button {
+      font-weight: 550;
+    }
+    .clip {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .pill,
+    .avatar,
+    .tag {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      border-radius: 20px;
+      padding: 3px 9px;
+      font-weight: 500;
+      font-size: 12px;
+      background: var(--pale);
+      color: var(--green);
+    }
+    .pill:before {
+      content: "";
+      border-radius: 100%;
+      width: 7px;
+      height: 7px;
+      background: currentColor;
+    }
+    .c1 {
+      background: #e3edff;
+      color: #345fa9;
+    }
+    .c2 {
+      background: #fff0d2;
+      color: #935909;
+    }
+    .c3 {
+      background: #ede8fd;
+      color: #6843ab;
+    }
+    .c4 {
+      background: #fae5eb;
+      color: #963552;
+    }
+    .avatar {
+      border-radius: 50%;
+      width: 25px;
+      height: 25px;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 650;
+      flex: none;
+      padding: 0;
+    }
+    .profile .avatar {
+      width: 32px;
+      height: 32px;
+      background: #205846;
+      color: white;
+      font-size: 12px;
+    }
+    .tag {
+      background: #edf2f5;
+      border-radius: 5px;
+      color: #384e5d;
+      padding: 3px 7px;
+      font-size: 13px;
+    }
+    .track {
+      background: #e8eeeb;
+      flex: 1;
+      height: 6px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .track i {
+      display: block;
+      background: #409e7f;
+      height: 100%;
+    }
+    .num {
+      font-variant-numeric: tabular-nums;
+      justify-content: flex-end;
+    }
+    .group {
+      padding-left: 18px;
+      font-weight: 600;
+      background: #f4f8f6 !important;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 12px 21px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer b {
+      color: #394842;
+    }
+    #popover {
+      position: fixed;
+      z-index: 8;
+      max-height: 78dvh;
+      overflow: auto;
+      background: white;
+      box-shadow: 0 5px 28px #152b2326;
+      border: 1px solid var(--line);
+      padding: 6px;
+      border-radius: 10px;
+      width: 222px;
+    }
+    [hidden],
+    .mobile {
+      display: none !important;
+    }
+    .menu .eyebrow {
+      margin: 8px 10px;
+    }
+    .menu label {
+      padding: 7px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    dialog {
+      padding: 24px;
+      width: min(420px, 96vw);
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 10px 45px #14262126;
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #112b242e;
+    }
+    dialog.drawer {
+      margin: 0 0 0 auto;
+      max-height: none;
+      height: 100dvh;
+      border-radius: 0;
+      max-width: 100vw;
+    }
+    form label {
+      display: grid;
+      gap: 5px;
+      margin: 17px 0;
+      font-size: 13px;
+      font-weight: 550;
+    }
+    form input,
+    form select {
+      font-size: 15px;
+      font-weight: 400;
+      width: 100%;
+    }
+    form .line:last-child {
+      margin-top: 22px;
+      justify-content: flex-end;
+    }
+    .map {
+      flex: 1;
+      overflow: auto;
+      background: radial-gradient(#d2dfd9 1px, transparent 1px) 0 0/18px 18px;
+      display: flex;
+      align-items: center;
+      padding: 24px;
+      gap: 0;
+    }
+    .node {
+      margin: auto;
+      background: white;
+      border: 1px solid #cbdad2;
+      box-shadow: 0 3px 10px #1639260a;
+      width: 27%;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .node button {
+      background: var(--pale);
+      width: 100%;
+      justify-content: flex-start;
+      border-radius: 0;
+      color: var(--green);
+      font-weight: 600;
+    }
+    .node div {
+      padding: 9px 12px;
+      border-top: 1px solid var(--line);
+    }
+    .wire {
+      text-align: center;
+      flex: 1;
+      color: var(--green);
+      font-size: 12px;
+      border-bottom: 2px solid #549d81;
+    }
+    @media (max-width: 1050px) {
+      #app {
+        grid-template-columns: 1fr;
+      }
+      aside {
+        display: none;
+      }
+      aside.open {
+        display: flex;
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 245px;
+        z-index: 6;
+        box-shadow: 0 0 0 100vw #102b233d;
+      }
+      .mobile {
+        display: inline-flex !important;
+      }
+    }
+    @media (max-width: 720px) {
+      header {
+        padding: 0 8px;
+        min-height: 49px;
+        gap: 6px;
+      }
+      .wide {
+        display: none !important;
+      }
+      .title {
+        padding: 13px 12px 8px;
+        gap: 8px;
+      }
+      .title .icon {
+        width: 29px;
+        height: 29px;
+      }
+      h1 {
+        font-size: 21px;
+      }
+      .bar {
+        padding: 2px 7px 10px;
+        overflow: auto;
+      }
+      .bar button {
+        padding: 6px;
+        gap: 3px;
+        flex-shrink: 0;
+        min-width: 34px;
+      }
+      .bar input {
+        position: absolute;
+        right: 10px;
+        top: 53px;
+        z-index: 3;
+        width: 65vw;
+      }
+      td {
+        height: 46px;
+      }
+      td:nth-child(2),
+      th:nth-child(2) {
+        position: sticky;
+        left: 0;
+        box-shadow: 2px 0 4px #394e4210;
+      }
+      th:nth-child(2) {
+        z-index: 3;
+      }
+      footer {
+        padding: 10px;
+        font-size: 12px;
+      }
+      .map {
+        display: block;
+        padding: 12px;
+      }
+      .node {
+        width: 95%;
+      }
+      .wire {
+        margin: 12px auto;
+        width: 75px;
+        border: none;
+      }
+    }
+  </style>
+  <div id="app"></div>
+  <div id="popover" class="menu" hidden></div>
+  <dialog id="panel"></dialog>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      app = $("#app"),
+      pop = $("#popover"),
+      panel = $("dialog");
+    const paths = {
+      formula: "M4 9h10M3 21c6 1 6-3 7-12s5-7 7-7M13 12l8 8M13 20l8-8",
+      table: "M3 4h18v16H3zM3 9h18M3 14h18M10 9v11",
+      grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+      plus: "M12 4v16M4 12h16",
+      down: "M6 9l6 6 6-6",
+      right: "M9 6l6 6-6 6",
+      left: "M15 6l-6 6 6 6",
+      filter: "M3 6h18M6 12h12M10 18h4",
+      sort: "M7 4v16m-4-4 4 4 4-4M17 20V4m-4 4 4-4 4 4",
+      search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6",
+      fields: "M3 4h18v16H3zM9 4v16M15 4v16",
+      group: "M3 4h18v6H3zM3 14h18v6H3z",
+      map: "M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4",
+      text: "M4 7V4h16v3M12 4v16M8 20h8",
+      client:
+        "M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-3 3M14 11a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l3-3",
+      owner: "M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0",
+      stage: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 11l3 3 3-3",
+      date: "M3 5h18v16H3zM3 10h18M8 3v4M16 3v4",
+      money: "M12 2v20M18 7c-1-4-12-4-12 1s12 3 12 8-11 5-12 1",
+      percent:
+        "M5 19 19 5M9 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M19 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
+      number: "M4 9h16M4 15h16M10 4 7 20M17 4l-3 16",
+      reset: "M3 11a9 9 0 1 1 2 7M3 4v7h7",
+      close: "M6 6l12 12M18 6 6 18",
+      menu: "M3 5h18M3 12h18M3 19h18",
+      edit: "M4 16 16 4l4 4L8 20H4zM14 6l4 4",
+      open: "M5 19 19 5M6 5h13v13",
+    };
+    const icon = (k) =>
+      '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+      paths[k] +
+      '"/></svg>';
+    const esc = (x) =>
+      String(x ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll('"', "&quot;");
+    const btn = (a, label, i = "", cls = "", title = "") =>
+      '<button type="button" data-do="' +
+      a +
+      '" class="' +
+      cls +
+      '" ' +
+      (title
+        ? 'aria-label="' + esc(title) + '" title="' + esc(title) + '"'
+        : "") +
+      ">" +
+      (i ? icon(i) : "") +
+      label +
+      "</button>";
+    const grow = '<span class="grow"></span>',
+      arrow = grow + icon("down");
+    const stages = ["Complete", "In progress", "In review", "Planning"],
+      clients = [
+        "Fieldwork",
+        "Oak & Ash",
+        "Cinder",
+        "Sundial",
+        "Birch House",
+        "Forma",
+      ],
+      team = ["Mia Chen", "Eli Park", "Nora Davis", "Jon Bell", "Ava Reed"];
+    const options = { stage: stages, client: clients, owner: team };
+    const records = [
+      "Spring collection",
+      "Wayfinding system",
+      "Annual report",
+      "Packaging refresh",
+      "Identity guidelines",
+      "Product photography",
+      "Editorial series",
+      "Launch campaign",
+      "Storefront signage",
+      "Material library",
+      "Seasonal lookbook",
+      "Brand workshop",
+      "Exhibition catalog",
+      "Digital storefront",
+      "Type specimen",
+      "Welcome kit",
+      "Member portal",
+      "Studio portraits",
+    ].map((name, id) => ({
+      id,
+      name,
+      client:
+        clients[[0, 1, 2, 3, 4, 5, 1, 3, 4, 0, 5, 1, 3, 0, 2, 4, 3, 5][id]],
+      stage: stages[[1, 2, 1, 3, 0, 1, 2, 3, 1, 0, 1, 2, 3, 0, 1, 2, 3, 0][id]],
+      owner: team[[0, 1, 2, 3, 4, 2, 0, 1, 3, 1, 4, 2, 3, 4, 1, 0, 2, 3][id]],
+      date: "2027-01-" + String(10 + id).padStart(2, "0"),
+      money: [
+        12400, 8500, 6200, 9600, 4200, 7200, 3500, 15000, 6400, 2800, 9300,
+        5200, 7400, 16200, 4600, 3800, 9800, 6800,
+      ][id],
+      percent: [
+        65, 90, 45, 10, 100, 55, 85, 5, 40, 100, 30, 95, 15, 100, 60, 80, 10,
+        100,
+      ][id],
+    }));
+    const fields = [
+      "name",
+      "client",
+      "stage",
+      "owner",
+      "date",
+      "money",
+      "percent",
+    ].map((key, n) => ({
+      key,
+      type: n ? key : "text",
+      label: [
+        "Project",
+        "Client",
+        "Status",
+        "Lead",
+        "Due date",
+        "Budget",
+        "Progress",
+      ][n],
+      width: [206, 145, 145, 145, 130, 114, 135][n],
+    }));
+    if (innerWidth <= 720) fields.splice(1, 0, fields.splice(2, 1)[0]);
+    const views = ["All projects", "In progress", "In review", "By lead"];
+    const money = (n) =>
+      Number(n).toLocaleString("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 2,
+        minimumFractionDigits: 0,
+      });
+    let tab = "Projects",
+      filter = "",
+      group = "",
+      sort = "",
+      reverse = false,
+      query = "",
+      search = false,
+      shown = [],
+      lastFocus;
+    function person(n) {
+      return (
+        '<span class="avatar c' +
+        team.indexOf(n) +
+        '">' +
+        n
+          .split(" ")
+          .map((s) => s[0])
+          .join("") +
+        "</span>" +
+        n
+      );
+    }
+    let reserve = 10;
+    function recalculate() {
+      for (const f of fields.filter((x) => x.type === "formula")) {
+        for (const r of records)
+          r[f.key] = Math.round((r[f.source] || 0) * reserve) / 100;
+      }
+    }
+    function formula(f) {
+      const sources = fields.filter(
+        (x) => ["money", "number"].includes(x.type) && !x.hidden,
+      );
+      if (!sources.length)
+        return dialog("Formula", "Show a numeric field first.");
+      const demo = shown[0] || records[0];
+      const start = sources.find((x) => x.key === f?.source) || sources[0];
+      dialog(
+        f ? "Edit formula" : "Add formula",
+        '<label>Field name<input name="label" required maxlength="32" pattern=".*\\S.*" value="' +
+          esc(f?.label || "Reserve") +
+          '"></label>' +
+          '<p class="muted">Percentage of a field · demo template</p>' +
+          '<p id="expression" style="background:var(--pale);padding:14px;margin:10px 0;color:var(--green);font-family:monospace;overflow-wrap:anywhere"></p>' +
+          '<label>Insert field<select name="source">' +
+          sources
+            .map(
+              (x) =>
+                '<option value="' +
+                x.key +
+                '" ' +
+                (x === start ? "selected" : "") +
+                ">{" +
+                esc(x.label) +
+                "}</option>",
+            )
+            .join("") +
+          "</select></label>" +
+          '<label>Table variable · Reserve rate (%)<input name="rate" type="number" required min="0" max="100" step="0.1" value="' +
+          reserve +
+          '"></label>' +
+          '<p class="muted">Changing the rate updates every reserve formula in Projects.</p><div class="profile">' +
+          esc(demo.name) +
+          grow +
+          '<strong id="preview"></strong></div><p role="alert"></p>',
+        (d) => {
+          const label = d.get("label").trim();
+          if (
+            fields.some(
+              (x) => x !== f && x.label.toLowerCase() === label.toLowerCase(),
+            )
+          ) {
+            $("[role=alert]").textContent = "Use a unique field name.";
+            return false;
+          }
+          const field = f || {
+            key: "custom" + fields.length,
+            type: "formula",
+            width: 155,
+          };
+          field.label = label;
+          field.source = d.get("source");
+          reserve = Number(d.get("rate"));
+          if (!f) fields.push(field);
+          setTimeout(() =>
+            $('th button[data-do="field:' + field.key + '"]').scrollIntoView({
+              inline: "nearest",
+            }),
+          );
+        },
+        true,
+      );
+      const update = () => {
+        const src = fields.find((x) => x.key === $("dialog select").value);
+        $("#expression").textContent =
+          "{" + src.label + "} * $table.{Reserve rate} / 100";
+        $("#preview").textContent = money(
+          Math.round(
+            (demo[src.key] || 0) * Number($("input[name=rate]").value),
+          ) / 100,
+        );
+      };
+      $("dialog form").oninput = update;
+      update();
+    }
+    function cell(r, f) {
+      const v = r[f.key];
+      if (v == null || v === "") return "";
+      switch (f.type) {
+        case "client":
+          return '<span class="tag">' + v + "</span>";
+        case "stage":
+          return (
+            '<span class="pill c' + stages.indexOf(v) + '">' + v + "</span>"
+          );
+        case "owner":
+          return person(v);
+        case "date":
+          return new Date(v + "T12:00:00").toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          });
+        case "formula":
+        case "money":
+          return money(v);
+        case "percent":
+          return (
+            '<span class="track"><i style="width:' +
+            v +
+            '%"></i></span>' +
+            v +
+            "%"
+          );
+        default:
+          return '<span class="clip">' + esc(v) + "</span>";
+      }
+    }
+    function rows() {
+      shown = records.filter(
+        (r) =>
+          (!filter || r.stage === filter) &&
+          fields.some(
+            (f) =>
+              !f.hidden &&
+              String(r[f.key] ?? "")
+                .toLowerCase()
+                .includes(query.toLowerCase()),
+          ),
+      );
+      if (sort)
+        shown.sort(
+          (a, b) =>
+            String(a[sort] ?? "").localeCompare(String(b[sort] ?? ""), "en", {
+              numeric: true,
+            }) * (reverse ? -1 : 1),
+        );
+      if (group) shown.sort((a, b) => a[group].localeCompare(b[group]));
+      const cols = fields.filter((f) => !f.hidden).map((f) => ({ ...f }));
+      if (innerWidth <= 720) {
+        const first = cols.find((f) => f.key === "name");
+        first.width = 154;
+      }
+      return (
+        '<div class="grid"><table aria-label="Projects" style="width:' +
+        (94 + cols.reduce((n, f) => n + f.width, 0)) +
+        'px"><colgroup><col style="width:46px">' +
+        cols.map((f) => '<col style="width:' + f.width + 'px">').join("") +
+        '<col style="width:48px"></colgroup><thead><tr><th>#</th>' +
+        cols
+          .map(
+            (f) =>
+              "<th>" +
+              btn(
+                "field:" + f.key,
+                '<span class="clip">' + esc(f.label) + "</span>" + icon("down"),
+                f.type,
+              ) +
+              "</th>",
+          )
+          .join("") +
+        "<th>" +
+        btn("addfield", "", "plus", "", "Add field at end") +
+        "</th></tr></thead><tbody>" +
+        shown
+          .map(
+            (r, i) =>
+              (group && shown[i - 1]?.[group] !== r[group]
+                ? '<tr><td class="group" colspan="' +
+                  (cols.length + 2) +
+                  '">' +
+                  r[group] +
+                  " · " +
+                  shown.filter((x) => x[group] === r[group]).length +
+                  "</td></tr>"
+                : "") +
+              "<tr><td>" +
+              btn("edit:" + r.id, i + 1, "", "", "Open " + r.name) +
+              "</td>" +
+              cols
+                .map(
+                  (f) =>
+                    "<td>" +
+                    btn(
+                      "cell:" + r.id + ":" + f.key,
+                      cell(r, f),
+                      "",
+                      ["money", "percent", "number"].includes(f.type)
+                        ? "num"
+                        : "",
+                      f.label + " · " + (r[f.key] ?? "Empty"),
+                    ) +
+                    "</td>",
+                )
+                .join("") +
+              "<td></td></tr>",
+          )
+          .join("") +
+        "</tbody></table>" +
+        (shown.length
+          ? ""
+          : '<div class="title">No matching projects ' +
+            btn("clear", "Clear filters") +
+            "</div>") +
+        btn("new", "Add record", "plus", "muted") +
+        "</div><footer>" +
+        shown.length +
+        " records" +
+        grow +
+        (fields.find((f) => f.key === "money").hidden
+          ? ""
+          : esc(fields.find((f) => f.key === "money").label) +
+            " total <b>" +
+            money(shown.reduce((n, r) => n + r.money, 0)) +
+            "</b>") +
+        "</footer>"
+      );
+    }
+    function related(t, n) {
+      const list = records.filter((r) => r[t] === n);
+      return (
+        '<div class="line">' +
+        (t === "owner" ? person(n) : "<b>" + n + "</b>") +
+        grow +
+        list.length +
+        " projects</div>" +
+        list
+          .map((r) => btn("edit:" + r.id, esc(r.name) + grow + icon("right")))
+          .join("")
+      );
+    }
+    function other() {
+      if (tab === "Relationships")
+        return (
+          '<div class="map">' +
+          ["Clients", "Projects", "Team"]
+            .map(
+              (n, i) =>
+                '<section class="node">' +
+                btn("tab:" + n, n + grow + icon("open"), "table") +
+                (i === 1
+                  ? fields.map((f) => f.label)
+                  : i
+                    ? ["Name", "Projects"]
+                    : ["Name", "Projects"]
+                )
+                  .map((x) => "<div>" + esc(x) + "</div>")
+                  .join("") +
+                "</section>",
+            )
+            .join('<div class="wire">1 — many</div>')
+            .replace(
+              /1 — many(?=<\/div><section class="node"><button[^>]*Team)/,
+              "many — 1",
+            ) +
+          "</div>"
+        );
+      const t = tab === "Clients" ? "client" : "owner";
+      return (
+        '<div class="grid menu">' +
+        options[t]
+          .map(
+            (n) =>
+              '<section style="padding:20px;border-bottom:1px solid var(--line)">' +
+              related(t, n) +
+              "</section>",
+          )
+          .join("") +
+        "</div>"
+      );
+    }
+    function render(keep = false) {
+      recalculate();
+      const old = $(".grid"),
+        x = keep && old?.scrollLeft,
+        y = keep && old?.scrollTop;
+      const project = tab === "Projects",
+        v =
+          group === "owner" && !filter
+            ? 3
+            : group
+              ? -1
+              : filter
+                ? views.indexOf(filter)
+                : 0;
+      const tool = (k, n, active) =>
+        btn(
+          k,
+          '<span class="wide">' + n + "</span>",
+          k,
+          active ? "active" : "",
+          n,
+        );
+      app.innerHTML =
+        '<aside><div class="brand"><img width="28" height="28" alt="" src="../../apps/web/public/favicon.svg">Arcavin' +
+        grow +
+        btn("nav", "", "close", "mobile", "Close navigation") +
+        '</div><nav><div class="eyebrow">Tables</div>' +
+        ["Projects", "Clients", "Team"]
+          .map((t, i) =>
+            btn(
+              "tab:" + t,
+              t +
+                grow +
+                "<small>" +
+                [records.length, clients.length, team.length][i] +
+                "</small>",
+              "table",
+              tab === t ? "active" : "",
+            ),
+          )
+          .join("") +
+        '<div class="eyebrow">Project views</div>' +
+        views
+          .map((n, i) =>
+            btn(
+              "view:" + i,
+              n,
+              i === 3 ? "group" : "grid",
+              project && i === v ? "active" : "",
+            ),
+          )
+          .join("") +
+        '<div class="eyebrow">Explore</div>' +
+        btn(
+          "tab:Relationships",
+          "Relationships",
+          "map",
+          tab === "Relationships" ? "active" : "",
+        ) +
+        "</nav>" +
+        grow +
+        btn("reset", "Reset demo", "reset", "muted") +
+        '<div class="profile"><span class="avatar">MC</span><div>Mia Chen<small>Workspace owner</small></div></div></aside>' +
+        "<main><header>" +
+        btn("nav", "", "menu", "mobile", "Navigation") +
+        icon("grid") +
+        "Northline Studio" +
+        icon("right") +
+        "<strong>Production</strong>" +
+        grow +
+        '<span class="muted">Demo data</span></header>' +
+        '<div class="title"><span class="icon">' +
+        icon(tab === "Relationships" ? "map" : "table") +
+        "</span><h1>" +
+        tab +
+        "</h1>" +
+        grow +
+        (project ? btn("new", "New record", "plus", "primary") : "") +
+        "</div>" +
+        (project
+          ? '<div class="bar">' +
+            btn(
+              "views",
+              (views[v] || filter || "Grouped") + icon("down"),
+              "grid",
+            ) +
+            '<span class="sep"></span>' +
+            tool("filter", filter || "Filter", filter) +
+            tool("sort", "Sort", sort) +
+            tool("group", "Group", group) +
+            tool(
+              "fields",
+              "Fields",
+              fields.some((f) => f.hidden),
+            ) +
+            grow +
+            (search
+              ? '<input aria-label="Search projects" placeholder="Find in projects" value="' +
+                esc(query) +
+                '">'
+              : "") +
+            btn("search", "", search ? "close" : "search", "", "Search") +
+            "</div>" +
+            rows()
+          : other()) +
+        "</main>";
+      if (keep && $(".grid")) {
+        $(".grid").scrollLeft = x;
+        $(".grid").scrollTop = y;
+      }
+    }
+    function menu(anchor, html) {
+      const b = anchor.getBoundingClientRect();
+      pop.innerHTML = html;
+      pop.hidden = false;
+      lastFocus = anchor;
+      pop.style.left = Math.max(5, Math.min(innerWidth - 228, b.left)) + "px";
+      pop.style.top =
+        Math.max(
+          5,
+          Math.min(innerHeight - pop.offsetHeight - 6, b.bottom + 5),
+        ) + "px";
+      pop.querySelector("button,input")?.focus();
+    }
+    function dialog(title, html, save, drawer = false) {
+      panel.className = drawer ? "drawer" : "";
+      panel.innerHTML =
+        '<form><div class="line"><h2 id="heading">' +
+        esc(title) +
+        "</h2>" +
+        grow +
+        btn("close", "", "close", "", "Close") +
+        "</div>" +
+        html +
+        (save
+          ? '<div class="line">' +
+            btn("close", "Cancel") +
+            '<button class="primary">Save</button></div>'
+          : "") +
+        "</form>";
+      const trigger = document.activeElement?.dataset?.do;
+      panel.onclose = () => {
+        if (trigger)
+          document
+            .querySelector('[data-do="' + trigger + '"]')
+            ?.focus({ preventScroll: true });
+      };
+      panel.setAttribute("aria-labelledby", "heading");
+      panel.querySelector("form").onsubmit = (e) => {
+        e.preventDefault();
+        if (save && save(new FormData(e.target)) !== false) {
+          panel.close();
+          render(true);
+        }
+      };
+      if (!panel.open) panel.showModal();
+      panel.querySelector("input,select")?.focus();
+    }
+    const select = (key, list, value) =>
+      '<select name="' +
+      key +
+      '">' +
+      list
+        .map(
+          (n) =>
+            "<option " +
+            (value === n ? "selected" : "") +
+            ">" +
+            esc(n) +
+            "</option>",
+        )
+        .join("") +
+      "</select>";
+    function record(r, key) {
+      const cols = key
+        ? fields.filter((f) => f.key === key)
+        : fields.filter(
+            (f) =>
+              f.type !== "formula" && (!f.hidden || (!r && options[f.type])),
+          );
+      dialog(
+        !r ? "New project" : key ? "Edit " + cols[0].label : r.name,
+        cols
+          .map((f) => {
+            const value =
+              r?.[f.key] ??
+              (f.key === "stage"
+                ? filter || "Planning"
+                : f.key === "owner"
+                  ? team[0]
+                  : "");
+            return (
+              "<label>" +
+              esc(f.label) +
+              (options[f.type]
+                ? select(f.key, options[f.type], value)
+                : '<input name="' +
+                  f.key +
+                  '" value="' +
+                  esc(value) +
+                  '" ' +
+                  (f.key === "name" ? 'required pattern=".*\\S.*" ' : "") +
+                  (["number", "money", "percent"].includes(f.type)
+                    ? 'type="number" ' +
+                      (f.type === "percent"
+                        ? 'min="0" max="100" step="1"'
+                        : 'step="0.01"')
+                    : f.type === "date"
+                      ? 'type="date" max="9999-12-31"'
+                      : 'maxlength="80"') +
+                  ">") +
+              "</label>"
+            );
+          })
+          .join("") + (!r && query ? "<p>Saving clears the search.</p>" : ""),
+        (data) => {
+          const row = r || { id: records.length, money: 0, percent: 0 };
+          for (const f of cols)
+            row[f.key] = ["money", "percent", "number"].includes(f.type)
+              ? Number(data.get(f.key))
+              : data.get(f.key).trim();
+          if (!r) {
+            records.unshift(row);
+            query = "";
+            search = false;
+            $(".grid").scrollTop = 0;
+          }
+        },
+        !key,
+      );
+    }
+    function schema(f, at) {
+      const types = {
+        text: "Text",
+        number: "Number",
+        date: "Date",
+        money: "Currency",
+        percent: "Percent",
+      };
+      const editable = !f || f.key.startsWith("custom");
+      dialog(
+        f ? "Edit field" : "Add field",
+        '<label>Field name<input required maxlength="32" pattern=".*\\S.*" name="label" value="' +
+          esc(f?.label) +
+          '"></label>' +
+          (editable
+            ? "<label>Field type" +
+              select("type", Object.values(types), types[f?.type]) +
+              "</label>"
+            : "<p>Demo fields have fixed types. Add a field to try other types.</p>") +
+          '<p role="alert"></p>',
+        (d) => {
+          const label = d.get("label").trim(),
+            type = Object.keys(types).find((k) => types[k] === d.get("type"));
+          if (
+            fields.some(
+              (x) => x !== f && x.label.toLowerCase() === label.toLowerCase(),
+            )
+          ) {
+            $("[role=alert]").textContent = "Use a unique field name.";
+            return false;
+          }
+          if (f) {
+            if (
+              editable &&
+              f.type !== type &&
+              (fields.some((x) => x.source === f.key) ||
+                records.some((r) => r[f.key] !== "" && r[f.key] != null))
+            ) {
+              $("[role=alert]").textContent =
+                "Type changes are limited to empty fields.";
+              return false;
+            }
+            f.label = label;
+            if (editable) f.type = type;
+          } else {
+            fields.splice(at, 0, {
+              key: "custom" + fields.length,
+              type,
+              label,
+              width: 155,
+            });
+            setTimeout(() =>
+              $(
+                'th button[data-do="field:custom' + (fields.length - 1) + '"]',
+              ).scrollIntoView({ inline: "nearest" }),
+            );
+          }
+        },
+      );
+    }
+    function clear() {
+      filter = group = sort = query = "";
+      search = reverse = false;
+    }
+    function act(b) {
+      const [a, k, t] = b.dataset.do.split(":"),
+        f = fields.find((x) => x.key === k),
+        r = records.find((x) => x.id === Number(k));
+      pop.hidden = true;
+      switch (a) {
+        case "nav":
+          $("aside").classList.toggle("open");
+          return;
+        case "tab":
+          tab = k;
+          break;
+        case "views":
+          return menu(
+            b,
+            views.map((n, i) => btn("view:" + i, n, "grid")).join(""),
+          );
+        case "view":
+          clear();
+          fields.forEach((f) => (f.hidden = false));
+          tab = "Projects";
+          if (k === "3") group = "owner";
+          else if (+k) filter = views[k];
+          break;
+        case "filter":
+          return menu(
+            b,
+            '<div class="eyebrow">Status</div>' +
+              ["All statuses", ...stages]
+                .map((n, i) =>
+                  btn(
+                    "status:" + i,
+                    n,
+                    "",
+                    filter === (stages[i - 1] || "") ? "active" : "",
+                  ),
+                )
+                .join(""),
+          );
+        case "status":
+          filter = stages[k - 1] || "";
+          break;
+        case "sort":
+          return menu(
+            b,
+            btn("order", "No sort") +
+              fields
+                .filter((x) => !x.hidden)
+                .map((x) =>
+                  btn(
+                    "order:" + x.key,
+                    esc(x.label) +
+                      (sort === x.key ? (reverse ? " ↓" : " ↑") : ""),
+                    x.type,
+                  ),
+                )
+                .join(""),
+          );
+        case "order":
+          reverse = sort === k && !reverse;
+          sort = k || "";
+          break;
+        case "group":
+          return menu(
+            b,
+            btn("by", "No grouping") +
+              fields
+                .filter((x) => options[x.type] && !x.hidden)
+                .map((x) => btn("by:" + x.key, esc(x.label), x.type))
+                .join(""),
+          );
+        case "by":
+          group = k || "";
+          break;
+        case "fields":
+          return menu(
+            b,
+            fields
+              .filter((x) => x.key !== "name")
+              .map((x) =>
+                btn(
+                  "toggle:" + x.key,
+                  (x.hidden ? "Show " : "Hide ") + esc(x.label),
+                  x.type,
+                ),
+              )
+              .join(""),
+          );
+        case "toggle":
+          if (!f.hidden && fields.some((x) => x.source === k))
+            return dialog(
+              "Referenced field",
+              "Keep this input visible while the reserve formula uses it.",
+            );
+          f.hidden = !f.hidden;
+          if (sort === k) sort = "";
+          if (group === k) group = "";
+          break;
+        case "field":
+          return menu(
+            b,
+            btn("schema:" + k, "Edit field", "edit") +
+              btn("insert:" + k + ":left", "Add field to left", "left") +
+              btn("insert:" + k + ":right", "Add field to right", "right") +
+              btn(
+                "order:" + k,
+                sort === k && !reverse ? "Sort descending" : "Sort ascending",
+                "sort",
+              ) +
+              (k === "name" ? "" : btn("toggle:" + k, "Hide field", "fields")),
+          );
+        case "schema":
+          return f.type === "formula" ? formula(f) : schema(f);
+        case "insert":
+          return schema(null, fields.indexOf(f) + (t === "right" ? 1 : 0));
+        case "addfield":
+          return menu(
+            b,
+            btn("standard", "New field", "plus") +
+              btn("formula", "Reserve formula", "formula"),
+          );
+        case "formula":
+          return formula();
+        case "standard":
+          return schema(null, fields.length);
+        case "search":
+          search = !search;
+          query = "";
+          render();
+          $(".bar input")?.focus();
+          return;
+        case "cell":
+          if (fields.find((x) => x.key === t)?.type === "formula")
+            return formula(fields.find((x) => x.key === t));
+          if (t === "client")
+            return dialog(
+              "Linked client",
+              '<div class="menu">' +
+                related(t, r[t]) +
+                "</div>" +
+                btn("edit:" + k, "Edit current project", "edit"),
+              null,
+              true,
+            );
+          return record(r, t === "name" ? null : t);
+        case "edit":
+          return record(r);
+        case "new":
+          return record();
+        case "close":
+          return panel.close();
+        case "reset":
+          return dialog(
+            "Reset demo?",
+            "<p>Discard all changes to the sample data?</p>" +
+              btn("reload", "Reset now", "reset", "primary"),
+          );
+        case "reload":
+          location.reload();
+          return;
+        case "clear":
+          clear();
+          break;
+      }
+      render();
+    }
+    document.addEventListener("click", (e) => {
+      if (!panel.open && $("aside.open") && !$("aside").contains(e.target)) {
+        $("aside").classList.remove("open");
+        return;
+      }
+      const b = e.target.closest("[data-do]");
+      if (b) return act(b);
+      if (!pop.contains(e.target)) pop.hidden = true;
+      if (!$("aside").contains(e.target)) $("aside").classList.remove("open");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (panel.open) return;
+      const el = e.target.closest("td button");
+      if (el && e.key.startsWith("Arrow")) {
+        const row = el.closest("tr"),
+          col = el.closest("td").cellIndex;
+        const dx = { ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0;
+        const dy = { ArrowUp: -1, ArrowDown: 1 }[e.key] || 0;
+        let next = row;
+        if (dy)
+          do {
+            next =
+              dy > 0 ? next.nextElementSibling : next.previousElementSibling;
+          } while (next && next.cells.length === 1);
+        e.preventDefault();
+        next?.cells[col + dx]?.querySelector("button")?.focus();
+      }
+      if (e.key !== "Escape") return;
+      if (!pop.hidden) {
+        pop.hidden = true;
+        lastFocus?.focus();
+      } else if ($("aside.open")) $("aside").classList.remove("open");
+      else if (search) act($('[data-do="search"]'));
+    });
+    document.addEventListener("input", (e) => {
+      if (!e.target.matches(".bar input")) return;
+      query = e.target.value;
+      const pos = e.target.selectionStart;
+      render();
+      const el = $(".bar input");
+      el.focus();
+      el.setSelectionRange(pos, pos);
+    });
+    matchMedia("(max-width:720px)").addEventListener("change", () =>
+      render(true),
+    );
+    render();
+  </script>
+</html>

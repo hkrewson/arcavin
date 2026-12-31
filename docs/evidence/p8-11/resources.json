@@ -1,0 +1,284 @@
+{
+  "postgres": "17.7 (Debian 17.7-3.pgdg12+1)",
+  "rowsPerMirror": 10002,
+  "encodedBytesPerMirror": 10000000,
+  "before": {
+    "rows": 0,
+    "tupleBytes": 0,
+    "relationBytes": 24576,
+    "batches": 0,
+    "attempts": 0
+  },
+  "runs": [
+    {
+      "scenario": "full",
+      "preparePeakBytes": [
+        10366976,
+        9326592
+      ],
+      "locks": {
+        "overlapSamples": 13,
+        "maxGapMs": 2.66,
+        "large_itemsMs": [
+          32.567,
+          37.391
+        ],
+        "wide_itemsMs": [
+          28.084,
+          32.429
+        ]
+      },
+      "captureToStagedMs": 716,
+      "agentPeakKiB": [
+        20828,
+        20576
+      ],
+      "cumulativeStagingBytes": [
+        [
+          635336,
+          1270779,
+          1905958,
+          2541137,
+          3176316,
+          3811495,
+          4446674,
+          5081853,
+          5717032,
+          6352211,
+          6987390,
+          7622569,
+          8257748,
+          8892927,
+          9528106,
+          10163285,
+          10798464,
+          11433643,
+          12068822,
+          12145570
+        ],
+        [
+          635336,
+          1270779,
+          1905958,
+          2541137,
+          3176316,
+          3811495,
+          4446674,
+          5081853,
+          5717032,
+          6352211,
+          6987390,
+          7622569,
+          8257748,
+          8892927,
+          9528106,
+          10163285,
+          10798464,
+          11433643,
+          12068822,
+          12145570
+        ]
+      ],
+      "both": {
+        "rows": 20004,
+        "tupleBytes": 23216580,
+        "relationBytes": 28614656,
+        "batches": 40,
+        "attempts": 2
+      },
+      "publicationPeakBytes": [
+        17563648,
+        17956864
+      ],
+      "cleanup": [
+        {
+          "rows": 10002,
+          "tupleBytes": 11608290,
+          "relationBytes": 28614656,
+          "batches": 20,
+          "attempts": 1
+        },
+        {
+          "rows": 0,
+          "tupleBytes": 0,
+          "relationBytes": 28614656,
+          "batches": 0,
+          "attempts": 0
+        }
+      ]
+    },
+    {
+      "scenario": "incremental",
+      "preparePeakBytes": [
+        7491584,
+        7745536
+      ],
+      "locks": {
+        "overlapSamples": 12,
+        "maxGapMs": 2.536,
+        "large_itemsMs": [
+          28.749,
+          33.055
+        ],
+        "wide_itemsMs": [
+          41.983,
+          46.42
+        ]
+      },
+      "captureToStagedMs": 664,
+      "agentPeakKiB": [
+        11956,
+        12068
+      ],
+      "cumulativeStagingBytes": [
+        [
+          216257,
+          432514,
+          648771,
+          865028,
+          1081285,
+          1297542,
+          1513799,
+          1730056,
+          1946313,
+          2162571,
+          2163262
+        ],
+        [
+          216257,
+          432514,
+          648771,
+          865028,
+          1081285,
+          1297542,
+          1513799,
+          1730056,
+          1946313,
+          2162571,
+          2163262
+        ]
+      ],
+      "both": {
+        "rows": 20004,
+        "tupleBytes": 3060612,
+        "relationBytes": 30531584,
+        "batches": 22,
+        "attempts": 2
+      },
+      "publicationPeakBytes": [
+        7495680,
+        7356416
+      ],
+      "cleanup": [
+        {
+          "rows": 10002,
+          "tupleBytes": 1530306,
+          "relationBytes": 30531584,
+          "batches": 11,
+          "attempts": 1
+        },
+        {
+          "rows": 0,
+          "tupleBytes": 0,
+          "relationBytes": 30531584,
+          "batches": 0,
+          "attempts": 0
+        }
+      ]
+    },
+    {
+      "scenario": "cancel",
+      "preparePeakBytes": [
+        5181440,
+        5488640
+      ],
+      "locks": {
+        "overlapSamples": 18,
+        "maxGapMs": 2.566,
+        "large_itemsMs": [
+          38.34,
+          42.918
+        ],
+        "wide_itemsMs": [
+          40.475,
+          45.081
+        ]
+      },
+      "captureToStagedMs": 716,
+      "agentPeakKiB": [
+        20448,
+        20564
+      ],
+      "cumulativeStagingBytes": [
+        [
+          635336,
+          1270779,
+          1905958,
+          2541137,
+          3176316,
+          3811495,
+          4446674,
+          5081853,
+          5717032,
+          6352211,
+          6987390,
+          7622569,
+          8257748,
+          8892927,
+          9528106,
+          10163285,
+          10798464,
+          11433643,
+          12068822,
+          12145570
+        ],
+        [
+          635336,
+          1270779,
+          1905958,
+          2541137,
+          3176316,
+          3811495,
+          4446674,
+          5081853,
+          5717032,
+          6352211,
+          6987390,
+          7622569,
+          8257748,
+          8892927,
+          9528106,
+          10163285,
+          10798464,
+          11433643,
+          12068822,
+          12145570
+        ]
+      ],
+      "both": {
+        "rows": 20004,
+        "tupleBytes": 23216580,
+        "relationBytes": 59531264,
+        "batches": 40,
+        "attempts": 2
+      },
+      "publicationPeakBytes": [],
+      "cleanup": [
+        {
+          "rows": 10002,
+          "tupleBytes": 11608290,
+          "relationBytes": 59531264,
+          "batches": 20,
+          "attempts": 1
+        },
+        {
+          "rows": 0,
+          "tupleBytes": 0,
+          "relationBytes": 59531264,
+          "batches": 0,
+          "attempts": 0
+        }
+      ]
+    }
+  ]
+}

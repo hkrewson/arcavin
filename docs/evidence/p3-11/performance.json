@@ -1,0 +1,45 @@
+{
+  "entryGzipBytes": 89561,
+  "gridGzipBytes": 127158,
+  "medianGridMs": 93,
+  "medianTypingMs": 4,
+  "medianInterfaceMs": 98,
+  "medianHistoryMs": 49,
+  "timings": [
+    {
+      "gridMs": 107,
+      "typingMs": 4,
+      "gridJs": 127158,
+      "interfaceMs": 98,
+      "historyMs": 49
+    },
+    {
+      "gridMs": 93,
+      "typingMs": 4,
+      "gridJs": 127158,
+      "interfaceMs": 115,
+      "historyMs": 48
+    },
+    {
+      "gridMs": 91,
+      "typingMs": 4,
+      "gridJs": 127158,
+      "interfaceMs": 97,
+      "historyMs": 49
+    },
+    {
+      "gridMs": 93,
+      "typingMs": 4,
+      "gridJs": 127158,
+      "interfaceMs": 114,
+      "historyMs": 48
+    },
+    {
+      "gridMs": 94,
+      "typingMs": 4,
+      "gridJs": 127158,
+      "interfaceMs": 97,
+      "historyMs": 49
+    }
+  ]
+}

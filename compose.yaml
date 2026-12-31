@@ -1,0 +1,191 @@
+name: arcavin-dev
+services:
+  database:
+    image: postgres:17.7-bookworm
+    environment:
+      POSTGRES_USER: arcavin_bootstrap
+      POSTGRES_PASSWORD: local-fixture-only
+      POSTGRES_DB: arcavin
+    ports:
+      - "127.0.0.1:${ARCAVIN_DATABASE_PORT:-55432}:5432"
+    volumes:
+      - database-data:/var/lib/postgresql/data
+      - ./ops/postgres/managed.sql:/docker-entrypoint-initdb.d/001-managed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arcavin_bootstrap -d arcavin"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  source:
+    image: postgres:17.7-bookworm
+    environment:
+      POSTGRES_USER: source_bootstrap
+      POSTGRES_PASSWORD: local-source-only
+      POSTGRES_DB: source_fixture
+    ports:
+      - "127.0.0.1:${ARCAVIN_SOURCE_PORT:-55433}:5432"
+    volumes:
+      - source-data:/var/lib/postgresql/data
+      - ./tests/fixtures/source.sql:/docker-entrypoint-initdb.d/001-source.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U source_bootstrap -d source_fixture"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  migrate:
+    image: arcavin-dev-api
+    build:
+      context: .
+      dockerfile: ops/Dockerfile.api
+    entrypoint: ["/usr/local/bin/arcavin-admin"]
+    command: ["migrate"]
+    environment:
+      MIGRATION_DATABASE_URL: postgres://arcavin_migrator:local-migrator-only@database:5432/arcavin
+    depends_on:
+      database:
+        condition: service_healthy
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+  bootstrap:
+    image: arcavin-dev-api
+    profiles: ["tools"]
+    user: "${ARCAVIN_LOCAL_UID:-10001}:${ARCAVIN_LOCAL_GID:-10001}"
+    entrypoint: ["/usr/local/bin/arcavin-admin"]
+    command: ["bootstrap", "/bootstrap/owner.token"]
+    environment:
+      MIGRATION_DATABASE_URL: postgres://arcavin_migrator:local-migrator-only@database:5432/arcavin
+    volumes:
+      - ./.local:/bootstrap
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  api:
+    build:
+      context: .
+      dockerfile: ops/Dockerfile.api
+    environment:
+      ARCAVIN_BIND: 0.0.0.0:8080
+      ARCAVIN_MIRROR_PAIRS: ${ARCAVIN_MIRROR_PAIRS:-false}
+      ARCAVIN_PAIR_SNAPSHOTS: ${ARCAVIN_PAIR_SNAPSHOTS:-false}
+      ARCAVIN_LARGE_SCHEDULES: ${ARCAVIN_LARGE_SCHEDULES:-false}
+      ARCAVIN_MYSQL_SNAPSHOTS: ${ARCAVIN_MYSQL_SNAPSHOTS:-false}
+      ARCAVIN_SQLITE_SNAPSHOTS: ${ARCAVIN_SQLITE_SNAPSHOTS:-false}
+      ARCAVIN_POSTGRES_SNAPSHOTS: ${ARCAVIN_POSTGRES_SNAPSHOTS:-false}
+      DATABASE_URL: postgres://arcavin_app:local-app-only@database:5432/arcavin
+      RUST_LOG: info
+    ports:
+      - "127.0.0.1:${ARCAVIN_API_PORT:-8080}:8080"
+    depends_on:
+      database:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8080/health/ready"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    init: true
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+  worker:
+    image: arcavin-dev-api
+    entrypoint: ["/usr/local/bin/arcavin-worker"]
+    environment:
+      ARCAVIN_MIRROR_PAIRS: ${ARCAVIN_MIRROR_PAIRS:-false}
+      ARCAVIN_PAIR_SNAPSHOTS: ${ARCAVIN_PAIR_SNAPSHOTS:-false}
+      ARCAVIN_LARGE_SCHEDULES: ${ARCAVIN_LARGE_SCHEDULES:-false}
+      ARCAVIN_MYSQL_SNAPSHOTS: ${ARCAVIN_MYSQL_SNAPSHOTS:-false}
+      ARCAVIN_SQLITE_SNAPSHOTS: ${ARCAVIN_SQLITE_SNAPSHOTS:-false}
+      ARCAVIN_POSTGRES_SNAPSHOTS: ${ARCAVIN_POSTGRES_SNAPSHOTS:-false}
+      DATABASE_URL: postgres://arcavin_app:local-app-only@database:5432/arcavin
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    init: true
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+  agent-gateway:
+    image: arcavin-dev-api
+    profiles: ["agents"]
+    entrypoint: ["/usr/local/bin/arcavin-agent-gateway"]
+    user: "${ARCAVIN_LOCAL_UID:-10001}:${ARCAVIN_LOCAL_GID:-10001}"
+    environment:
+      DATABASE_URL: postgres://arcavin_app:local-app-only@database:5432/arcavin
+      ARCAVIN_AGENT_BIND: 0.0.0.0:8443
+      ARCAVIN_TLS_CERT_FILE: /tls/server.crt
+      ARCAVIN_TLS_KEY_FILE: /tls/server.key
+      ARCAVIN_CLIENT_CA_FILE: /tls/ca.crt
+    volumes:
+      - ./.local/agents/server:/tls:ro
+    ports:
+      - "127.0.0.1:${ARCAVIN_AGENT_PORT:-8443}:8443"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    init: true
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+  agent:
+    image: arcavin-dev-api
+    profiles: ["agents"]
+    entrypoint: ["/usr/local/bin/arcavin-agent"]
+    user: "${ARCAVIN_LOCAL_UID:-10001}:${ARCAVIN_LOCAL_GID:-10001}"
+    environment:
+      ARCAVIN_AGENT_CONFIG: /agent/config.json
+    volumes:
+      - ./.local/agents/agent:/agent:ro
+    depends_on:
+      agent-gateway:
+        condition: service_started
+      source:
+        condition: service_healthy
+    init: true
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+  web:
+    image: node:24.22.1-bookworm-slim
+    working_dir: /workspace
+    command: sh -c "npm ci && npm run dev --workspace @arcavin/web -- --host 0.0.0.0"
+    environment:
+      ARCAVIN_API_TARGET: http://api:8080
+    ports:
+      - "127.0.0.1:${ARCAVIN_WEB_PORT:-5173}:5173"
+    volumes:
+      - .:/workspace
+      - web-node-modules:/workspace/node_modules
+    depends_on:
+      api:
+        condition: service_healthy
+    init: true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 20s
+  rust:
+    image: rust:1.100.1-bookworm
+    profiles: ["tools"]
+    working_dir: /workspace
+    environment:
+      CARGO_TARGET_DIR: /target
+    volumes:
+      - .:/workspace
+      - cargo-registry:/usr/local/cargo/registry
+      - cargo-git:/usr/local/cargo/git
+      - cargo-target:/target
+      - rust-toolchains:/usr/local/rustup
+volumes:
+  database-data:
+  source-data:
+  web-node-modules:
+  cargo-registry:
+  cargo-git:
+  cargo-target:
+  rust-toolchains:

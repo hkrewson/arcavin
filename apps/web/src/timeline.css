@@ -1,0 +1,235 @@
+.timeline {
+  font-size: var(--small);
+  color: var(--ink);
+  container-type: inline-size;
+}
+.tl-controls,
+.tl-toolbar,
+.tl-choice,
+.tl-pager,
+.tl-summary,
+.timeline label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tl-controls,
+.tl-toolbar,
+.tl-summary {
+  margin: 0 0 12px;
+  gap: 12px;
+}
+.timeline label {
+  max-width: 100%;
+  color: var(--muted);
+}
+.timeline :is(input, select) {
+  padding: 7px 8px;
+  min-height: 36px;
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+}
+.timeline select {
+  max-width: min(210px, 100%);
+}
+.tl-choice {
+  gap: 4px;
+}
+.tl-toolbar .tl-choice:first-child,
+.tl-summary h2 {
+  margin-right: auto;
+}
+.timeline .quiet[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.timeline .quiet {
+  min-height: 36px;
+  padding: 6px 10px;
+}
+.tl-summary {
+  margin-top: 18px;
+}
+.tl-summary h2 {
+  font-size: 1.08rem;
+  margin-block: 0;
+}
+.tl-summary span,
+.tl-pager span {
+  color: var(--muted);
+  font-size: var(--caption);
+}
+.tl-scroll {
+  overflow: auto;
+  max-height: 62vh;
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  scroll-padding-top: 40px;
+}
+.tl-chart {
+  --name: 224px;
+  min-width: calc(var(--name) + 64px * var(--ticks));
+  background: var(--surface);
+}
+.tl-chart[data-issues="true"] {
+  min-width: 0;
+  --name: 60%;
+}
+.tl-axis,
+.timeline button.tl-row {
+  display: grid;
+  grid-template-columns: var(--name) minmax(0, 1fr);
+  width: 100%;
+  align-items: stretch;
+  gap: 0;
+  background: var(--surface);
+  color: var(--ink);
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0;
+  text-align: left;
+  white-space: normal;
+  font: inherit;
+}
+.tl-axis {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--canvas);
+  font-weight: 600;
+}
+.tl-name {
+  background: inherit;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  padding: 9px 12px;
+  border-right: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.tl-name strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tl-name small {
+  font-size: var(--caption);
+  color: var(--muted);
+}
+.tl-group {
+  font-size: var(--small);
+  background: var(--selection);
+  color: var(--accent);
+  margin: 0;
+  padding: 6px 12px;
+  overflow-wrap: anywhere;
+}
+.tl-group span {
+  display: inline-block;
+  position: sticky;
+  left: 12px;
+  max-width: calc(100cqw - 26px);
+}
+.tl-ticks {
+  display: grid;
+  grid-template-columns: repeat(var(--ticks), 1fr);
+  align-items: center;
+  font-size: var(--caption);
+}
+.tl-ticks span {
+  text-align: center;
+  padding: 10px 0;
+  border-right: 1px solid var(--line);
+}
+.tl-track {
+  position: relative;
+  background: linear-gradient(to left, var(--line) 1px, transparent 1px) left
+    top / calc(100% / var(--ticks)) 100%;
+}
+.tl-bar,
+.tl-point,
+.tl-now {
+  position: absolute;
+  background: var(--accent);
+  top: 50%;
+}
+.tl-bar {
+  height: 16px;
+  transform: translateY(-50%);
+  border-radius: 5px;
+  min-width: 3px;
+}
+.tl-bar[data-before="true"] {
+  border-left: 3px double var(--on-accent);
+  border-radius: 0 5px 5px 0;
+}
+.tl-bar[data-after="true"] {
+  border-right: 3px double var(--on-accent);
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.tl-point {
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-radius: 2px;
+}
+.tl-now {
+  height: 100%;
+  width: 2px;
+  top: 0;
+  opacity: 0.35;
+}
+.tl-problem {
+  align-self: center;
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+.timeline button.tl-row:hover {
+  background: var(--canvas);
+}
+.timeline button.tl-row:focus-visible,
+.tl-scroll:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -3px;
+}
+.tl-pager {
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+@container (max-width:660px) {
+  .tl-chart {
+    --name: 142px;
+  }
+  .tl-name {
+    padding: 8px;
+  }
+  .tl-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tl-controls label {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+  }
+  .tl-controls select {
+    max-width: none;
+  }
+  .timeline .quiet,
+  .timeline :is(input, select) {
+    min-height: 44px;
+  }
+  .tl-summary {
+    gap: 4px;
+  }
+}

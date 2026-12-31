@@ -1,0 +1,47 @@
+.personal-columns {
+  max-height: 48vh;
+  overflow: auto;
+}
+.personal-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding: 9px 0;
+}
+.personal-row strong {
+  flex: 1 1 95px;
+  overflow-wrap: anywhere;
+}
+.personal-row label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+}
+.personal-row input[type="number"] {
+  width: 78px;
+}
+.personal-row input[type="checkbox"] {
+  min-height: 18px;
+  width: 18px;
+}
+.personal-layout .panel-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.personal-layout small {
+  display: block;
+  margin-top: 12px;
+}
+.personal-issue {
+  font-size: var(--small);
+}
+@media (max-width: 540px) {
+  .personal-row strong {
+    flex-basis: 100%;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "checks": [
+    "occurrence layout/version persistence",
+    "native review and orphan rejection",
+    "unique intrinsic parent identity",
+    "database-enforced references and restricted deletion",
+    "contextual parent auto-entry and request replay",
+    "contextual rollback",
+    "platform contextual creation and retry",
+    "link/outbox rollback",
+    "concurrent link and delete cannot leave orphan",
+    "token ceiling on both endpoints",
+    "self-reference without data duplication",
+    "platform uniqueness and endpoint authorization",
+    "bounded traversal in both directions",
+    "hidden endpoint graph filtering",
+    "DDL/audit rollback",
+    "links survive source absence",
+    "absent source blocks new associations",
+    "no native FK claims for mirrors"
+  ]
+}

@@ -1,0 +1,648 @@
+.brand,
+.controls,
+.bottom,
+.bulk,
+.split,
+.account,
+.links,
+.recordBody,
+footer,
+.state,
+.form label > span,
+.rail div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand {
+  padding: 8px;
+}
+.bar {
+  gap: 12px;
+}
+.tree summary {
+  padding: 12px;
+  color: var(--muted);
+  border: 0;
+  font-weight: 600;
+}
+.account {
+  padding: 15px 10px;
+  border-top: 1px solid var(--line);
+}
+small,
+.controls,
+.form label > span,
+p,
+.links,
+.recordTop {
+  color: var(--muted);
+  font-size: 13px;
+}
+.push,
+article header small,
+.bottom small,
+.controls label {
+  margin-left: auto;
+}
+article {
+  max-width: 1700px;
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 56px);
+}
+.controls {
+  margin: 16px 0;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.controls label {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.controls input {
+  width: 140px;
+  outline: 0;
+}
+.controls label:focus-within {
+  outline: 2px solid var(--focus);
+}
+.switch {
+  margin-right: 14px;
+  position: relative;
+  font-size: 15px;
+}
+.switch:after {
+  content: "";
+  height: 22px;
+  border-right: 1px solid var(--line);
+  position: absolute;
+  right: -10px;
+}
+.active,
+[aria-pressed="true"],
+.blank button:hover,
+.links button:hover {
+  color: var(--accent);
+  font-weight: 600;
+}
+.surface {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.scroll {
+  min-height: 0;
+  scroll-padding: 48px 0 0 106px;
+}
+table {
+  width: 100%;
+}
+th,
+td,
+td:first-child {
+  padding: 0;
+  border-right: 1px solid var(--line);
+  min-width: 145px;
+  height: var(--row);
+}
+th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0 14px;
+}
+th span,
+.form b {
+  color: var(--accent);
+  font-weight: 600;
+  margin-right: 8px;
+}
+th svg {
+  width: 13px;
+  vertical-align: middle;
+}
+th:first-child,
+.rail,
+.blank td:first-child {
+  position: sticky;
+  left: 0;
+  min-width: 104px;
+  width: 104px;
+  text-align: center;
+  background: var(--canvas);
+  z-index: 1;
+}
+th:first-child {
+  z-index: 3;
+}
+td.title,
+th.title {
+  min-width: 231px;
+}
+.author {
+  min-width: 160px;
+}
+.status {
+  min-width: 168px;
+}
+td.pages,
+th.pages {
+  min-width: 100px;
+}
+.rating {
+  min-width: 140px;
+}
+td button {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 320px;
+  font-weight: 400;
+  padding: 0 14px;
+}
+td.title button {
+  font-weight: 550;
+}
+.rail {
+  color: var(--muted);
+  font-size: 12px;
+}
+.rail div {
+  position: absolute;
+  inset: 0;
+  justify-content: center;
+  gap: 2px;
+  opacity: 0;
+}
+.rail button,
+.blank td:first-child button {
+  width: auto;
+  padding: 6px;
+  height: 31px;
+  display: flex;
+  border-radius: 4px;
+}
+.rail button:hover {
+  color: var(--accent);
+  background: var(--selection);
+}
+tr:hover .rail div,
+tr:focus-within .rail div,
+tr.selected .rail div {
+  opacity: 1;
+}
+tr:hover .rail span,
+tr:focus-within .rail span,
+tr.selected .rail span {
+  opacity: 0;
+}
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.selected,
+.selected .rail {
+  background: var(--selection);
+}
+.state i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.stars {
+  color: #d9a344;
+  letter-spacing: 2px;
+}
+.stars span {
+  color: var(--muted);
+  opacity: 0.55;
+}
+.grouping td {
+  background: var(--canvas);
+}
+.grouping button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  width: max-content;
+  position: sticky;
+  left: 0;
+}
+.blank td:first-child button {
+  margin: auto;
+}
+.blank button {
+  color: var(--muted);
+  font-weight: 400;
+}
+textarea,
+select,
+dialog input:not([type="checkbox"]),
+td input:not([type="checkbox"]) {
+  background: var(--canvas);
+  color: var(--ink);
+  padding: 10px;
+  border: 1px solid var(--line);
+  font: inherit;
+  border-radius: 5px;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+td:has(input:not([type="checkbox"])),
+td:has(select) {
+  position: relative;
+}
+td select,
+td input:not([type="checkbox"]) {
+  position: absolute;
+  inset: 0;
+  outline-offset: -2px;
+  border-radius: 0;
+  height: 100%;
+}
+.bottom {
+  padding: 14px 0;
+  min-height: 65px;
+  flex-wrap: wrap;
+}
+.split,
+.bulk,
+.more {
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  border-radius: 7px;
+  box-shadow: 0 2px 5px #0001;
+  padding: 2px;
+  gap: 1px;
+}
+.split {
+  color: var(--accent);
+  font-weight: 600;
+}
+.split button,
+.bulk button {
+  padding: 8px 12px;
+}
+.split button:first-child,
+.bulk button:first-child {
+  border-right: 1px solid var(--line);
+}
+.bulk {
+  flex-wrap: wrap;
+}
+.danger,
+[role="alert"] {
+  color: var(--danger, #d45c5c);
+}
+dialog {
+  max-height: 94dvh;
+  box-shadow: 0 10px 38px #0003;
+}
+dialog header {
+  gap: 4px;
+  justify-content: flex-start;
+  margin-bottom: 10px;
+}
+dialog h2 {
+  overflow-wrap: anywhere;
+}
+dialog label {
+  margin: 12px 0;
+}
+dialog input[type="checkbox"] {
+  margin: 0;
+}
+.pop {
+  position: fixed;
+  margin: 0;
+  width: min(260px, 94vw);
+}
+.pop::backdrop {
+  background: transparent;
+}
+.pop > div {
+  padding: 10px;
+}
+.pop header {
+  padding-left: 9px;
+  margin: 0 0 6px;
+  border-bottom: 1px solid var(--line);
+}
+.pop h2 {
+  font-size: 14px;
+}
+.pop button:not(header button),
+.more button {
+  width: 100%;
+  min-height: 38px;
+}
+.side,
+.wide {
+  max-width: 100vw;
+  width: min(520px, 100vw);
+  max-height: 100dvh;
+  height: 100dvh;
+  margin: 0 0 0 auto;
+  border-radius: 0;
+}
+.wide {
+  width: min(1050px, 94vw);
+  margin: auto;
+  max-height: 88dvh;
+  height: 780px;
+  border-radius: 8px;
+}
+:is(.side, .wide) > div {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.recordTop {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 16px;
+  margin: 0;
+}
+.recordBody {
+  flex: 1;
+  align-items: stretch;
+  min-height: 0;
+  overflow: auto;
+  gap: 0;
+  flex-direction: column;
+}
+.form,
+.activity {
+  padding: 24px;
+}
+.form h2 {
+  font-size: 23px;
+  margin-bottom: 25px;
+  letter-spacing: -0.4px;
+}
+.form label {
+  display: grid;
+  gap: 7px;
+  margin: 17px 0;
+}
+.form label > span {
+  font-weight: 550;
+}
+.form b {
+  margin: 0;
+}
+.form textarea {
+  resize: vertical;
+}
+.form :disabled {
+  opacity: 0.65;
+}
+.links {
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.wide .recordBody {
+  flex-direction: row;
+}
+.wide .form {
+  flex: 1;
+  padding: 32px 5%;
+  overflow: auto;
+}
+.wide .form label {
+  grid-template-columns: 155px 1fr;
+}
+.wide .form label:first-of-type {
+  grid-template-columns: 1fr;
+}
+.wide .form label:first-of-type input {
+  font-size: 19px;
+}
+.wide .activity {
+  width: 32%;
+  overflow: auto;
+  border-left: 1px solid var(--line);
+}
+.activity {
+  border-top: 1px solid var(--line);
+  background: var(--canvas);
+  order: -1;
+}
+.wide .activity {
+  order: 1;
+  border-top: 0;
+}
+.activity p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.more {
+  position: absolute;
+  right: 18px;
+  top: 51px;
+  padding: 6px;
+  width: 225px;
+  box-shadow: 0 4px 18px #0003;
+}
+footer {
+  margin-top: 14px;
+  justify-content: flex-end;
+}
+footer button {
+  white-space: nowrap;
+}
+:is(.side, .wide) footer {
+  border-top: 1px solid var(--line);
+  margin: 0;
+  padding: 14px 18px;
+}
+:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+dialog [role="alert"] {
+  padding: 0 16px;
+}
+output {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--canvas);
+  padding: 8px 15px;
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 9;
+}
+@media (hover: none), (max-width: 700px) {
+  .rail div {
+    opacity: 1;
+  }
+  .rail span {
+    opacity: 0;
+  }
+  .rail button {
+    min-height: 38px;
+  }
+  .rail input {
+    margin: 0;
+  }
+  .rail div {
+    gap: 2px;
+  }
+}
+@media (max-width: 800px) {
+  .bar {
+    gap: 7px;
+  }
+  .controls label {
+    margin-left: 0;
+  }
+  .controls {
+    margin: 8px 0;
+  }
+  .controls button {
+    padding: 6px;
+  }
+  .bar span {
+    display: none;
+  }
+  .controls input {
+    width: 115px;
+  }
+  .scroll {
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+  }
+  article {
+    padding: 12px;
+  }
+  .bulk button {
+    padding: 6px 8px;
+  }
+  .wideToggle {
+    display: none;
+  }
+  .wide {
+    margin: 0;
+    width: 100%;
+    max-height: 100dvh;
+    height: 100dvh;
+  }
+  .wide .recordBody {
+    flex-direction: column;
+  }
+  .wide .form label {
+    grid-template-columns: 1fr;
+  }
+  .wide .activity {
+    width: auto;
+    order: -1;
+    overflow: visible;
+  }
+  .wide .form {
+    overflow: visible;
+  }
+  .form,
+  .activity {
+    padding: 16px;
+  }
+  .recordTop {
+    padding: 7px;
+  }
+  .recordTop button {
+    padding: 6px;
+  }
+  footer {
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+  dialog nav {
+    min-height: 64dvh;
+  }
+  article header small {
+    max-width: 45%;
+    font-size: 12px;
+  }
+  .bottom {
+    padding: 9px 0;
+    min-height: 56px;
+  }
+}
+@media (max-width: 700px) {
+  .split button + button {
+    display: none;
+  }
+  .split {
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    order: 2;
+    margin-left: auto;
+  }
+  .split button:first-child {
+    border: 0;
+    border-radius: 50%;
+    width: 44px;
+    justify-content: center;
+  }
+  .bottom small {
+    margin: 0;
+  }
+  .scroll {
+    flex: 1;
+  }
+  .surface {
+    flex: 1;
+  }
+  .controls label {
+    max-width: 100%;
+  }
+  td.title,
+  th.title {
+    min-width: 205px;
+  }
+  .form input,
+  .form textarea,
+  .form select {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .rail,
+  .blank td:first-child,
+  th:first-child {
+    min-width: 94px;
+    width: 94px;
+  }
+  .rail,
+  .blank td:first-child {
+    padding: 0;
+  }
+  .rail div {
+    justify-content: space-evenly;
+    gap: 0;
+  }
+  .rail button {
+    width: 32px;
+    padding: 0;
+    justify-content: center;
+  }
+  .rail input {
+    width: 18px;
+    height: 18px;
+  }
+}

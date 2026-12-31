@@ -1,0 +1,80 @@
+.formula-panel .formula-columns {
+  gap: 18px;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+.formula-panel .formula-columns > section {
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  padding: 16px;
+  background: var(--surface);
+}
+.formula-panel .formula-columns h3 {
+  margin: 0 0 16px;
+}
+.formula-panel .formula-columns textarea {
+  background: var(--canvas);
+  margin-bottom: 0;
+  min-height: 104px;
+  font-size: 14px;
+}
+.sample-bar,
+.reference-scope,
+.preview-inputs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sample-bar {
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.formula-panel .formula-columns .live-preview {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: var(--caption);
+}
+.formula-panel .live-preview input[type="checkbox"] {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  accent-color: var(--accent);
+}
+.formula-panel .reference-picker {
+  margin: 16px 0 0;
+}
+.reference-scope {
+  margin-bottom: 10px;
+}
+.reference-scope button {
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 9px;
+  border: 0;
+  font: inherit;
+  font-size: var(--small);
+  border-radius: var(--radius);
+}
+.reference-scope button[aria-pressed="true"],
+.reference-scope button:hover {
+  background: var(--selection);
+  color: var(--accent);
+}
+.preview-inputs code {
+  font-size: var(--caption);
+  padding: 4px 6px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+@media (max-width: 950px) {
+  .formula-panel .formula-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .formula-panel .formula-columns > section {
+    padding: 10px;
+  }
+}

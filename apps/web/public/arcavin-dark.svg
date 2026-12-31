@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arcavin" viewBox="0 0 474 100"><defs><linearGradient id="m19x19" x2="0.28" y2="1"><stop stop-color="#caf5ff"/><stop offset="1" stop-color="#74c4ff"/></linearGradient></defs><path fill="#367bfc" d="M0 92 36 8H59L23 92Z"/><path fill="url(#m19x19)" d="M36 8H59L81 57H58Z"/><path fill="#74c4ff" d="M42 77 60 62V70H80L86 84H60V92Z"/><g transform="translate(123 12)" fill="#f6f7ff"><g fill-rule="evenodd">
+<path d="M0 74 26 6H43L69 74H54L49 60H20L15 74ZM24 48H45L34.5 19Z"/>
+<path d="M74 74V24H87V33Q91 22 105 23V37Q88 36 88 52V74Z"/>
+<path d="M157 38L145 43C140 29 121 33 121 49C121 65 140 69 145 55L157 60C149 85 107 80 107 49C107 19 148 12 157 38Z"/>
+<path d="M199 24H212V74H199V68C184 84 161 73 161 49C161 25 184 14 199 30ZM199 49C199 30 175 30 175 49C175 68 199 68 199 49Z"/>
+<path d="M217 24H232L244 59L256 24H270L251 74H236Z"/>
+<circle cx="282" cy="9" r="8"/><path d="M275 24H289V74H275ZM300 74V24H313V30C324 16 348 22 348 43V74H334V46C334 30 314 31 314 47V74Z"/></g></g></svg>

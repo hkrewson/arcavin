@@ -1,0 +1,1778 @@
+[
+  {
+    "connector": "postgresql",
+    "attempt": "48290560-8f54-479a-bc22-dfd37db2663c",
+    "attemptRuns": [
+      "689dd837-29d8-4867-8557-5e102c18f955",
+      "58cbebba-23bd-4da7-97eb-ca37af15be20"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:51:34.849579+00",
+      "2026-12-31 18:51:34.338267+00"
+    ],
+    "reads": [
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:51:34.334948+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:51:34.342048+00:00"
+      },
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:51:34.846064+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:51:34.857892+00:00"
+      }
+    ],
+    "checkpointBefore": "80f4a01548eb20956305a1e819c44fda40d217444755dbc7fd96762a98b2a977",
+    "checkpointAfter": "29117b94641a24a90e97a8cbfbe969b68141f59f7164a03346f085b082385c03",
+    "name": "North",
+    "count": 1,
+    "captures": [
+      "2026-12-31T18:51:34.849579Z",
+      "2026-12-31T18:51:34.338267Z"
+    ],
+    "paired": true,
+    "stage": "edit-series-before",
+    "parentId": "689dd837-29d8-4867-8557-5e102c18f955",
+    "childId": "58cbebba-23bd-4da7-97eb-ca37af15be20",
+    "parentState": "published",
+    "error": null,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "postgresql-edit_series-edit-series-before.csv"
+  },
+  {
+    "connector": "postgresql",
+    "attempt": "2bcb6fed-35d3-414b-ab0a-75a280ea0d51",
+    "attemptRuns": [
+      "2f1d65e5-fedc-45a1-973c-63691ca967ac",
+      "1ab19960-e6f2-4cf6-ba32-ee2aa38ad6dc"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:51:42.072766+00",
+      "2026-12-31 18:51:42.586245+00"
+    ],
+    "reads": [
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:51:42.068409+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:51:42.078156+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:51:42.58315+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:51:42.591002+00:00"
+      }
+    ],
+    "writer": {
+      "start": "2026-12-31 18:51:42.259363+00",
+      "elapsedMs": 78,
+      "committedBy": "2026-12-31 18:51:42.414045+00",
+      "mode": "transaction"
+    },
+    "checkpointBefore": "29117b94641a24a90e97a8cbfbe969b68141f59f7164a03346f085b082385c03",
+    "checkpointAfter": "b05b7a4e8563fbafa5b62e5e84a1659edf0ed65fd99fe1fd9b8735a6d7b9a7be",
+    "name": "North",
+    "count": 2,
+    "captures": [
+      "2026-12-31T18:51:42.072766Z",
+      "2026-12-31T18:51:42.586245Z"
+    ],
+    "paired": true,
+    "stage": "edit-series-mixed",
+    "parentId": "2f1d65e5-fedc-45a1-973c-63691ca967ac",
+    "childId": "1ab19960-e6f2-4cf6-ba32-ee2aa38ad6dc",
+    "parentState": "published",
+    "error": null,
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "postgresql-edit_series-edit-series-mixed.csv"
+  },
+  {
+    "connector": "postgresql",
+    "attempt": "586082e2-818d-406d-9e44-591181a67576",
+    "attemptRuns": [
+      "0d435e11-a689-4979-91d0-cfe6c7fc83fc",
+      "f529722d-e87c-455c-a0c9-7379e06484c8"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:51:48.650775+00",
+      "2026-12-31 18:51:49.16294+00"
+    ],
+    "reads": [
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:51:48.646959+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:51:48.65545+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:51:49.159568+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:51:49.167226+00:00"
+      }
+    ],
+    "checkpointBefore": "b05b7a4e8563fbafa5b62e5e84a1659edf0ed65fd99fe1fd9b8735a6d7b9a7be",
+    "checkpointAfter": "b05b7a4e8563fbafa5b62e5e84a1659edf0ed65fd99fe1fd9b8735a6d7b9a7be",
+    "name": "North",
+    "count": 2,
+    "captures": [
+      "2026-12-31T18:51:42.072766Z",
+      "2026-12-31T18:51:42.586245Z"
+    ],
+    "paired": true,
+    "stage": "edit-series-failed",
+    "parentId": "2f1d65e5-fedc-45a1-973c-63691ca967ac",
+    "childId": "1ab19960-e6f2-4cf6-ba32-ee2aa38ad6dc",
+    "parentState": "failed",
+    "error": "run_expired",
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "postgresql-edit_series-edit-series-failed.csv"
+  },
+  {
+    "connector": "postgresql",
+    "attempt": "95ad4371-44ad-4182-b579-2af8a14bfe4c",
+    "attemptRuns": [
+      "5c190163-de65-4480-98f0-3789772f186b",
+      "2c0a381a-363b-4d50-bec0-80816ad60972"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:51:51.193624+00",
+      "2026-12-31 18:51:50.683978+00"
+    ],
+    "reads": [
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:51:50.680491+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:51:50.688677+00:00"
+      },
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:51:51.190965+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:51:51.196991+00:00"
+      }
+    ],
+    "checkpointBefore": "b05b7a4e8563fbafa5b62e5e84a1659edf0ed65fd99fe1fd9b8735a6d7b9a7be",
+    "checkpointAfter": "1569f76dfbd67a74dba3d7f7f0943441fb365880ce0350967589e6ecbfff3045",
+    "name": "South",
+    "count": 2,
+    "captures": [
+      "2026-12-31T18:51:51.193624Z",
+      "2026-12-31T18:51:50.683978Z"
+    ],
+    "paired": true,
+    "stage": "edit-series-fresh",
+    "parentId": "5c190163-de65-4480-98f0-3789772f186b",
+    "childId": "2c0a381a-363b-4d50-bec0-80816ad60972",
+    "parentState": "published",
+    "error": null,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "postgresql-edit_series-edit-series-fresh.csv"
+  },
+  {
+    "connector": "postgresql",
+    "attempt": "6c4a16cc-704c-4ac9-ac7f-4655c3641725",
+    "attemptRuns": [
+      "a08fb654-5b8d-4e16-9811-f3dc935d2888",
+      "466c6f63-8b10-4199-9aa9-ac1dc9bc8520"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:51:59.2993+00",
+      "2026-12-31 18:51:59.815388+00"
+    ],
+    "reads": [
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:51:59.295286+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:51:59.304849+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:51:59.80964+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:51:59.819978+00:00"
+      }
+    ],
+    "checkpointBefore": "3b5b27d4cd297bf4ea50702b04a190ae195c1736a2114a039dafe6f736f99bb1",
+    "checkpointAfter": "aff2ab88340bc4bbd7dc5ffadbac9815ead757a4ebd1414ce9bf19e9c8af2f26",
+    "name": "North",
+    "count": 1,
+    "captures": [
+      "2026-12-31T18:51:59.299300Z",
+      "2026-12-31T18:51:59.815388Z"
+    ],
+    "paired": true,
+    "stage": "edit-volumes-before",
+    "parentId": "a08fb654-5b8d-4e16-9811-f3dc935d2888",
+    "childId": "466c6f63-8b10-4199-9aa9-ac1dc9bc8520",
+    "parentState": "published",
+    "error": null,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "postgresql-edit_volumes-edit-volumes-before.csv"
+  },
+  {
+    "connector": "postgresql",
+    "attempt": "69199b5c-5361-47bb-9c11-7aaa78468c8a",
+    "attemptRuns": [
+      "6b93d4f4-681c-49af-a39a-92e0fae2e660",
+      "e89ea496-6e71-43a5-a5f4-066fe9e3f56f"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:52:07.817515+00",
+      "2026-12-31 18:52:07.306683+00"
+    ],
+    "reads": [
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:52:07.302688+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:52:07.312172+00:00"
+      },
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:52:07.814472+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:52:07.821263+00:00"
+      }
+    ],
+    "writer": {
+      "start": "2026-12-31 18:52:07.496795+00",
+      "elapsedMs": 78,
+      "committedBy": "2026-12-31 18:52:07.655575+00",
+      "mode": "transaction"
+    },
+    "checkpointBefore": "aff2ab88340bc4bbd7dc5ffadbac9815ead757a4ebd1414ce9bf19e9c8af2f26",
+    "checkpointAfter": "d1c18223938215cd7dab44a27d856434010cff1abfdc3b6c826329428d0b9999",
+    "name": "South",
+    "count": 1,
+    "captures": [
+      "2026-12-31T18:52:07.817515Z",
+      "2026-12-31T18:52:07.306683Z"
+    ],
+    "paired": true,
+    "stage": "edit-volumes-mixed",
+    "parentId": "6b93d4f4-681c-49af-a39a-92e0fae2e660",
+    "childId": "e89ea496-6e71-43a5-a5f4-066fe9e3f56f",
+    "parentState": "published",
+    "error": null,
+    "sum": 100,
+    "selected": {
+      "North": 0,
+      "South": 1
+    },
+    "file": "postgresql-edit_volumes-edit-volumes-mixed.csv"
+  },
+  {
+    "connector": "postgresql",
+    "attempt": "8b31d7b6-cdb9-4c35-8928-252986098f5d",
+    "attemptRuns": [
+      "37146113-56a9-4768-9c60-a9658e2921a1",
+      "9953b524-9c5a-4640-8303-4f5539bf31d8"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:52:14.39522+00",
+      "2026-12-31 18:52:13.882241+00"
+    ],
+    "reads": [
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:52:13.878107+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:52:13.888325+00:00"
+      },
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:52:14.392221+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:52:14.399585+00:00"
+      }
+    ],
+    "checkpointBefore": "d1c18223938215cd7dab44a27d856434010cff1abfdc3b6c826329428d0b9999",
+    "checkpointAfter": "d1c18223938215cd7dab44a27d856434010cff1abfdc3b6c826329428d0b9999",
+    "name": "South",
+    "count": 1,
+    "captures": [
+      "2026-12-31T18:52:07.817515Z",
+      "2026-12-31T18:52:07.306683Z"
+    ],
+    "paired": true,
+    "stage": "edit-volumes-failed",
+    "parentId": "6b93d4f4-681c-49af-a39a-92e0fae2e660",
+    "childId": "e89ea496-6e71-43a5-a5f4-066fe9e3f56f",
+    "parentState": "failed",
+    "error": "run_expired",
+    "sum": 100,
+    "selected": {
+      "North": 0,
+      "South": 1
+    },
+    "file": "postgresql-edit_volumes-edit-volumes-failed.csv"
+  },
+  {
+    "connector": "postgresql",
+    "attempt": "3c78ef7b-e580-4dbf-bc53-08fa98e7cf44",
+    "attemptRuns": [
+      "32c5bab5-b1bf-4241-a9e0-7a11307a2fb9",
+      "d2affbae-02f4-406e-87a2-82a8cfcc0774"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:52:15.915457+00",
+      "2026-12-31 18:52:16.4254+00"
+    ],
+    "reads": [
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:52:15.912113+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:52:15.920223+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:52:16.422626+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:52:16.428564+00:00"
+      }
+    ],
+    "checkpointBefore": "d1c18223938215cd7dab44a27d856434010cff1abfdc3b6c826329428d0b9999",
+    "checkpointAfter": "e3caa25a9bcf90cf6d1d293a46a905d866b5fa31852bdcc18eca03f79951d91d",
+    "name": "South",
+    "count": 2,
+    "captures": [
+      "2026-12-31T18:52:15.915457Z",
+      "2026-12-31T18:52:16.425400Z"
+    ],
+    "paired": true,
+    "stage": "edit-volumes-fresh",
+    "parentId": "32c5bab5-b1bf-4241-a9e0-7a11307a2fb9",
+    "childId": "d2affbae-02f4-406e-87a2-82a8cfcc0774",
+    "parentState": "published",
+    "error": null,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "postgresql-edit_volumes-edit-volumes-fresh.csv"
+  },
+  {
+    "connector": "mysql",
+    "attempt": "49f58e0f-865c-4724-97ff-0a615cd94179",
+    "attemptRuns": [
+      "f3ec683b-58cb-4b79-8128-bbcfcf1c5813",
+      "2c2f4df8-626b-4e2d-826e-a535962b0a38"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:52:24.053302+00",
+      "2026-12-31 18:52:23.540145+00"
+    ],
+    "reads": [
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:52:23.536231+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:52:23.547095+00:00"
+      },
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:52:24.049402+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:52:24.060075+00:00"
+      }
+    ],
+    "checkpointBefore": "9b88a4236380c279bf58099ce6231e1cad64b6d1a4ede643a7b636380fbadf42",
+    "checkpointAfter": "8dbc596cb0dfc17377c76d9d33f455ef827e999411afe47081a7f3681eeffb59",
+    "name": "North",
+    "count": 1,
+    "captures": [
+      "2026-12-31T18:52:24.053302Z",
+      "2026-12-31T18:52:23.540145Z"
+    ],
+    "paired": true,
+    "stage": "edit-series-before",
+    "parentId": "f3ec683b-58cb-4b79-8128-bbcfcf1c5813",
+    "childId": "2c2f4df8-626b-4e2d-826e-a535962b0a38",
+    "parentState": "published",
+    "error": null,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "mysql-edit_series-edit-series-before.csv"
+  },
+  {
+    "connector": "mysql",
+    "attempt": "ae3b08fe-cbf3-4336-b3fb-08dd62cc5870",
+    "attemptRuns": [
+      "ac526dbe-6c9b-4ae5-b021-740f735fa127",
+      "ee7462d3-67da-4c89-b012-fdf73d0c53cb"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:52:31.799573+00",
+      "2026-12-31 18:52:32.320463+00"
+    ],
+    "reads": [
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:52:31.794328+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:52:31.808409+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:52:32.316166+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:52:32.32833+00:00"
+      }
+    ],
+    "writer": {
+      "start": "2026-12-31 18:52:31.991961+00",
+      "elapsedMs": 40,
+      "committedBy": "2026-12-31 18:52:32.111041+00",
+      "mode": "transaction"
+    },
+    "checkpointBefore": "8dbc596cb0dfc17377c76d9d33f455ef827e999411afe47081a7f3681eeffb59",
+    "checkpointAfter": "ffe91b0a2f4807c66156024f4dbc0eedebc30876f82a499eee47ce2146321481",
+    "name": "North",
+    "count": 2,
+    "captures": [
+      "2026-12-31T18:52:31.799573Z",
+      "2026-12-31T18:52:32.320463Z"
+    ],
+    "paired": true,
+    "stage": "edit-series-mixed",
+    "parentId": "ac526dbe-6c9b-4ae5-b021-740f735fa127",
+    "childId": "ee7462d3-67da-4c89-b012-fdf73d0c53cb",
+    "parentState": "published",
+    "error": null,
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "mysql-edit_series-edit-series-mixed.csv"
+  },
+  {
+    "connector": "mysql",
+    "attempt": "ee81ceaf-850f-4a8a-8a2f-e5e8b5b81592",
+    "attemptRuns": [
+      "ecf96086-3f27-429c-a58d-3d911d4793de",
+      "5ea3064c-0cac-45f0-94a7-11b5c2e0985d"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:52:38.396422+00",
+      "2026-12-31 18:52:38.914113+00"
+    ],
+    "reads": [
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:52:38.388776+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:52:38.404639+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:52:38.909731+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:52:38.921847+00:00"
+      }
+    ],
+    "checkpointBefore": "ffe91b0a2f4807c66156024f4dbc0eedebc30876f82a499eee47ce2146321481",
+    "checkpointAfter": "ffe91b0a2f4807c66156024f4dbc0eedebc30876f82a499eee47ce2146321481",
+    "name": "North",
+    "count": 2,
+    "captures": [
+      "2026-12-31T18:52:31.799573Z",
+      "2026-12-31T18:52:32.320463Z"
+    ],
+    "paired": true,
+    "stage": "edit-series-failed",
+    "parentId": "ac526dbe-6c9b-4ae5-b021-740f735fa127",
+    "childId": "ee7462d3-67da-4c89-b012-fdf73d0c53cb",
+    "parentState": "failed",
+    "error": "run_expired",
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "mysql-edit_series-edit-series-failed.csv"
+  },
+  {
+    "connector": "mysql",
+    "attempt": "6d584b0c-03a4-46c1-926a-d7e1ef176869",
+    "attemptRuns": [
+      "8e79bad1-0bd5-4010-a0c7-f128edb9b4bf",
+      "e36d9880-225e-4b7b-9f9b-dd5eedbfb6ae"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:52:40.442242+00",
+      "2026-12-31 18:52:40.960558+00"
+    ],
+    "reads": [
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:52:40.435432+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:52:40.452632+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:52:40.956476+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:52:40.968372+00:00"
+      }
+    ],
+    "checkpointBefore": "ffe91b0a2f4807c66156024f4dbc0eedebc30876f82a499eee47ce2146321481",
+    "checkpointAfter": "a78fd69dc072c06a39bb548cb69a27ab19ed48bc2f3d37dd6c1036a4c9b23f28",
+    "name": "South",
+    "count": 2,
+    "captures": [
+      "2026-12-31T18:52:40.442242Z",
+      "2026-12-31T18:52:40.960558Z"
+    ],
+    "paired": true,
+    "stage": "edit-series-fresh",
+    "parentId": "8e79bad1-0bd5-4010-a0c7-f128edb9b4bf",
+    "childId": "e36d9880-225e-4b7b-9f9b-dd5eedbfb6ae",
+    "parentState": "published",
+    "error": null,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "mysql-edit_series-edit-series-fresh.csv"
+  },
+  {
+    "connector": "mysql",
+    "attempt": "0e07da82-14fa-4b38-bc6d-78944d010e83",
+    "attemptRuns": [
+      "80639389-ce32-4a1d-9635-4e177902fdfc",
+      "d6181dcf-a621-459c-b616-6b1539bced05"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:52:49.101185+00",
+      "2026-12-31 18:52:48.58494+00"
+    ],
+    "reads": [
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:52:48.578558+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:52:48.592807+00:00"
+      },
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:52:49.096844+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:52:49.108029+00:00"
+      }
+    ],
+    "checkpointBefore": "028d0d4a57ee44780ecc4c8f60132000b26016af5f1735aa64ce8b75e692a387",
+    "checkpointAfter": "27339548912e88f11a0e69360c4cad2a019a5d97c087b6a9e4faff96816dd8d4",
+    "name": "North",
+    "count": 1,
+    "captures": [
+      "2026-12-31T18:52:49.101185Z",
+      "2026-12-31T18:52:48.584940Z"
+    ],
+    "paired": true,
+    "stage": "edit-volumes-before",
+    "parentId": "80639389-ce32-4a1d-9635-4e177902fdfc",
+    "childId": "d6181dcf-a621-459c-b616-6b1539bced05",
+    "parentState": "published",
+    "error": null,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "mysql-edit_volumes-edit-volumes-before.csv"
+  },
+  {
+    "connector": "mysql",
+    "attempt": "3915647d-9066-4f36-a828-cf5ab68db5f7",
+    "attemptRuns": [
+      "48f8563a-3604-4bf0-956f-eebfd40b59e5",
+      "d70acb0e-cec1-41e0-810a-e3953b16faca"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:52:56.820714+00",
+      "2026-12-31 18:52:56.301684+00"
+    ],
+    "reads": [
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:52:56.296899+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:52:56.313271+00:00"
+      },
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:52:56.816515+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:52:56.828935+00:00"
+      }
+    ],
+    "writer": {
+      "start": "2026-12-31 18:52:56.517254+00",
+      "elapsedMs": 43,
+      "committedBy": "2026-12-31 18:52:56.637717+00",
+      "mode": "transaction"
+    },
+    "checkpointBefore": "27339548912e88f11a0e69360c4cad2a019a5d97c087b6a9e4faff96816dd8d4",
+    "checkpointAfter": "36110c5bfd223d9699685674021f1a56de26075e0c159911fa74326536e2ac29",
+    "name": "South",
+    "count": 1,
+    "captures": [
+      "2026-12-31T18:52:56.820714Z",
+      "2026-12-31T18:52:56.301684Z"
+    ],
+    "paired": true,
+    "stage": "edit-volumes-mixed",
+    "parentId": "48f8563a-3604-4bf0-956f-eebfd40b59e5",
+    "childId": "d70acb0e-cec1-41e0-810a-e3953b16faca",
+    "parentState": "published",
+    "error": null,
+    "sum": 100,
+    "selected": {
+      "North": 0,
+      "South": 1
+    },
+    "file": "mysql-edit_volumes-edit-volumes-mixed.csv"
+  },
+  {
+    "connector": "mysql",
+    "attempt": "efd8cac5-7a54-4eff-8252-05f514172e08",
+    "attemptRuns": [
+      "539fbc9e-8f85-442c-bf37-5c9033758265",
+      "77f94a5d-2724-4aa7-8a76-c16d25806581"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:53:03.40672+00",
+      "2026-12-31 18:53:02.889762+00"
+    ],
+    "reads": [
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:53:02.885265+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:53:02.898671+00:00"
+      },
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:53:03.402701+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:53:03.414008+00:00"
+      }
+    ],
+    "checkpointBefore": "36110c5bfd223d9699685674021f1a56de26075e0c159911fa74326536e2ac29",
+    "checkpointAfter": "36110c5bfd223d9699685674021f1a56de26075e0c159911fa74326536e2ac29",
+    "name": "South",
+    "count": 1,
+    "captures": [
+      "2026-12-31T18:52:56.820714Z",
+      "2026-12-31T18:52:56.301684Z"
+    ],
+    "paired": true,
+    "stage": "edit-volumes-failed",
+    "parentId": "48f8563a-3604-4bf0-956f-eebfd40b59e5",
+    "childId": "d70acb0e-cec1-41e0-810a-e3953b16faca",
+    "parentState": "failed",
+    "error": "run_expired",
+    "sum": 100,
+    "selected": {
+      "North": 0,
+      "South": 1
+    },
+    "file": "mysql-edit_volumes-edit-volumes-failed.csv"
+  },
+  {
+    "connector": "mysql",
+    "attempt": "1d38cf66-0af2-400a-a903-0ea82a21d10a",
+    "attemptRuns": [
+      "2d7c444b-eeae-444d-9036-82fe63584a06",
+      "b8286fcd-ac06-4950-99c0-84ddfc7d9575"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:53:05.446041+00",
+      "2026-12-31 18:53:04.930694+00"
+    ],
+    "reads": [
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:53:04.926266+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:53:04.938089+00:00"
+      },
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:53:05.441458+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:53:05.455187+00:00"
+      }
+    ],
+    "checkpointBefore": "36110c5bfd223d9699685674021f1a56de26075e0c159911fa74326536e2ac29",
+    "checkpointAfter": "ab6422faca8e64f57f17eb7e3e54015adad0ca389e1407768ffad83aa82a5d0b",
+    "name": "South",
+    "count": 2,
+    "captures": [
+      "2026-12-31T18:53:05.446041Z",
+      "2026-12-31T18:53:04.930694Z"
+    ],
+    "paired": true,
+    "stage": "edit-volumes-fresh",
+    "parentId": "2d7c444b-eeae-444d-9036-82fe63584a06",
+    "childId": "b8286fcd-ac06-4950-99c0-84ddfc7d9575",
+    "parentState": "published",
+    "error": null,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "mysql-edit_volumes-edit-volumes-fresh.csv"
+  },
+  {
+    "connector": "sqlite",
+    "attempt": "ab90f185-61fa-4716-8416-7a7bdcd4c8fc",
+    "attemptRuns": [
+      "cd9065ba-6996-4281-aeb4-ba008d042e5d",
+      "041e6b7e-dafb-434b-b75f-8a4445be6b70"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:53:13.040641+00",
+      "2026-12-31 18:53:12.531687+00"
+    ],
+    "reads": [
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:53:12.530297+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:53:12.535574+00:00"
+      },
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:53:13.039537+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:53:13.042642+00:00"
+      }
+    ],
+    "checkpointBefore": "bb1ed32f4932e3ef01801faefa675420520b460b00ab3406549b2a4babe9ba0a",
+    "checkpointAfter": "6510c5448785cdebc6f2f8722938b61723c7c2d0dca783daf6248f3e8fa30430",
+    "name": "North",
+    "count": 1,
+    "captures": [
+      "2026-12-31T18:53:13.040641Z",
+      "2026-12-31T18:53:12.531687Z"
+    ],
+    "paired": true,
+    "stage": "edit-series-before",
+    "parentId": "cd9065ba-6996-4281-aeb4-ba008d042e5d",
+    "childId": "041e6b7e-dafb-434b-b75f-8a4445be6b70",
+    "parentState": "published",
+    "error": null,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "sqlite-edit_series-edit-series-before.csv"
+  },
+  {
+    "connector": "sqlite",
+    "attempt": "b1f54f6b-6278-4e89-8323-3c5a97fc50d5",
+    "attemptRuns": [
+      "bcde33ef-e5eb-4a01-9878-bdc77f96c9f0",
+      "68a536cd-9348-4cc9-b350-7cd06c0b8cc8"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:53:20.79408+00",
+      "2026-12-31 18:53:21.302944+00"
+    ],
+    "reads": [
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:53:20.792965+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:53:20.796288+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:53:21.302181+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:53:21.304627+00:00"
+      }
+    ],
+    "writer": {
+      "start": "2026-12-31 18:53:20.99165+00",
+      "elapsedMs": 1,
+      "committedBy": "2026-12-31 18:53:21.069502+00",
+      "mode": "transaction"
+    },
+    "checkpointBefore": "6510c5448785cdebc6f2f8722938b61723c7c2d0dca783daf6248f3e8fa30430",
+    "checkpointAfter": "7613166d54649228b7a54e62c91cfccfcdf2ed365caadc3f69351a3a143986d9",
+    "name": "North",
+    "count": 2,
+    "captures": [
+      "2026-12-31T18:53:20.794080Z",
+      "2026-12-31T18:53:21.302944Z"
+    ],
+    "paired": true,
+    "stage": "edit-series-mixed",
+    "parentId": "bcde33ef-e5eb-4a01-9878-bdc77f96c9f0",
+    "childId": "68a536cd-9348-4cc9-b350-7cd06c0b8cc8",
+    "parentState": "published",
+    "error": null,
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "sqlite-edit_series-edit-series-mixed.csv"
+  },
+  {
+    "connector": "sqlite",
+    "attempt": "c0249fd9-4237-491e-8990-4ec9959ccb56",
+    "attemptRuns": [
+      "ff8c39ff-7d57-4033-8278-cfbfec082d90",
+      "42759f7c-c758-42c8-a473-01be38a10572"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:53:28.373792+00",
+      "2026-12-31 18:53:27.868543+00"
+    ],
+    "reads": [
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:53:27.867562+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:53:27.870406+00:00"
+      },
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:53:28.372841+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:53:28.375613+00:00"
+      }
+    ],
+    "checkpointBefore": "7613166d54649228b7a54e62c91cfccfcdf2ed365caadc3f69351a3a143986d9",
+    "checkpointAfter": "7613166d54649228b7a54e62c91cfccfcdf2ed365caadc3f69351a3a143986d9",
+    "name": "North",
+    "count": 2,
+    "captures": [
+      "2026-12-31T18:53:20.794080Z",
+      "2026-12-31T18:53:21.302944Z"
+    ],
+    "paired": true,
+    "stage": "edit-series-failed",
+    "parentId": "bcde33ef-e5eb-4a01-9878-bdc77f96c9f0",
+    "childId": "68a536cd-9348-4cc9-b350-7cd06c0b8cc8",
+    "parentState": "failed",
+    "error": "run_expired",
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "sqlite-edit_series-edit-series-failed.csv"
+  },
+  {
+    "connector": "sqlite",
+    "attempt": "554e2c0c-89bd-409b-947d-3e754e0c23ce",
+    "attemptRuns": [
+      "351ad194-cb48-4d3f-9ac3-37b5748ba947",
+      "181c1949-6b83-4ca2-9d1a-37b88d3b92df"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:53:29.892003+00",
+      "2026-12-31 18:53:30.399023+00"
+    ],
+    "reads": [
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:53:29.891009+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:53:29.894023+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:53:30.397949+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:53:30.401138+00:00"
+      }
+    ],
+    "checkpointBefore": "7613166d54649228b7a54e62c91cfccfcdf2ed365caadc3f69351a3a143986d9",
+    "checkpointAfter": "39d3ae231c041d3ac7081594bd799948c9e4610d3c1734037d93fb896ccbd9bc",
+    "name": "South",
+    "count": 2,
+    "captures": [
+      "2026-12-31T18:53:29.892003Z",
+      "2026-12-31T18:53:30.399023Z"
+    ],
+    "paired": true,
+    "stage": "edit-series-fresh",
+    "parentId": "351ad194-cb48-4d3f-9ac3-37b5748ba947",
+    "childId": "181c1949-6b83-4ca2-9d1a-37b88d3b92df",
+    "parentState": "published",
+    "error": null,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "sqlite-edit_series-edit-series-fresh.csv"
+  },
+  {
+    "connector": "sqlite",
+    "attempt": "3375ba09-a3f6-4960-994a-a9e9f1da2f97",
+    "attemptRuns": [
+      "46186ef6-3f4f-42f2-a5a8-43be381de5dc",
+      "e43e5b9d-741b-4bd1-b1c6-adf1d1ed0174"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:53:37.480765+00",
+      "2026-12-31 18:53:37.985382+00"
+    ],
+    "reads": [
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:53:37.479984+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:53:37.48244+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:53:37.984732+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:53:37.986743+00:00"
+      }
+    ],
+    "checkpointBefore": "2b424d5105615d52f754ab64a365844efa45333097f1edf1a38728c7cf09a155",
+    "checkpointAfter": "4c770199571f20eb20696fb3c152b39b13afe2fe6347a55f3df80c319874af4a",
+    "name": "North",
+    "count": 1,
+    "captures": [
+      "2026-12-31T18:53:37.480765Z",
+      "2026-12-31T18:53:37.985382Z"
+    ],
+    "paired": true,
+    "stage": "edit-volumes-before",
+    "parentId": "46186ef6-3f4f-42f2-a5a8-43be381de5dc",
+    "childId": "e43e5b9d-741b-4bd1-b1c6-adf1d1ed0174",
+    "parentState": "published",
+    "error": null,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "sqlite-edit_volumes-edit-volumes-before.csv"
+  },
+  {
+    "connector": "sqlite",
+    "attempt": "322504db-b5e4-4823-bb83-eaeb5d511dec",
+    "attemptRuns": [
+      "6291ed92-9c96-43f0-8a02-f625c8ec700f",
+      "890cdd8d-1e85-4812-864a-f03aecc38d48"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:53:45.67019+00",
+      "2026-12-31 18:53:45.163787+00"
+    ],
+    "reads": [
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:53:45.162535+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:53:45.167117+00:00"
+      },
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:53:45.669445+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:53:45.671791+00:00"
+      }
+    ],
+    "writer": {
+      "start": "2026-12-31 18:53:45.36257+00",
+      "elapsedMs": 1,
+      "committedBy": "2026-12-31 18:53:45.441706+00",
+      "mode": "transaction"
+    },
+    "checkpointBefore": "4c770199571f20eb20696fb3c152b39b13afe2fe6347a55f3df80c319874af4a",
+    "checkpointAfter": "f29cfb851f3d07bd3c1bb338b52bad2b36c100315e94f80548225faa10655cd4",
+    "name": "South",
+    "count": 1,
+    "captures": [
+      "2026-12-31T18:53:45.670190Z",
+      "2026-12-31T18:53:45.163787Z"
+    ],
+    "paired": true,
+    "stage": "edit-volumes-mixed",
+    "parentId": "6291ed92-9c96-43f0-8a02-f625c8ec700f",
+    "childId": "890cdd8d-1e85-4812-864a-f03aecc38d48",
+    "parentState": "published",
+    "error": null,
+    "sum": 100,
+    "selected": {
+      "North": 0,
+      "South": 1
+    },
+    "file": "sqlite-edit_volumes-edit-volumes-mixed.csv"
+  },
+  {
+    "connector": "sqlite",
+    "attempt": "146f08f0-b50b-47bc-814e-20b4e26a2d70",
+    "attemptRuns": [
+      "c0b65798-8667-411c-aef0-5d7dee8132ee",
+      "71ba0529-0105-4818-a785-d633d6f698b6"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:53:52.74368+00",
+      "2026-12-31 18:53:52.235747+00"
+    ],
+    "reads": [
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:53:52.234821+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:53:52.237827+00:00"
+      },
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:53:52.742733+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:53:52.745632+00:00"
+      }
+    ],
+    "checkpointBefore": "f29cfb851f3d07bd3c1bb338b52bad2b36c100315e94f80548225faa10655cd4",
+    "checkpointAfter": "f29cfb851f3d07bd3c1bb338b52bad2b36c100315e94f80548225faa10655cd4",
+    "name": "South",
+    "count": 1,
+    "captures": [
+      "2026-12-31T18:53:45.670190Z",
+      "2026-12-31T18:53:45.163787Z"
+    ],
+    "paired": true,
+    "stage": "edit-volumes-failed",
+    "parentId": "6291ed92-9c96-43f0-8a02-f625c8ec700f",
+    "childId": "890cdd8d-1e85-4812-864a-f03aecc38d48",
+    "parentState": "failed",
+    "error": "run_expired",
+    "sum": 100,
+    "selected": {
+      "North": 0,
+      "South": 1
+    },
+    "file": "sqlite-edit_volumes-edit-volumes-failed.csv"
+  },
+  {
+    "connector": "sqlite",
+    "attempt": "69793759-2445-44e1-a44c-ee586c7b6895",
+    "attemptRuns": [
+      "21b4a8da-5cb7-4f5b-9153-06d25c4d61cd",
+      "8d49420c-65db-4e61-a728-0ae323ee5200"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:53:54.262985+00",
+      "2026-12-31 18:53:54.768232+00"
+    ],
+    "reads": [
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:53:54.262085+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:53:54.265148+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:53:54.767449+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:53:54.769901+00:00"
+      }
+    ],
+    "checkpointBefore": "f29cfb851f3d07bd3c1bb338b52bad2b36c100315e94f80548225faa10655cd4",
+    "checkpointAfter": "c75d87a5b1f5bb998c29a105d4c31e1f5bc1e18f4666e49cdf0fb7574affdfd7",
+    "name": "South",
+    "count": 2,
+    "captures": [
+      "2026-12-31T18:53:54.262985Z",
+      "2026-12-31T18:53:54.768232Z"
+    ],
+    "paired": true,
+    "stage": "edit-volumes-fresh",
+    "parentId": "21b4a8da-5cb7-4f5b-9153-06d25c4d61cd",
+    "childId": "8d49420c-65db-4e61-a728-0ae323ee5200",
+    "parentState": "published",
+    "error": null,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "sqlite-edit_volumes-edit-volumes-fresh.csv"
+  },
+  {
+    "connector": "sqlite",
+    "attempt": "7a775882-eb0c-456b-863e-1ab9bfa1dad6",
+    "attemptRuns": [
+      "5b91219c-e1c7-478d-bd4c-59b84715f5a2",
+      "d04e29f7-7589-467f-bbef-e156b84ed3a1"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:54:01.838762+00",
+      "2026-12-31 18:54:02.345794+00"
+    ],
+    "reads": [
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:54:01.837705+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:54:01.840724+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:54:02.344848+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:54:02.347763+00:00"
+      }
+    ],
+    "checkpointBefore": "09e9383d02ea8cda621726e4db8aabd14aa74c05ed01b89961860abeab933573",
+    "checkpointAfter": "bcfee41e00db2183da572204ccbdee7a272f48c1cb104ad0986feabaae0cfbb5",
+    "name": "North",
+    "count": 1,
+    "captures": [
+      "2026-12-31T18:54:01.838762Z",
+      "2026-12-31T18:54:02.345794Z"
+    ],
+    "paired": true,
+    "stage": "replace-series-before",
+    "parentId": "5b91219c-e1c7-478d-bd4c-59b84715f5a2",
+    "childId": "d04e29f7-7589-467f-bbef-e156b84ed3a1",
+    "parentState": "published",
+    "error": null,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "sqlite-swap_series-replace-series-before.csv"
+  },
+  {
+    "connector": "sqlite",
+    "attempt": "fa5fd7d6-a511-4aac-9337-72c053a7ba80",
+    "attemptRuns": [
+      "51170f2e-5900-454d-8447-f6308eec504a",
+      "27244a4f-f3df-4b90-a501-7c136605a86b"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:54:09.446188+00",
+      "2026-12-31 18:54:09.951914+00"
+    ],
+    "reads": [
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:54:09.445193+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:54:09.448526+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:54:09.951163+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:54:09.953649+00:00"
+      }
+    ],
+    "writer": {
+      "start": "2026-12-31 18:54:09.645532+00",
+      "elapsedMs": 1,
+      "committedBy": "2026-12-31 18:54:09.724236+00",
+      "mode": "atomic replacement"
+    },
+    "checkpointBefore": "bcfee41e00db2183da572204ccbdee7a272f48c1cb104ad0986feabaae0cfbb5",
+    "checkpointAfter": "8ab03c9ca689f73333d7c61f11d28a3d6d6410e0afcf516e9d701f05199a0a19",
+    "name": "North",
+    "count": 2,
+    "captures": [
+      "2026-12-31T18:54:09.446188Z",
+      "2026-12-31T18:54:09.951914Z"
+    ],
+    "paired": true,
+    "stage": "replace-series-mixed",
+    "parentId": "51170f2e-5900-454d-8447-f6308eec504a",
+    "childId": "27244a4f-f3df-4b90-a501-7c136605a86b",
+    "parentState": "published",
+    "error": null,
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "sqlite-swap_series-replace-series-mixed.csv"
+  },
+  {
+    "connector": "sqlite",
+    "attempt": "1a3d3e2c-1d61-4997-8d12-aabce2e2b56e",
+    "attemptRuns": [
+      "92164bb5-e4ce-4815-a136-2d1cde6db32b",
+      "cdc1197e-e738-40b8-bed7-cc4bde1d7ca3"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:54:17.02405+00",
+      "2026-12-31 18:54:16.517309+00"
+    ],
+    "reads": [
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:54:16.516287+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:54:16.51963+00:00"
+      },
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:54:17.023209+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:54:17.025655+00:00"
+      }
+    ],
+    "checkpointBefore": "8ab03c9ca689f73333d7c61f11d28a3d6d6410e0afcf516e9d701f05199a0a19",
+    "checkpointAfter": "8ab03c9ca689f73333d7c61f11d28a3d6d6410e0afcf516e9d701f05199a0a19",
+    "name": "North",
+    "count": 2,
+    "captures": [
+      "2026-12-31T18:54:09.446188Z",
+      "2026-12-31T18:54:09.951914Z"
+    ],
+    "paired": true,
+    "stage": "replace-series-failed",
+    "parentId": "51170f2e-5900-454d-8447-f6308eec504a",
+    "childId": "27244a4f-f3df-4b90-a501-7c136605a86b",
+    "parentState": "failed",
+    "error": "run_expired",
+    "sum": 140,
+    "selected": {
+      "North": 2,
+      "South": 0
+    },
+    "file": "sqlite-swap_series-replace-series-failed.csv"
+  },
+  {
+    "connector": "sqlite",
+    "attempt": "d27d33b4-c267-4275-984b-9820453ef45b",
+    "attemptRuns": [
+      "9b6ccb32-0993-4407-9285-5ee3a0aaf779",
+      "b3683f0e-dc5d-4e37-8282-3f2eb3ce0d2e"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:54:19.047237+00",
+      "2026-12-31 18:54:18.539102+00"
+    ],
+    "reads": [
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:54:18.537458+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:54:18.543108+00:00"
+      },
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:54:19.046342+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:54:19.049188+00:00"
+      }
+    ],
+    "checkpointBefore": "8ab03c9ca689f73333d7c61f11d28a3d6d6410e0afcf516e9d701f05199a0a19",
+    "checkpointAfter": "95276e935cf005a685b5d6b7314e5383314d91234506101015584ea6778418bf",
+    "name": "South",
+    "count": 2,
+    "captures": [
+      "2026-12-31T18:54:19.047237Z",
+      "2026-12-31T18:54:18.539102Z"
+    ],
+    "paired": true,
+    "stage": "replace-series-fresh",
+    "parentId": "9b6ccb32-0993-4407-9285-5ee3a0aaf779",
+    "childId": "b3683f0e-dc5d-4e37-8282-3f2eb3ce0d2e",
+    "parentState": "published",
+    "error": null,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "sqlite-swap_series-replace-series-fresh.csv"
+  },
+  {
+    "connector": "sqlite",
+    "attempt": "46e57407-6103-491c-8d76-70aa37011fc8",
+    "attemptRuns": [
+      "3b68f59d-83e8-49e4-a7f2-16758dd2df3a",
+      "c7a0a553-9483-4d4d-8efa-54bcc69f3e7e"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:54:26.625823+00",
+      "2026-12-31 18:54:26.120193+00"
+    ],
+    "reads": [
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:54:26.119268+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:54:26.122458+00:00"
+      },
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:54:26.625044+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:54:26.627446+00:00"
+      }
+    ],
+    "checkpointBefore": "7cd8f0020aab990373323b9a541bb7d8fecd1e8f4687230ccf2023d760f24c57",
+    "checkpointAfter": "6db7bbfa7f91c53089f0ae46598b6bab0c4419920faa035a1d40bd803a83a3d1",
+    "name": "North",
+    "count": 1,
+    "captures": [
+      "2026-12-31T18:54:26.625823Z",
+      "2026-12-31T18:54:26.120193Z"
+    ],
+    "paired": true,
+    "stage": "replace-volumes-before",
+    "parentId": "3b68f59d-83e8-49e4-a7f2-16758dd2df3a",
+    "childId": "c7a0a553-9483-4d4d-8efa-54bcc69f3e7e",
+    "parentState": "published",
+    "error": null,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "sqlite-swap_volumes-replace-volumes-before.csv"
+  },
+  {
+    "connector": "sqlite",
+    "attempt": "013838d2-8882-4e2d-a0f1-ca59db1dad85",
+    "attemptRuns": [
+      "3bae85da-c484-4b32-90e9-821de6f1aef9",
+      "e69be405-d3ec-48a2-adbe-2a833c729e60"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:54:34.809216+00",
+      "2026-12-31 18:54:34.302366+00"
+    ],
+    "reads": [
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:54:34.301351+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:54:34.304931+00:00"
+      },
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:54:34.808271+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:54:34.81129+00:00"
+      }
+    ],
+    "writer": {
+      "start": "2026-12-31 18:54:34.508113+00",
+      "elapsedMs": 1,
+      "committedBy": "2026-12-31 18:54:34.582161+00",
+      "mode": "atomic replacement"
+    },
+    "checkpointBefore": "6db7bbfa7f91c53089f0ae46598b6bab0c4419920faa035a1d40bd803a83a3d1",
+    "checkpointAfter": "0bc7e01dc60f8a2ca0283e878cd8c9c99adb8a41c68995b7fb67448ead2d9dde",
+    "name": "South",
+    "count": 1,
+    "captures": [
+      "2026-12-31T18:54:34.809216Z",
+      "2026-12-31T18:54:34.302366Z"
+    ],
+    "paired": true,
+    "stage": "replace-volumes-mixed",
+    "parentId": "3bae85da-c484-4b32-90e9-821de6f1aef9",
+    "childId": "e69be405-d3ec-48a2-adbe-2a833c729e60",
+    "parentState": "published",
+    "error": null,
+    "sum": 100,
+    "selected": {
+      "North": 0,
+      "South": 1
+    },
+    "file": "sqlite-swap_volumes-replace-volumes-mixed.csv"
+  },
+  {
+    "connector": "sqlite",
+    "attempt": "dfea91d9-01a3-42bd-82e0-5d8f90e601d4",
+    "attemptRuns": [
+      "8d0adc1b-f4ca-49a7-91ab-3170da249cf4",
+      "a4cdda77-ec73-489b-a85f-1caff0bffde0"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:54:41.885306+00",
+      "2026-12-31 18:54:41.37886+00"
+    ],
+    "reads": [
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:54:41.377919+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:54:41.38074+00:00"
+      },
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:54:41.884452+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:54:41.887129+00:00"
+      }
+    ],
+    "checkpointBefore": "0bc7e01dc60f8a2ca0283e878cd8c9c99adb8a41c68995b7fb67448ead2d9dde",
+    "checkpointAfter": "0bc7e01dc60f8a2ca0283e878cd8c9c99adb8a41c68995b7fb67448ead2d9dde",
+    "name": "South",
+    "count": 1,
+    "captures": [
+      "2026-12-31T18:54:34.809216Z",
+      "2026-12-31T18:54:34.302366Z"
+    ],
+    "paired": true,
+    "stage": "replace-volumes-failed",
+    "parentId": "3bae85da-c484-4b32-90e9-821de6f1aef9",
+    "childId": "e69be405-d3ec-48a2-adbe-2a833c729e60",
+    "parentState": "failed",
+    "error": "run_expired",
+    "sum": 100,
+    "selected": {
+      "North": 0,
+      "South": 1
+    },
+    "file": "sqlite-swap_volumes-replace-volumes-failed.csv"
+  },
+  {
+    "connector": "sqlite",
+    "attempt": "cc6ba30f-80e2-4a91-9e2f-e4dcf6a353cb",
+    "attemptRuns": [
+      "363cd69c-7e20-4cf5-ae75-df4a524a173a",
+      "c9ec4bd5-51e8-4413-9949-cd36ddb9f22d"
+    ],
+    "attemptCaptures": [
+      "2026-12-31 18:54:43.400649+00",
+      "2026-12-31 18:54:43.906485+00"
+    ],
+    "reads": [
+      {
+        "member": "series",
+        "status": "running",
+        "at": "2026-12-31T18:54:43.399571+00:00"
+      },
+      {
+        "member": "series",
+        "status": "complete",
+        "at": "2026-12-31T18:54:43.402673+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "running",
+        "at": "2026-12-31T18:54:43.9055+00:00"
+      },
+      {
+        "member": "volumes",
+        "status": "complete",
+        "at": "2026-12-31T18:54:43.916097+00:00"
+      }
+    ],
+    "checkpointBefore": "0bc7e01dc60f8a2ca0283e878cd8c9c99adb8a41c68995b7fb67448ead2d9dde",
+    "checkpointAfter": "d79c5d3ef73db14d3c11a5ad4c20802ab71005b27cb33c93cb5f5400054fbf96",
+    "name": "South",
+    "count": 2,
+    "captures": [
+      "2026-12-31T18:54:43.400649Z",
+      "2026-12-31T18:54:43.906485Z"
+    ],
+    "paired": true,
+    "stage": "replace-volumes-fresh",
+    "parentId": "363cd69c-7e20-4cf5-ae75-df4a524a173a",
+    "childId": "c9ec4bd5-51e8-4413-9949-cd36ddb9f22d",
+    "parentState": "published",
+    "error": null,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "sqlite-swap_volumes-replace-volumes-fresh.csv"
+  }
+]

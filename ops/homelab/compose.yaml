@@ -1,0 +1,160 @@
+x-runtime: &runtime
+  image: ${ARCAVIN_IMAGE:-arcavin-homelab:local}
+  user: "${RUN_UID:?}:${RUN_GID:?}"
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 256
+  tmpfs: ["/tmp:rw,noexec,nosuid,size=32m"]
+  logging: &logs
+    driver: local
+    options: {max-size: "10m", max-file: "3"}
+  networks: [private]
+  entrypoint: [/bin/sh, /launch.sh]
+  volumes:
+    - ./launch.sh:/launch.sh:ro
+    - ${SITE}/app:/password:ro
+  depends_on:
+    database: {condition: service_healthy}
+  restart: unless-stopped
+services:
+  database:
+    image: postgres:17-bookworm@sha256:d37cf83f425854e3332fe14def56d7f1562ee512fe7b7888b9754e3b62d32a85
+    networks: [private]
+    environment:
+      POSTGRES_USER: arcavin_bootstrap
+      POSTGRES_DB: arcavin
+      POSTGRES_PASSWORD_FILE: /db-password
+      POSTGRES_INITDB_ARGS: --data-checksums --auth-host=scram-sha-256
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ${SITE}/database:/db-password:ro
+    restart: unless-stopped
+    logging: *logs
+    healthcheck:
+      test: ["CMD","pg_isready","-h","127.0.0.1","-U","arcavin_bootstrap","-d","arcavin"]
+      interval: 2s
+      timeout: 3s
+      retries: 45
+  admin:
+    <<: *runtime
+    profiles: [tools]
+    restart: "no"
+    volumes:
+      - ./launch.sh:/launch.sh:ro
+      - ${SITE}/migrator:/password:ro
+      - ${SITE}/access:/access
+    command: [arcavin-admin, migrate]
+  api:
+    <<: *runtime
+    command: [arcavin-server]
+    environment:
+      ARCAVIN_BIND: "0.0.0.0:8080"
+      ARCAVIN_MIRROR_PAIRS: ${ARCAVIN_MIRROR_PAIRS:-false}
+      ARCAVIN_PAIR_SNAPSHOTS: ${ARCAVIN_PAIR_SNAPSHOTS:-false}
+      ARCAVIN_LARGE_SCHEDULES: ${ARCAVIN_LARGE_SCHEDULES:-false}
+      ARCAVIN_POSTGRES_SNAPSHOTS: ${ARCAVIN_POSTGRES_SNAPSHOTS:-false}
+      ARCAVIN_MYSQL_SNAPSHOTS: ${ARCAVIN_MYSQL_SNAPSHOTS:-false}
+      ARCAVIN_SQLITE_SNAPSHOTS: ${ARCAVIN_SQLITE_SNAPSHOTS:-false}
+    healthcheck:
+      test: ["CMD","curl","-fsS","http://127.0.0.1:8080/health/ready"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+  worker:
+    <<: *runtime
+    command: [arcavin-worker]
+    environment:
+      ARCAVIN_MIRROR_PAIRS: ${ARCAVIN_MIRROR_PAIRS:-false}
+      ARCAVIN_PAIR_SNAPSHOTS: ${ARCAVIN_PAIR_SNAPSHOTS:-false}
+      ARCAVIN_LARGE_SCHEDULES: ${ARCAVIN_LARGE_SCHEDULES:-false}
+      ARCAVIN_POSTGRES_SNAPSHOTS: ${ARCAVIN_POSTGRES_SNAPSHOTS:-false}
+      ARCAVIN_MYSQL_SNAPSHOTS: ${ARCAVIN_MYSQL_SNAPSHOTS:-false}
+      ARCAVIN_SQLITE_SNAPSHOTS: ${ARCAVIN_SQLITE_SNAPSHOTS:-false}
+  script-runner:
+    profiles: [scripts]
+    image: ${SCRIPT_IMAGE:-arcavin-script-runner:local}
+    user: "${RUN_UID:?}:${RUN_GID:?}"
+    network_mode: none
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 32
+    mem_limit: 192m
+    cpus: 0.75
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: ${SITE}/script-ipc
+        target: /ipc
+        bind: {create_host_path: false}
+    healthcheck:
+      test: ["CMD-SHELL", "test -S /ipc/runner.sock"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+  script-worker:
+    <<: *runtime
+    profiles: [scripts]
+    command: [arcavin-worker, --scripts]
+    volumes:
+      - ./launch.sh:/launch.sh:ro
+      - ${SITE}/app:/password:ro
+      - ${SITE}/script-ipc:/ipc:ro
+    depends_on:
+      database: {condition: service_healthy}
+      script-runner: {condition: service_healthy}
+  dispatcher:
+    <<: *runtime
+    profiles: [webhooks]
+    command: [arcavin-worker, --webhooks]
+    restart: on-failure:5
+    networks: [private, outbound]
+    environment:
+      ARCAVIN_WEBHOOK_ROUTES_FILE: /webhooks/routes.json
+    volumes:
+      - ./launch.sh:/launch.sh:ro
+      - ${SITE}/app:/password:ro
+      - type: bind
+        source: ${SITE}/webhooks
+        target: /webhooks
+        read_only: true
+        bind: {create_host_path: false}
+  gateway:
+    <<: *runtime
+    profiles: [agents]
+    command: [arcavin-agent-gateway]
+    networks: [private, edge]
+    ports: ["${GATEWAY_BIND:-127.0.0.1:8443}:8443"]
+    environment:
+      ARCAVIN_AGENT_BIND: 0.0.0.0:8443
+      ARCAVIN_TLS_CERT_FILE: /tls/server.crt
+      ARCAVIN_TLS_KEY_FILE: /tls/server.key
+      ARCAVIN_CLIENT_CA_FILE: /tls/ca.crt
+    volumes:
+      - ./launch.sh:/launch.sh:ro
+      - ${SITE}/app:/password:ro
+      - ${SITE}/gateway:/tls:ro
+  studio:
+    <<: *runtime
+    image: ${STUDIO_IMAGE:-arcavin-studio:local}
+    entrypoint: [nginx, -g, "daemon off;"]
+    volumes:
+      - ${SITE}/tls:/tls:ro
+    networks: [private, edge]
+    ports: ["${STUDIO_BIND:-127.0.0.1:9443}:9443"]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL","wget --no-check-certificate -qO /dev/null https://127.0.0.1:9443/health/ready"]
+      interval: 4s
+      timeout: 4s
+      retries: 15
+networks:
+  private: {internal: true}
+  edge: {}
+  outbound: {}
+volumes:
+  data: {}

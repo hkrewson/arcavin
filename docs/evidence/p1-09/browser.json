@@ -1,0 +1,28 @@
+{
+  "scans": [
+    {
+      "viewport": "1440x900",
+      "violations": 0
+    },
+    {
+      "viewport": "390x844",
+      "violations": 0
+    }
+  ],
+  "runtimeErrors": [],
+  "checks": [
+    "occurrence creation and persisted layout",
+    "native review/apply and stale schema rejection",
+    "two-client live graph update",
+    "draft survives polling",
+    "contextual creation supplies native key",
+    "related record navigation in both directions",
+    "platform link/unlink retains records",
+    "repeated native parent changes use current revisions",
+    "reader access and target revocation",
+    "source discovery/mirror configuration and live publication",
+    "stale/reconnected graph",
+    "keyboard focus and reduced motion",
+    "desktop/mobile accessibility"
+  ]
+}

@@ -1,0 +1,272 @@
+[
+  {
+    "connector": "postgresql",
+    "retry": true,
+    "paired": true,
+    "stage": "before",
+    "parentId": "dc26a601-4508-4ab6-8106-9041e17892a4",
+    "childId": "f7353c55-f587-4e9e-9f80-ee0b5ca43ab4",
+    "parentState": "published",
+    "error": null,
+    "name": "North",
+    "count": 1,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "postgresql-paired-before.csv"
+  },
+  {
+    "connector": "postgresql",
+    "retry": true,
+    "paired": true,
+    "stage": "staged",
+    "parentId": "dc26a601-4508-4ab6-8106-9041e17892a4",
+    "childId": "f7353c55-f587-4e9e-9f80-ee0b5ca43ab4",
+    "parentState": "staged",
+    "error": null,
+    "name": "North",
+    "count": 1,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "postgresql-paired-staged.csv"
+  },
+  {
+    "connector": "postgresql",
+    "retry": true,
+    "paired": true,
+    "stage": "failed",
+    "parentId": "dc26a601-4508-4ab6-8106-9041e17892a4",
+    "childId": "f7353c55-f587-4e9e-9f80-ee0b5ca43ab4",
+    "parentState": "failed",
+    "error": "run_expired",
+    "name": "North",
+    "count": 1,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "postgresql-paired-failed.csv"
+  },
+  {
+    "connector": "postgresql",
+    "retry": true,
+    "paired": true,
+    "stage": "recovered",
+    "parentId": "09182ab4-b1c4-40f0-9303-ec4689d6f715",
+    "childId": "970ba79a-5cd5-45aa-96aa-bd0310596775",
+    "parentState": "published",
+    "error": null,
+    "name": "South",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "postgresql-paired-recovered.csv"
+  },
+  {
+    "connector": "postgresql",
+    "retry": true,
+    "paired": true,
+    "stage": "cached",
+    "parentId": "09182ab4-b1c4-40f0-9303-ec4689d6f715",
+    "childId": "970ba79a-5cd5-45aa-96aa-bd0310596775",
+    "parentState": "published",
+    "error": null,
+    "name": "South",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "postgresql-paired-cached.csv"
+  },
+  {
+    "connector": "mysql",
+    "retry": true,
+    "paired": true,
+    "stage": "before",
+    "parentId": "1bffcfea-2409-4596-9344-9e8ce6338cb8",
+    "childId": "6ee7725b-7c10-4c32-a347-beb1801e15c1",
+    "parentState": "published",
+    "error": null,
+    "name": "North",
+    "count": 1,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "mysql-paired-before.csv"
+  },
+  {
+    "connector": "mysql",
+    "retry": true,
+    "paired": true,
+    "stage": "staged",
+    "parentId": "1bffcfea-2409-4596-9344-9e8ce6338cb8",
+    "childId": "6ee7725b-7c10-4c32-a347-beb1801e15c1",
+    "parentState": "staged",
+    "error": null,
+    "name": "North",
+    "count": 1,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "mysql-paired-staged.csv"
+  },
+  {
+    "connector": "mysql",
+    "retry": true,
+    "paired": true,
+    "stage": "failed",
+    "parentId": "1bffcfea-2409-4596-9344-9e8ce6338cb8",
+    "childId": "6ee7725b-7c10-4c32-a347-beb1801e15c1",
+    "parentState": "failed",
+    "error": "run_expired",
+    "name": "North",
+    "count": 1,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "mysql-paired-failed.csv"
+  },
+  {
+    "connector": "mysql",
+    "retry": true,
+    "paired": true,
+    "stage": "recovered",
+    "parentId": "4b5e5b7c-fb0d-4b2f-b101-dbd956a5c0c6",
+    "childId": "52e6fb84-5de3-470e-b898-547035c24a0d",
+    "parentState": "published",
+    "error": null,
+    "name": "South",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "mysql-paired-recovered.csv"
+  },
+  {
+    "connector": "mysql",
+    "retry": true,
+    "paired": true,
+    "stage": "cached",
+    "parentId": "4b5e5b7c-fb0d-4b2f-b101-dbd956a5c0c6",
+    "childId": "52e6fb84-5de3-470e-b898-547035c24a0d",
+    "parentState": "published",
+    "error": null,
+    "name": "South",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "mysql-paired-cached.csv"
+  },
+  {
+    "connector": "sqlite",
+    "retry": true,
+    "paired": true,
+    "stage": "before",
+    "parentId": "26842089-d486-4318-ac0c-64d459513421",
+    "childId": "36cb18ea-4869-4179-876d-1110b7271af2",
+    "parentState": "published",
+    "error": null,
+    "name": "North",
+    "count": 1,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "sqlite-paired-before.csv"
+  },
+  {
+    "connector": "sqlite",
+    "retry": true,
+    "paired": true,
+    "stage": "staged",
+    "parentId": "26842089-d486-4318-ac0c-64d459513421",
+    "childId": "36cb18ea-4869-4179-876d-1110b7271af2",
+    "parentState": "staged",
+    "error": null,
+    "name": "North",
+    "count": 1,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "sqlite-paired-staged.csv"
+  },
+  {
+    "connector": "sqlite",
+    "retry": true,
+    "paired": true,
+    "stage": "failed",
+    "parentId": "26842089-d486-4318-ac0c-64d459513421",
+    "childId": "36cb18ea-4869-4179-876d-1110b7271af2",
+    "parentState": "failed",
+    "error": "run_expired",
+    "name": "North",
+    "count": 1,
+    "sum": 100,
+    "selected": {
+      "North": 1,
+      "South": 0
+    },
+    "file": "sqlite-paired-failed.csv"
+  },
+  {
+    "connector": "sqlite",
+    "retry": true,
+    "paired": true,
+    "stage": "recovered",
+    "parentId": "569487be-30bf-4c20-b530-d9628890c8da",
+    "childId": "56180e2a-ed5e-4635-93d6-76d5717c418b",
+    "parentState": "published",
+    "error": null,
+    "name": "South",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "sqlite-paired-recovered.csv"
+  },
+  {
+    "connector": "sqlite",
+    "retry": true,
+    "paired": true,
+    "stage": "cached",
+    "parentId": "569487be-30bf-4c20-b530-d9628890c8da",
+    "childId": "56180e2a-ed5e-4635-93d6-76d5717c418b",
+    "parentState": "published",
+    "error": null,
+    "name": "South",
+    "count": 2,
+    "sum": 140,
+    "selected": {
+      "North": 0,
+      "South": 2
+    },
+    "file": "sqlite-paired-cached.csv"
+  }
+]

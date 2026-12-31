@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "forest",
+  "name": "Forest",
+  "extends": "arcavin-indigo",
+  "tokens": {
+    "typography": { "fontFamily": "serif" },
+    "layout": { "radius": 6, "gridRowHeight": 38 }
+  },
+  "light": { "accent": "#11664f" },
+  "dark": { "accent": "#88dfbf" }
+}

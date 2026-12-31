@@ -1,0 +1,67 @@
+{
+  "contract": "../../design-contract.md \u2014 P1-05 live table surface",
+  "targetViewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Real desktop/mobile axe scans passed with no WCAG 2 A/AA or 2.1 AA violations. Native controls and visible keyboard focus retained. This is not comprehensive accessibility certification."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Rendered desktop and mobile captures inspected. Status and draft notice wrap; desktop editor remains beside the grid and mobile stacks it below. The grid scroll stays contained with no document overflow."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Connecting state precedes the first authenticated status check. Existing table loading checks continue to pass."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "New empty tables receive durable generations; worker publishes a completed empty scan. Existing empty-table browser behavior is retained."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Mocked transport interruption labels displayed data potentially out of date and reconnects; publication failure is exposed as retrying while API reads calculate current values."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Real worker-stopped capture shows pending background calculation with updated on-read values. Open record draft and its original calculated output remain visibly separate from the live grid; reload is explicit."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "A second browser client saved a variable change; the first grid refreshed automatically without replacing its draft. Worker restart completed the durable generation."
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "Browser test removes grid and editor after a status check reports revoked table access. Integration rejects unauthenticated and unauthorized status reads."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop.png",
+      "observation": "Connected/current status, updated grid and retained 777 draft in contextual editor. Notice explains original editor inputs."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile.png",
+      "observation": "Status and notice fit the narrow screen; bounded grid and stacked editor preserve readable controls."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "pending.png",
+      "observation": "Stopped worker leaves a pending calculation; grid uses current server-computed values and the open draft is preserved."
+    }
+  ],
+  "verification": {
+    "date": "2026-12-17",
+    "rust": "16 Rust tests passed; strict Clippy and rustfmt passed. Durable concurrency is exercised by real database integration tests.",
+    "contracts": "Rust-derived OpenAPI/TypeScript drift check, typecheck and React production build passed.",
+    "browser": "28 Playwright tests passed, including live refresh/draft preservation, reconnect and revoked access.",
+    "integration": "575 API assertions passed in the recorded combined run. Two workers, 205-record paging, superseded generation, expired-but-running owner fencing, killed-worker recovery, committed cursor resume, queue/source rollback, publication rollback/retry, errors and deletion cleanup verified. Poll timing can change assertion count.",
+    "liveBrowser": "Two real clients, Rust API, PostgreSQL and worker tested together; live-check.json records zero runtime errors, zero browser persistence and passing desktop/mobile accessibility scans.",
+    "ci": "Workflow includes formula and jobs browser suites. No hosted CI run claimed."
+  }
+}

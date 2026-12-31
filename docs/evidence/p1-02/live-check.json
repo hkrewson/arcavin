@@ -1,0 +1,13 @@
+{
+  "url": "http://127.0.0.1:5173",
+  "signedIn": true,
+  "identity": "Local owner",
+  "role": "owner",
+  "workspace": "My workspace",
+  "runtimeErrors": [],
+  "persistentStorage": {
+    "local": 0,
+    "session": 0
+  },
+  "horizontalOverflow": false
+}

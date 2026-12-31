@@ -1,0 +1,27 @@
+[package]
+name = "arcavin-managed"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+tokio = { workspace = true, features = ["io-util"] }
+base64 = "=0.22.1"
+unicode-normalization = "=0.1.26"
+arcavin-agents = { path = "../agents" }
+arcavin-agent-protocol = { path = "../agent-protocol" }
+chrono.workspace = true
+arcavin-formula = { path = "../formula" }
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+uuid.workspace = true
+sha2.workspace = true
+utoipa.workspace = true
+arcavin-domain = { path = "../domain" }
+arcavin-policy = { path = "../policy" }
+arcavin-metadata = { path = "../metadata" }
+
+[lints]
+workspace = true

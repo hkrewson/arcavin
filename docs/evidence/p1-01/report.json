@@ -1,0 +1,59 @@
+{
+  "contract": "../../design-contract.md — P1-01 application surface",
+  "targetViewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Playwright tests exercised keyboard skip-link focus and axe WCAG 2 A/AA and 2.1 AA scans on both overview and connection screens at both viewports. All scans passed. Native button labels and focus styles reviewed; UI has no required animation. Not a comprehensive accessibility certification."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Live desktop/mobile full-page screenshots inspected. Sidebar becomes top navigation, text and summary wrap without overlap. Automated checks confirm no horizontal document overflow at both target widths."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Browser test holds the API request: checking state appears and duplicate refresh is disabled."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Live overview intentionally shows the empty-workspace state and clearly identifies unavailable table creation."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Network failure and invalid storage scalar/array responses produce errors; retry restores connection."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Storage-unavailable response preserves reachable-server status. Real database outage test verifies liveness, degraded readiness and recovery."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Live React UI reads actual Rust API/storage state; live-check.json records Connected and no runtime errors."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "No identity-managed or mutation UI exists in P1-01. Database role restrictions are independently verified by the integration smoke test."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop.png",
+      "observation": "Studio overview captured with the current Arcavin interface and synthetic data."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile.png",
+      "observation": "Studio overview at phone width captured with the current Arcavin interface and synthetic data."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "connection-mobile.png",
+      "observation": "System status at phone width captured with the current Arcavin interface and synthetic data."
+    }
+  ],
+  "captureNote": "Screenshots refreshed for Arcavin on 2026-12-31. Original phase results describe the earlier milestone."
+}
