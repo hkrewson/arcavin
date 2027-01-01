@@ -41,8 +41,8 @@ jobs:
       - name: Validate workflows
         run: |
           actionlint
-          shellcheck scripts/ci/*.sh ops/homelab/build.sh
-          node --test scripts/ci/image-policy.test.mjs
+          shellcheck scripts/ci/*.sh scripts/acceptance-archive.sh ops/homelab/build.sh
+          node --test scripts/ci/image-policy.test.mjs scripts/fixture-io.test.mjs
       - name: Scan history for secrets
         run: gitleaks git --redact --no-banner --log-opts="--all" .
       - name: Audit locked Rust and npm dependencies

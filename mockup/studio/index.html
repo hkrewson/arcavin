@@ -1114,15 +1114,14 @@
             ) +
             grow +
             (search
-              ? '<input aria-label="Search projects" placeholder="Find in projects" value="' +
-                esc(query) +
-                '">'
+              ? '<input aria-label="Search projects" placeholder="Find in projects">'
               : "") +
             btn("search", "", search ? "close" : "search", "", "Search") +
             "</div>" +
             rows()
           : other()) +
         "</main>";
+      if (project && search) $(".bar input").value = query;
       if (keep && $(".grid")) {
         $(".grid").scrollLeft = x;
         $(".grid").scrollTop = y;
