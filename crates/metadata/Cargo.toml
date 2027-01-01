@@ -14,7 +14,7 @@ uuid.workspace = true
 chrono.workspace = true
 getrandom.workspace = true
 sha2.workspace = true
-argon2 = "=0.5.3"
+argon2 = "=0.6.0"
 utoipa.workspace = true
 arcavin-domain = { path = "../domain" }
 arcavin-policy = { path = "../policy" }
