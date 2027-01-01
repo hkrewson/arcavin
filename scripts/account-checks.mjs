@@ -1,5 +1,6 @@
+import { fixtureFetch, readCredential } from "./fixture-io.mjs";
 import assert from "node:assert/strict";
-import { readFileSync, unlinkSync, statSync } from "node:fs";
+import { unlinkSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 
 export async function accounts({ db, base, admin, sql, owner, me, request }) {
@@ -11,8 +12,7 @@ export async function accounts({ db, base, admin, sql, owner, me, request }) {
     admin("owner-code", "/bootstrap/" + name);
     const file = ".local/" + name;
     try {
-      assert.equal(statSync(file).mode & 0o777, 0o600);
-      return readFileSync(file, "utf8").trim();
+      return readCredential(file, "avc");
     } finally {
       unlinkSync(file);
     }
@@ -25,7 +25,7 @@ export async function accounts({ db, base, admin, sql, owner, me, request }) {
     site = "same-origin",
     method = body ? "POST" : "GET",
   ) {
-    const r = await fetch(base + "/api/v1" + route, {
+    const r = await fixtureFetch(base + "/api/v1" + route, {
       method,
       headers: {
         "content-type": "application/json",
