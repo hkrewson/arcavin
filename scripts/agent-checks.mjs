@@ -1,3 +1,5 @@
+import { fixtureFetch } from "./fixture-io.mjs";
+import { createSecureContext } from "node:tls";
 import assert from "node:assert/strict";
 import https from "node:https";
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
@@ -84,15 +86,16 @@ export async function agentChecks({
           port,
           path: "/agent/v1/" + route,
           method: "POST",
-          ca: ca(),
-          ...(name
-            ? {
-                cert: readFileSync(`${root}/${name}/${name}.crt`),
-                key: readFileSync(`${root}/${name}/${name}.key`),
-              }
-            : {}),
+          agent: false,
+          servername: options.servername,
+          secureContext: createSecureContext({
+            ca: options.ca ?? ca(),
+            ...(name ? {
+              cert: options.cert ?? readFileSync(`${root}/${name}/${name}.crt`),
+              key: options.key ?? readFileSync(`${root}/${name}/${name}.key`),
+            } : {}),
+          }),
           headers: { "content-type": "application/json", ...options.headers },
-          ...options,
         },
         (r) => {
           if (options.discardResponse) {
@@ -281,7 +284,7 @@ export async function agentChecks({
     );
     assert.equal(
       (
-        await fetch(base + "/agent/v1/poll", {
+        await fixtureFetch(base + "/agent/v1/poll", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${owner}`,

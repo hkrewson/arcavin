@@ -1,9 +1,11 @@
+import { fixtureFetch, fixtureId, readCredential } from "./fixture-io.mjs";
 import {readFileSync} from 'node:fs';
 import {randomUUID} from 'node:crypto';
-const ids=JSON.parse(readFileSync('.local/agents/fixture.json','utf8'));
-const token=readFileSync('.local/owner.token','utf8').trim();
+const fixture=JSON.parse(readFileSync('.local/agents/fixture.json','utf8'));
+const ids={workspace_id:fixtureId(fixture.workspace_id),source_id:fixtureId(fixture.source_id)};
+const token=readCredential('.local/owner.token');
 const base=`http://127.0.0.1:${process.env.ARCAVIN_API_PORT||8080}/api/v1/workspaces/${ids.workspace_id}`;
-async function api(path,body){const r=await fetch(base+path,{method:body?'POST':'GET',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});if(!r.ok)throw Error(`Sync request failed (${r.status})`);return r.json();}
+async function api(path,body){const r=await fixtureFetch(base+path,{method:body?'POST':'GET',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});if(!r.ok)throw Error(`Sync request failed (${r.status})`);return r.json();}
 try{
  const name='Inventory mirror';const tables=await api('/tables');
  let table=tables.find(t=>t.name===name);
