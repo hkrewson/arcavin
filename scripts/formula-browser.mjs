@@ -1,3 +1,4 @@
+import { fixtureFetch } from "./fixture-io.mjs";
 import { expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -10,12 +11,12 @@ export async function formulaBrowser({ page, base, owner, table, ws }) {
     if (m.type() === "error") errors.push(m.text());
   });
   const records = await (
-    await fetch(`${base}/api/v1/workspaces/${ws}/tables/${table}/records`, {
+    await fixtureFetch(`${base}/api/v1/workspaces/${ws}/tables/${table}/records`, {
       headers: { Authorization: `Bearer ${owner}` },
     })
   ).json();
   const schema = await (
-    await fetch(`${base}/api/v1/workspaces/${ws}/tables/${table}`, {
+    await fixtureFetch(`${base}/api/v1/workspaces/${ws}/tables/${table}`, {
       headers: { Authorization: `Bearer ${owner}` },
     })
   ).json();

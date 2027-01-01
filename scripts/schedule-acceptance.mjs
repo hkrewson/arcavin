@@ -145,16 +145,7 @@ export async function scheduleAcceptance(context) {
   }
   if (archive) {
     assert(key && /^arcavin_identity_test_[0-9a-f]+$/.test(db));
-    execFileSync("bash", [
-      "-eo",
-      "pipefail",
-      "-c",
-      'docker compose exec -T database pg_dump -U arcavin_bootstrap -d "$1" -Fc | node ops/homelab/archive.mjs encrypt "$2" "$3"',
-      "archive",
-      db,
-      key,
-      archive,
-    ]);
+    execFileSync("bash", ["scripts/acceptance-archive.sh", db]);
     console.log("Encrypted disposable scheduled mirror archived.");
   }
 }

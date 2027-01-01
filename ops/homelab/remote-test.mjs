@@ -1,14 +1,15 @@
+import { fixtureFetch, readCredential, rehearsalOrigin, rehearsalSite } from "../../scripts/fixture-io.mjs";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { readFileSync, copyFileSync } from "node:fs";
+import { copyFileSync } from "node:fs";
 import { setTimeout as delay } from "node:timers/promises";
 import { createPki, writeAgentConfig } from "../../scripts/agent-pki.mjs";
 
-const site = ".local/lab-" + process.env.ARCAVIN_SITE;
-const token = readFileSync(site + "/access/owner.token", "utf8").trim();
-let base = "https://" + process.env.STUDIO_BIND + "/api/v1";
+const site = rehearsalSite(process.env.ARCAVIN_SITE);
+const token = readCredential(site + "/access/owner.token");
+let base = rehearsalOrigin() + "/api/v1";
 async function api(path, body) {
-  const response = await fetch(base + path, {
+  const response = await fixtureFetch(base + path, {
     method: body ? "POST" : "GET",
     headers: {
       authorization: "Bearer " + token,
