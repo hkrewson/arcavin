@@ -1,3 +1,4 @@
+import { fixtureFetch } from "./fixture-io.mjs";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { snapshotHarness, waitFor } from "./snapshot-harness.mjs";
@@ -312,14 +313,14 @@ async function checkDisabled(
     const base = "http://127.0.0.1:" + port;
     await waitFor(
       () =>
-        fetch(base + "/health/ready").then(
+        fixtureFetch(base + "/health/ready").then(
           (r) => r.ok,
           () => false,
         ),
       "disabled API",
     );
     const call = (change) =>
-      fetch(base + "/api/v1" + root, {
+      fixtureFetch(base + "/api/v1" + root, {
         method: change ? "POST" : "GET",
         headers: {
           Authorization: "Bearer " + owner,
@@ -334,7 +335,7 @@ async function checkDisabled(
     assert.equal(list.pairs.length, 1);
     assert.equal((await call(create)).status, 403);
     const member = list.pairs[0].parent_table;
-    const legacy = await fetch(
+    const legacy = await fixtureFetch(
       base +
         "/api/v1" +
         root.replace("/sync/pairs", "/tables/" + member + "/sync"),

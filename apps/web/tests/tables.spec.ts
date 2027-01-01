@@ -463,6 +463,7 @@ test("inline validation and revision conflicts keep the original draft and focus
   await page.route(path + "/" + id + "/records/" + recordId, async (r) => {
     writes++;
     expect(r.request().postDataJSON().expected_revision).toBe(1);
+    await expect(input).toBeDisabled();
     await r.fulfill({ status: 409, json: {} });
   });
   await cell.press("F2");

@@ -1,8 +1,8 @@
-import {readFileSync} from 'node:fs';
+import { fixtureFetch, readCredential } from "./fixture-io.mjs";
 import {randomUUID} from 'node:crypto';
-const token=readFileSync('.local/owner.token','utf8').trim();
+const token=readCredential('.local/owner.token');
 const base=`http://127.0.0.1:${process.env.ARCAVIN_API_PORT||8080}/api/v1`;
-async function api(path,body){const r=await fetch(base+path,{method:body?'POST':'GET',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});if(!r.ok)throw Error(`Relationship demo request failed (${r.status})`);return r.json();}
+async function api(path,body){const r=await fixtureFetch(base+path,{method:body?'POST':'GET',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});if(!r.ok)throw Error(`Relationship demo request failed (${r.status})`);return r.json();}
 const cmd=body=>({request_id:randomUUID(),...body});
 try{
  const me=await api('/me'),root=`/workspaces/${me.workspace_id}`;
