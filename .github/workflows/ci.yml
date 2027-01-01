@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: '17 7 * * 1'
   workflow_dispatch:
+    inputs:
+      publish_alpha:
+        description: Publish the next alpha from main after all checks pass
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -42,7 +47,7 @@ jobs:
         run: |
           actionlint
           shellcheck scripts/ci/*.sh scripts/acceptance-archive.sh ops/homelab/build.sh ops/homelab/rehearse.sh
-          node --test scripts/ci/image-policy.test.mjs scripts/fixture-io.test.mjs
+          node --test scripts/ci/*.test.mjs scripts/fixture-io.test.mjs
       - name: Scan history for secrets
         run: gitleaks git --redact --no-banner --log-opts="--all" .
       - name: Audit locked Rust and npm dependencies
@@ -181,11 +186,38 @@ jobs:
         if: always()
         run: docker compose down --volumes
 
-  publish:
+  alpha:
     needs: [security, quality, codeql, containers, integration]
     if: >-
-      !cancelled() && github.event_name == 'push' && github.ref_type == 'tag'
-      && startsWith(github.ref, 'refs/tags/v')
+      !cancelled() && github.ref == 'refs/heads/main'
+      && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_alpha))
+      && needs.security.result == 'success' && needs.quality.result == 'success'
+      && needs.containers.result == 'success' && needs.integration.result == 'success'
+      && (needs.codeql.result == 'success' || (needs.codeql.result == 'skipped'
+      && github.event.repository.private && vars.CODEQL_ENABLED != 'true'))
+    concurrency: alpha-tag
+    permissions:
+      contents: write
+      security-events: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+    steps:
+      - *checkout
+      - *node
+      - name: Tag the tested main commit once
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_ALERTS: ${{ needs.codeql.result == 'success' }}
+        run: node scripts/ci/alpha.mjs
+
+  publish:
+    needs: [security, quality, codeql, containers, integration, alpha]
+    if: >-
+      !cancelled() && ((github.event_name == 'push' && github.ref_type == 'tag'
+      && startsWith(github.ref, 'refs/tags/v')) || (needs.alpha.result == 'success' && needs.alpha.outputs.tag != ''))
       && needs.security.result == 'success' && needs.quality.result == 'success'
       && needs.containers.result == 'success' && needs.integration.result == 'success'
       && (needs.codeql.result == 'success' || (needs.codeql.result == 'skipped'
@@ -201,12 +233,13 @@ jobs:
       - *load
       - name: Publish versioned images to GHCR
         env:
+          VERSION: ${{ needs.alpha.outputs.tag || github.ref_name }}
           GHCR_TOKEN: ${{ github.token }}
         run: |
           echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           trap 'docker logout ghcr.io' EXIT
           for name in server studio script-runner; do
-            ref="ghcr.io/${GITHUB_REPOSITORY,,}-$name:$GITHUB_REF_NAME"
+            ref="ghcr.io/${GITHUB_REPOSITORY,,}-$name:$VERSION"
             docker tag "arcavin-$name:ci" "$ref"
             docker push "$ref"
             echo "- $ref" >> "$GITHUB_STEP_SUMMARY"
