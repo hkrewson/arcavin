@@ -1,6 +1,5 @@
 use crate::*;
 use num_bigint::BigInt;
-use num_rational::BigRational;
 use num_traits::{One, Signed, Zero};
 
 fn parse(s: &str) -> Result<BigRational, EvalError> {

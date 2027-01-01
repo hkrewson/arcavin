@@ -2,6 +2,8 @@
 mod function;
 pub use function::Function;
 mod number;
+// Use the workspace integer version for exact ratios.
+type BigRational = num_rational::Ratio<num_bigint::BigInt>;
 pub use number::DecimalStats;
 mod parser;
 pub use parser::compile;

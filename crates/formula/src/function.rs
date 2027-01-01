@@ -1,5 +1,4 @@
 use crate::*;
-use num_rational::BigRational;
 use num_traits::{One, Signed, Zero};
 
 #[derive(Clone, Copy, Debug, Serialize, Deserialize)]
