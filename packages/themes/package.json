@@ -16,6 +16,7 @@
       "optional": true
     }
   },
+  "devDependencies": { "typescript": "7.1.2" },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "tsc && node build.mjs"
