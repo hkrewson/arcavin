@@ -7,7 +7,7 @@ publish.workspace = true
 
 [dependencies]
 tokio = { workspace = true, features = ["io-util"] }
-base64 = "=0.22.1"
+base64 = "=0.23.1"
 unicode-normalization = "=0.1.26"
 arcavin-agents = { path = "../agents" }
 arcavin-agent-protocol = { path = "../agent-protocol" }
