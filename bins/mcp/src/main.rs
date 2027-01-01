@@ -9,12 +9,12 @@ use std::{
 const MAX: usize = 1024 * 1024;
 struct Api {
     client: Client,
-    base: String,
+    base: Url,
     token: String,
 }
 impl Api {
-    fn config() -> Option<Self> {
-        let url = Url::parse(&env::var("ARCAVIN_API_URL").ok()?).ok()?;
+    fn origin(raw: &str) -> Option<Url> {
+        let url = Url::parse(raw).ok()?;
         let local = matches!(url.host_str(), Some("127.0.0.1" | "[::1]"));
         if !(url.scheme() == "https" || local && url.scheme() == "http")
             || url.path() != "/"
@@ -25,6 +25,10 @@ impl Api {
         {
             return None;
         }
+        Some(url)
+    }
+    fn config() -> Option<Self> {
+        let url = Self::origin(&env::var("ARCAVIN_API_URL").ok()?)?;
         let token = fs::read_to_string(env::var("ARCAVIN_TOKEN_FILE").ok()?)
             .ok()?
             .trim()
@@ -36,6 +40,7 @@ impl Api {
             return None;
         }
         let mut builder = Client::builder()
+            .https_only(url.scheme() == "https")
             .no_proxy()
             .redirect(reqwest::redirect::Policy::none())
             .timeout(Duration::from_secs(15));
@@ -45,7 +50,7 @@ impl Api {
         }
         Some(Self {
             client: builder.build().ok()?,
-            base: format!("{url}api/v1"),
+            base: url,
             token,
         })
     }
@@ -75,17 +80,15 @@ impl Api {
     }
     async fn call(&self, name: &str, args: &Value) -> Result<Value, Value> {
         let me = self
-            .send(self.client.get(format!("{}/me", self.base)))
+            .send(
+                self.client
+                    .get(self.base.join("api/v1/me").expect("validated API origin")),
+            )
             .await?;
         let ws =
             tools::uuid(&me["workspace_id"]).ok_or(json!({"error":{"code":"invalid_identity"}}))?;
-        let req = tools::build(
-            &self.client,
-            &format!("{}/workspaces/{ws}", self.base),
-            name,
-            args,
-        )
-        .ok_or(json!({"error":{"code":"invalid_arguments"}}))?;
+        let req = tools::build(&self.client, &self.base, ws, name, args)
+            .ok_or(json!({"error":{"code":"invalid_arguments"}}))?;
         self.send(req).await
     }
 }
@@ -185,4 +188,46 @@ async fn main() -> io::Result<()> {
         }
     }
     Ok(())
+}
+
+#[test]
+fn mcp_transport_boundary() {
+    for url in [
+        "http://example.test/",
+        "http://127.0.0.1@example.test/",
+        "http://localhost/",
+        "https://user@example.test/",
+        "https://example.test/api",
+        "https://example.test/?next=x",
+        "https://example.test/#fragment",
+    ] {
+        assert!(Api::origin(url).is_none());
+    }
+    for url in [
+        "https://example.test:9443/",
+        "http://127.0.0.1:8080",
+        "http://[::1]/",
+    ] {
+        let base = Api::origin(url).unwrap();
+        let id = uuid::Uuid::nil();
+        let req = tools::build(
+            &Client::new(),
+            &base,
+            id,
+            "query_records",
+            &json!({"table_id":id,"after":id}),
+        )
+        .unwrap()
+        .build()
+        .unwrap();
+        assert_eq!(req.url().origin(), base.origin());
+        assert_eq!(
+            req.url().path(),
+            format!("/api/v1/workspaces/{id}/tables/{id}/records")
+        );
+        assert_eq!(
+            req.url().query(),
+            Some(format!("limit=25&after={id}").as_str())
+        );
+    }
 }

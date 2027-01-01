@@ -1,0 +1,5 @@
+# Keep the container's npm install and Vite caches off the runner's checkout.
+services:
+  web:
+    volumes:
+      - ${RUNNER_TEMP:?}/web:/workspace
