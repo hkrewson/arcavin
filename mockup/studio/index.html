@@ -635,7 +635,7 @@
         .replaceAll('"', "&quot;");
     const btn = (a, label, i = "", cls = "", title = "") =>
       '<button type="button" data-do="' +
-      a +
+      esc(a) +
       '" class="' +
       cls +
       '" ' +
@@ -917,7 +917,7 @@
                 ? '<tr><td class="group" colspan="' +
                   (cols.length + 2) +
                   '">' +
-                  r[group] +
+                  esc(r[group]) +
                   " · " +
                   shown.filter((x) => x[group] === r[group]).length +
                   "</td></tr>"
@@ -1091,7 +1091,7 @@
         '<div class="title"><span class="icon">' +
         icon(tab === "Relationships" ? "map" : "table") +
         "</span><h1>" +
-        tab +
+        esc(tab) +
         "</h1>" +
         grow +
         (project ? btn("new", "New record", "plus", "primary") : "") +
@@ -1322,6 +1322,7 @@
           $("aside").classList.toggle("open");
           return;
         case "tab":
+          if (!["Projects", "Clients", "Team", "Relationships"].includes(k)) return;
           tab = k;
           break;
         case "views":
