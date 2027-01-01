@@ -1,3 +1,4 @@
+import { fixtureFetch } from "./fixture-io.mjs";
 import { goToPage } from "./workspace-navigation.mjs";
 import { checkInterfaces } from "./interface-checks.mjs";
 import { expect } from "@playwright/test";
@@ -261,7 +262,7 @@ export async function checkViewOnly({
   const change = async (body) =>
     expect(
       (
-        await fetch(root + "/acl", {
+        await fixtureFetch(root + "/acl", {
           headers,
           method: "POST",
           body: JSON.stringify(body),
@@ -269,7 +270,7 @@ export async function checkViewOnly({
       ).status,
     ).toBe(204);
   const table = await (
-    await fetch(root + "/tables/" + created.id, { headers })
+    await fixtureFetch(root + "/tables/" + created.id, { headers })
   ).json();
   const name = "Project names";
   await change({
@@ -278,7 +279,7 @@ export async function checkViewOnly({
     name,
     fields: [table.fields.find((f) => f.name === "Project").id],
   });
-  const views = await (await fetch(root + "/views", { headers })).json();
+  const views = await (await fixtureFetch(root + "/views", { headers })).json();
   const id = views.find((v) => v.name === name).id;
   const rule = {
     operation: "rule",
@@ -289,7 +290,7 @@ export async function checkViewOnly({
   await change({ ...rule, level: 1 });
   expect(
     (
-      await fetch(root + "/tables/" + created.id, {
+      await fixtureFetch(root + "/tables/" + created.id, {
         headers: { Authorization: "Bearer " + view.token },
       })
     ).status,
@@ -390,7 +391,7 @@ export async function checkViewOnly({
     Authorization: "Bearer " + view.token,
     "Content-Type": "application/json",
   };
-  const head = (await (await fetch(endpoint, { headers: editor })).json()).find(
+  const head = (await (await fixtureFetch(endpoint, { headers: editor })).json()).find(
     (item) => item.id === draft,
   );
   expect(head.version).toBe(3);
@@ -398,7 +399,7 @@ export async function checkViewOnly({
   expect(head.layout.mode).toBe("cards");
   expect(
     (
-      await fetch(endpoint, {
+      await fixtureFetch(endpoint, {
         method: "POST",
         headers: editor,
         body: JSON.stringify({

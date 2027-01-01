@@ -6,6 +6,7 @@ import {
   writeFileSync,
   copyFileSync,
   chmodSync,
+  constants,
 } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
@@ -103,9 +104,14 @@ export function writeAgentConfig(
   enrollment,
   extraSources = [],
 ) {
-  writeFileSync(join(dir, "enrollment.token"), enrollment + "\n", {
-    mode: 0o600,
-  });
+  if (enrollment !== "") {
+    if (typeof enrollment !== "string" || !/^ave_[0-9a-f]{64}$/.test(enrollment))
+      throw Error("Invalid enrollment token");
+    writeFileSync(join(dir, "enrollment.token"), enrollment + "\n", {
+      mode: 0o600,
+      flag: constants.O_WRONLY | constants.O_CREAT | constants.O_TRUNC | constants.O_NOFOLLOW,
+    });
+  }
   writeFileSync(
     join(dir, "source.url"),
     "postgres://arcavin_source_reader:local-reader-only@source:5432/source_fixture\n",

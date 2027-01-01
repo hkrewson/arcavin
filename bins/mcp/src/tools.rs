@@ -1,4 +1,4 @@
-use reqwest::{Client, RequestBuilder};
+use reqwest::{Client, RequestBuilder, Url};
 use serde_json::{Value, json};
 use uuid::Uuid;
 
@@ -24,7 +24,13 @@ pub fn catalog() -> Value {
 pub fn uuid(v: &Value) -> Option<Uuid> {
     Uuid::parse_str(v.as_str()?).ok()
 }
-pub fn build(client: &Client, root: &str, name: &str, a: &Value) -> Option<RequestBuilder> {
+pub fn build(
+    client: &Client,
+    origin: &Url,
+    ws: Uuid,
+    name: &str,
+    a: &Value,
+) -> Option<RequestBuilder> {
     let tools = catalog();
     let schema = &tools["tools"]
         .as_array()?
@@ -59,19 +65,52 @@ pub fn build(client: &Client, root: &str, name: &str, a: &Value) -> Option<Reque
         }
     }
     let limit = a["limit"].as_u64().unwrap_or(25);
-    let table = || uuid(&a["table_id"]).map(|t| format!("{root}/tables/{t}"));
-    let record = || Some(format!("{}/records/{}", table()?, uuid(&a["record_id"])?));
-    Some(match name{
- "list_tables"=>client.get(format!("{root}/tables")),
- "get_table"=>client.get(table()?),
- "get_record"=>client.get(record()?),
- "get_relationship_graph"=>client.get(format!("{root}/relationships/graph")),
- "query_records"=>{
- let after=uuid(&a["after"]).map(|id|format!("&after={id}")).unwrap_or_default();
- client.get(format!("{}/records?limit={limit}{after}",table()?))
- },
- "query_related"=>client.post(format!("{root}/relationships/{}/query",uuid(&a["relationship_id"])?)).json(&json!({"direction":a["direction"],"record_id":a["record_id"],"after":a["after"],"limit":limit})),
- "update_record"=>client.patch(record()?).json(&json!({"request_id":a["request_id"],"expected_revision":a["expected_revision"],"values":a["values"]})),
- _=>return None
- })
+    // Only append validated path segments to the configured origin.
+    let mut url = origin.clone();
+    {
+        let mut path = url.path_segments_mut().ok()?;
+        path.clear()
+            .extend(["api", "v1", "workspaces", &ws.to_string()]);
+        match name {
+            "list_tables" => {
+                path.push("tables");
+            }
+            "get_relationship_graph" => {
+                path.extend(["relationships", "graph"]);
+            }
+            "query_related" => {
+                path.extend([
+                    "relationships",
+                    &uuid(&a["relationship_id"])?.to_string(),
+                    "query",
+                ]);
+            }
+            "get_table" | "query_records" | "get_record" | "update_record" => {
+                path.extend(["tables", &uuid(&a["table_id"])?.to_string()]);
+                if name != "get_table" {
+                    path.push("records");
+                }
+                if matches!(name, "get_record" | "update_record") {
+                    path.push(&uuid(&a["record_id"])?.to_string());
+                }
+            }
+            _ => return None,
+        }
+    }
+    Some(match name {
+        "query_records" => {
+            url.query_pairs_mut().append_pair("limit", &limit.to_string());
+            if let Some(after) = uuid(&a["after"]) {
+                url.query_pairs_mut().append_pair("after", &after.to_string());
+            }
+            client.get(url)
+        }
+        "query_related" => client.post(url).json(&json!({
+            "direction":a["direction"], "record_id":a["record_id"], "after":a["after"], "limit":limit
+        })),
+        "update_record" => client.patch(url).json(&json!({
+            "request_id":a["request_id"], "expected_revision":a["expected_revision"], "values":a["values"]
+        })),
+        _ => client.get(url),
+    })
 }

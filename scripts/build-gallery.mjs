@@ -26,13 +26,15 @@ for (const file of ["arcavin-dark.svg", "arcavin-light.svg", "favicon.svg", "app
   html = html.replaceAll("/" + file, embedded);
   js = js.replaceAll("/" + file, embedded);
 }
+const entry = '<script type="module" src="/src/gallery/main.tsx"></script>';
+if (html.split(entry).length !== 2) throw Error("Expected one gallery entry point");
 await mkdir("mockup/studio/dist", { recursive: true });
 await writeFile(
   "mockup/studio/dist/gallery.html",
   html
     .replace("</head>", () => "<style>" + css + "</style></head>")
     .replace(
-      /<script .*?<\/script>/,
+      entry,
       () =>
         "<script>" + js.replaceAll(/<\/script/gi, "<\\/script") + "</script>",
     ),

@@ -1,6 +1,6 @@
 // Audit the working tree too, including untracked files and generated releases.
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync, lstatSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, openSync, closeSync, fstatSync, constants } from "node:fs";
 import { join } from "node:path";
 import assert from "node:assert/strict";
 
@@ -44,8 +44,15 @@ for (const dir of ["apps/web/dist", "packages/themes/dist", ...readdirSync("mock
   if (existsSync(dir)) include(dir);
 }
 for (const path of paths) {
-  if (!existsSync(path) || !lstatSync(path).isFile()) continue;
-  scan(path, readFileSync(path, "latin1"));
+  let fd;
+  try {
+    fd = openSync(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
+    if (fstatSync(fd).isFile()) scan(path, readFileSync(fd, "latin1"));
+  } catch (error) {
+    if (!["ENOENT", "ELOOP"].includes(error.code)) throw error;
+  } finally {
+    if (fd !== undefined) closeSync(fd);
+  }
 }
 if (process.argv.includes("--docker")) {
   scan("Compose configuration", run("docker", "compose", "--profile", "*", "config"));
