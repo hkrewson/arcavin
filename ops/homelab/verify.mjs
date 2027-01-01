@@ -1,6 +1,6 @@
 import { fixtureFetch, readCredential, rehearsalOrigin, rehearsalSite } from "../../scripts/fixture-io.mjs";
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync } from "node:fs";
+import { json as readJson } from "node:stream/consumers";
 import { randomUUID } from "node:crypto";
 const [, , mode, source] = process.argv;
 const token = (site) =>
@@ -52,7 +52,6 @@ if (mode === "offline") {
 const me = await call("/me");
 root += "/workspaces/" + me.workspace_id;
 const cmd = (b) => ({ request_id: randomUUID(), ...b });
-const state = rehearsalSite(source) + "/expected.json";
 const preference = (p) => [
   { field_id: p.fields[1].id, width: 240, pinned: true },
   { field_id: p.fields[0].id, width: 156, pinned: false },
@@ -120,20 +119,13 @@ if (mode === "seed") {
     "/relationships/" + platform.id + "/links",
     cmd({ parent_record: parent.id, child_record: child.id }),
   );
-  writeFileSync(
-    state,
-    JSON.stringify({
-      p,
-      c,
-      parent,
-      create,
-      child,
-      graph: await call("/relationships/graph"),
-    }),
-    { flag: "wx", mode: 0o600 },
-  );
+  // The rehearsal holds this synthetic reference data in memory between stages.
+  process.stdout.write(JSON.stringify({
+    p, c, parent, create, child,
+    graph: await call("/relationships/graph"),
+  }));
 } else if (mode === "reconnected") {
-  const { p, parent, create } = JSON.parse(readFileSync(state));
+  const { p, parent, create } = await readJson(process.stdin);
   const path = "/tables/" + p.id + "/records";
   assert.deepEqual(await call(path, create), parent);
   assert.equal((await call(path)).records.length, 1);
@@ -167,7 +159,7 @@ if (mode === "seed") {
     (await fixtureFetch(api + "/me", { headers: auth(token(source)) })).status,
     401,
   );
-  const { p, c, parent, child, graph } = JSON.parse(readFileSync(state));
+  const { p, c, parent, child, graph } = await readJson(process.stdin);
   assert.deepEqual(await call("/relationships/graph"), graph);
   const mirror = (await call("/tables")).find((t) => t.name === "Warehouse");
   const rows = await call("/tables/" + mirror.id + "/records");

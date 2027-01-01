@@ -41,7 +41,7 @@ jobs:
       - name: Validate workflows
         run: |
           actionlint
-          shellcheck scripts/ci/*.sh scripts/acceptance-archive.sh ops/homelab/build.sh
+          shellcheck scripts/ci/*.sh scripts/acceptance-archive.sh ops/homelab/build.sh ops/homelab/rehearse.sh
           node --test scripts/ci/image-policy.test.mjs scripts/fixture-io.test.mjs
       - name: Scan history for secrets
         run: gitleaks git --redact --no-banner --log-opts="--all" .
