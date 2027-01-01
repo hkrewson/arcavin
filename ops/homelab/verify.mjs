@@ -1,27 +1,28 @@
+import { fixtureFetch, readCredential, rehearsalOrigin, rehearsalSite } from "../../scripts/fixture-io.mjs";
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync } from "node:fs";
+import { json as readJson } from "node:stream/consumers";
 import { randomUUID } from "node:crypto";
 const [, , mode, source] = process.argv;
 const token = (site) =>
-  readFileSync(".local/lab-" + site + "/access/owner.token", "utf8").trim();
-const origin = "https://" + process.env.STUDIO_BIND;
-const home = await fetch(origin);
+  readCredential(rehearsalSite(site) + "/access/owner.token");
+const origin = rehearsalOrigin();
+const home = await fixtureFetch(origin);
 assert.equal(home.status, 200);
 assert.match(
   home.headers.get("content-security-policy"),
   /frame-ancestors 'none'/,
 );
 const asset = (await home.text()).match(/src="(\/assets\/[^"]+\.js)"/)[1];
-assert.equal((await fetch(origin + asset)).status, 200);
+assert.equal((await fixtureFetch(origin + asset)).status, 200);
 const auth = (t) => ({
   authorization: "Bearer " + t,
   "content-type": "application/json",
 });
 const api = origin + "/api/v1";
-assert.equal((await fetch(api + "/me")).status, 401);
+assert.equal((await fixtureFetch(api + "/me")).status, 401);
 let root = api;
 async function call(path, body, method = body ? "POST" : "GET") {
-  const res = await fetch(root + path, {
+  const res = await fixtureFetch(root + path, {
     method,
     headers: auth(token(process.env.ARCAVIN_SITE)),
     body: body && JSON.stringify(body),
@@ -31,7 +32,7 @@ async function call(path, body, method = body ? "POST" : "GET") {
 }
 if (mode === "offline") {
   const started = performance.now();
-  const ready = await fetch(origin + "/health/ready", {
+  const ready = await fixtureFetch(origin + "/health/ready", {
     signal: AbortSignal.timeout(5000),
   });
   assert.equal(ready.status, 503);
@@ -41,7 +42,7 @@ if (mode === "offline") {
     Math.round(performance.now() - started),
     "ms",
   );
-  const result = await fetch(api + "/me", {
+  const result = await fixtureFetch(api + "/me", {
     headers: auth(token(source)),
     signal: AbortSignal.timeout(5000),
   });
@@ -51,7 +52,6 @@ if (mode === "offline") {
 const me = await call("/me");
 root += "/workspaces/" + me.workspace_id;
 const cmd = (b) => ({ request_id: randomUUID(), ...b });
-const state = ".local/lab-" + source + "/expected.json";
 const preference = (p) => [
   { field_id: p.fields[1].id, width: 240, pinned: true },
   { field_id: p.fields[0].id, width: 156, pinned: false },
@@ -119,19 +119,13 @@ if (mode === "seed") {
     "/relationships/" + platform.id + "/links",
     cmd({ parent_record: parent.id, child_record: child.id }),
   );
-  writeFileSync(
-    state,
-    JSON.stringify({
-      p,
-      c,
-      parent,
-      create,
-      child,
-      graph: await call("/relationships/graph"),
-    }),
-  );
+  // The rehearsal holds this synthetic reference data in memory between stages.
+  process.stdout.write(JSON.stringify({
+    p, c, parent, create, child,
+    graph: await call("/relationships/graph"),
+  }));
 } else if (mode === "reconnected") {
-  const { p, parent, create } = JSON.parse(readFileSync(state));
+  const { p, parent, create } = await readJson(process.stdin);
   const path = "/tables/" + p.id + "/records";
   assert.deepEqual(await call(path, create), parent);
   assert.equal((await call(path)).records.length, 1);
@@ -162,10 +156,10 @@ if (mode === "seed") {
   );
 } else {
   assert.equal(
-    (await fetch(api + "/me", { headers: auth(token(source)) })).status,
+    (await fixtureFetch(api + "/me", { headers: auth(token(source)) })).status,
     401,
   );
-  const { p, c, parent, child, graph } = JSON.parse(readFileSync(state));
+  const { p, c, parent, child, graph } = await readJson(process.stdin);
   assert.deepEqual(await call("/relationships/graph"), graph);
   const mirror = (await call("/tables")).find((t) => t.name === "Warehouse");
   const rows = await call("/tables/" + mirror.id + "/records");
@@ -204,7 +198,7 @@ if (mode === "seed") {
       [child.id],
     );
   }
-  const bad = await fetch(root + "/tables/" + c.id + "/records", {
+  const bad = await fixtureFetch(root + "/tables/" + c.id + "/records", {
     method: "POST",
     headers: auth(token(process.env.ARCAVIN_SITE)),
     body: JSON.stringify(cmd({ values: { [c.fields[0].id]: randomUUID() } })),

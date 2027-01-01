@@ -4,7 +4,9 @@ set -euo pipefail
 docker tag arcavin-server:ci arcavin-dev-api
 docker tag arcavin-server:ci arcavin-mcp:test
 docker tag arcavin-script-runner:ci arcavin-script-runner:local
-mkdir -p .local
+mkdir -p .local "${RUNNER_TEMP:?}/web"
+git checkout-index --all --prefix="$RUNNER_TEMP/web/"
+export COMPOSE_FILE=compose.yaml:scripts/ci/compose.yaml
 npm ci
 npx playwright install --with-deps chromium webkit firefox
 docker compose up --no-build -d --wait --wait-timeout 180

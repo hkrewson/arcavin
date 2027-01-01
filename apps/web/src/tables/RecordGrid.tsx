@@ -14,7 +14,7 @@ import { destination } from "./gridKeys";
 import { createPortal } from "react-dom";
 import { BatchTools } from "./BatchTools";
 import { parse, ruleIssue } from "./csv";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { FieldView, ManagedTable, RecordView } from "@arcavin/api-client";
 import {
   FieldDialog,
@@ -213,6 +213,16 @@ export function RecordGrid({
   const [target, setTarget] = useState<number>();
   const dragging = useRef<number | undefined>(undefined);
   const committing = useRef(false);
+  const [restoreEditor, setRestoreEditor] = useState(false);
+  // A failed save may resolve before React re-enables the draft input.
+  useLayoutEffect(() => {
+    if (!restoreEditor || busy) return;
+    setRestoreEditor(false);
+    if (draft)
+      grid.current
+        ?.querySelector<HTMLElement>(".editing :is(input,select)")
+        ?.focus();
+  }, [restoreEditor, busy, draft]);
   const writable = (f: FieldView) =>
     write && !f.read_only && !f.source_column && f.kind !== "formula";
   function fitColumn(i: number) {
@@ -300,11 +310,7 @@ export function RecordGrid({
         setDraft(undefined);
         if (move) requestAnimationFrame(() => focus(...move));
       } else if (draft) {
-        requestAnimationFrame(() =>
-          grid.current
-            ?.querySelector<HTMLElement>(".editing :is(input,select)")
-            ?.focus(),
-        );
+        setRestoreEditor(true);
       }
     } finally {
       committing.current = false;
