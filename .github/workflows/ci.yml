@@ -167,10 +167,10 @@ jobs:
         with:
           artifact-ids: ${{ needs.containers.outputs.artifact }}
           merge-multiple: true
-          path: images
+          path: ${{ runner.temp }}/images
       - &load
         name: Verify and load the scanned archives
-        working-directory: images
+        working-directory: ${{ runner.temp }}/images
         run: |
           sha256sum --check SHA256SUMS
           for name in server studio script-runner; do
