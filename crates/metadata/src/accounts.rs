@@ -1,6 +1,6 @@
 use crate::identity::{new_secret, token_hash};
 use crate::*;
-use argon2::{Argon2, PasswordHash, PasswordHasher, PasswordVerifier, password_hash::SaltString};
+use argon2::{Argon2, PasswordHash, PasswordHasher, PasswordVerifier};
 use serde::{Deserialize, Serialize};
 use std::path::Path;
 use utoipa::ToSchema;
@@ -27,9 +27,8 @@ fn strong(v: &str) -> bool {
 fn encode(value: &str) -> ResultOf<String> {
     let mut bytes = [0; 16];
     getrandom::fill(&mut bytes).map_err(|_| ServiceError::Unavailable)?;
-    let salt = SaltString::encode_b64(&bytes).map_err(|_| ServiceError::Unavailable)?;
     Argon2::default()
-        .hash_password(value.as_bytes(), &salt)
+        .hash_password_with_salt(value.as_bytes(), &bytes)
         .map(|h| h.to_string())
         .map_err(|_| ServiceError::Unavailable)
 }
@@ -406,7 +405,12 @@ mod tests {
         assert!(username("name@host").is_err());
         assert!(!strong("short"));
         let value = "a correct test phrase!";
+        // Generated with argon2 0.5.3 and a fixed test salt before the upgrade.
+        let previous = "$argon2id$v=19$m=19456,t=2,p=1$dGVzdC1sZWdhY3ktc2FsdA$acuEqVB8+i/4AvENtqG+DjiB8EndS4Snlmscg9s3YJw";
+        assert!(matches_password(value, previous));
+        assert!(!matches_password("invalid", previous));
         let hash = encode(value).unwrap();
+        assert_ne!(hash, encode(value).unwrap());
         assert!(hash.starts_with("$argon2id$"));
         assert!(matches_password(value, &hash));
         assert!(!matches_password("invalid", &hash));
