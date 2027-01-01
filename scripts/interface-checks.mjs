@@ -1,3 +1,4 @@
+import { fixtureFetch } from "./fixture-io.mjs";
 import { randomUUID } from "node:crypto";
 import { expect } from "@playwright/test";
 
@@ -7,7 +8,7 @@ export async function checkInterfaces(url, token, owner, table) {
     "Content-Type": "application/json",
   };
   const post = (body) =>
-    fetch(url, { method: "POST", headers, body: JSON.stringify(body) });
+    fixtureFetch(url, { method: "POST", headers, body: JSON.stringify(body) });
   const title = table.fields.find((f) => f.name === "Project").id;
   const hidden = table.fields.find((f) => f.name === "Monthly budget").id;
   const payload = {
@@ -46,8 +47,8 @@ export async function checkInterfaces(url, token, owner, table) {
   ).toBe(409);
   const other = { ...headers, Authorization: "Bearer " + owner };
   const history = url + "/" + receipt.id;
-  expect(await (await fetch(url, { headers: other })).json()).toEqual([]);
-  expect(await (await fetch(history, { headers: other })).json()).toEqual([]);
+  expect(await (await fixtureFetch(url, { headers: other })).json()).toEqual([]);
+  expect(await (await fixtureFetch(history, { headers: other })).json()).toEqual([]);
   const update = {
     ...payload,
     id: receipt.id,
@@ -56,7 +57,7 @@ export async function checkInterfaces(url, token, owner, table) {
   };
   expect(
     (
-      await fetch(url, {
+      await fixtureFetch(url, {
         method: "POST",
         headers: other,
         body: JSON.stringify(update),
@@ -69,18 +70,18 @@ export async function checkInterfaces(url, token, owner, table) {
   ]);
   expect(race.map((r) => r.status).sort()).toEqual([200, 409]);
   expect(
-    (await (await fetch(history, { headers })).json()).map(
+    (await (await fixtureFetch(history, { headers })).json()).map(
       (row) => row.version,
     ),
   ).toEqual([2, 1]);
   expect(
-    (await (await fetch(history + "?before=2", { headers })).json()).map(
+    (await (await fixtureFetch(history + "?before=2", { headers })).json()).map(
       (row) => row.version,
     ),
   ).toEqual([1]);
   return async () => {
     for (const path of [url, history])
-      expect([403, 404]).toContain((await fetch(path, { headers })).status);
+      expect([403, 404]).toContain((await fixtureFetch(path, { headers })).status);
     expect([403, 404]).toContain((await post(payload)).status);
   };
 }

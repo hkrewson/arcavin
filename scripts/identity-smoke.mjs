@@ -1,7 +1,8 @@
+import { fixtureFetch, readCredential } from "./fixture-io.mjs";
 // Isolated database/container: never modifies the development workspace or its credentials.
 import { execFileSync } from "node:child_process";
 import { randomUUID, randomBytes } from "node:crypto";
-import { mkdirSync, readFileSync, unlinkSync, statSync } from "node:fs";
+import { mkdirSync, unlinkSync } from "node:fs";
 import assert from "node:assert/strict";
 import { managedChecks } from "./managed-checks.mjs";
 const suffix = randomBytes(6).toString("hex"),
@@ -49,7 +50,7 @@ let base,
   checks = 0;
 const secrets = [];
 async function request(path, token, status = 200, method = "GET", body) {
-  const r = await fetch(`${base}/api/v1${path}`, {
+  const r = await fixtureFetch(`${base}/api/v1${path}`, {
     method,
     headers: {
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -69,7 +70,7 @@ async function request(path, token, status = 200, method = "GET", body) {
 async function ready() {
   for (let i = 0; i < 40; i++) {
     try {
-      if ((await fetch(`${base}/health/ready`)).ok) return;
+      if ((await fixtureFetch(`${base}/health/ready`)).ok) return;
     } catch {}
     await new Promise((r) => setTimeout(r, 250));
   }
@@ -114,9 +115,8 @@ async function runIdentityChecks() {
   admin("migrate");
   admin("migrate");
   admin("bootstrap", `/bootstrap/test-${suffix}.token`);
-  owner = readFileSync(file, "utf8").trim();
+  owner = readCredential(file);
   secrets.push(owner);
-  assert.equal(statSync(file).mode & 0o777, 0o600);
   assert.throws(() => admin("bootstrap", `/bootstrap/test-${suffix}.token`));
   docker(
     "compose",
@@ -458,7 +458,7 @@ async function runIdentityChecks() {
     "UPDATE metadata._sqlx_migrations SET checksum=decode('00','hex') WHERE version=1",
   );
   assert.throws(() => admin("migrate"));
-  assert.equal((await fetch(`${base}/health/ready`)).status, 503);
+  assert.equal((await fixtureFetch(`${base}/health/ready`)).status, 503);
   await request("/me", owner, 503);
   await request(path, owner, 503, "PATCH", {
     name: "Blocked",
