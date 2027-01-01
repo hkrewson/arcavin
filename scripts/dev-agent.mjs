@@ -1,13 +1,14 @@
+import { fixtureFetch, fixtureId, readCredential } from "./fixture-io.mjs";
 // Provisions only the local synthetic source. Owner credentials never leave localhost.
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, writeFileSync, constants } from "node:fs";
 import { resolve } from "node:path";
 import { createPki, fingerprint, writeAgentConfig } from "./agent-pki.mjs";
 const root = resolve(".local/agents"),
   base = `http://127.0.0.1:${process.env.ARCAVIN_API_PORT || 8080}`;
-const owner = readFileSync(".local/owner.token", "utf8").trim();
+const owner = readCredential(".local/owner.token");
 async function api(path, method = "GET", body) {
-  const r = await fetch(base + "/api/v1" + path, {
+  const r = await fixtureFetch(base + "/api/v1" + path, {
     method,
     headers: {
       Authorization: `Bearer ${owner}`,
@@ -29,7 +30,7 @@ try {
   const agents = await api(ws + "/agents");
   let agent = agents.find((a) => a.name === "Development agent");
   let token = existsSync(root + "/agent/enrollment.token")
-    ? readFileSync(root + "/agent/enrollment.token", "utf8").trim()
+    ? readCredential(root + "/agent/enrollment.token", "ave")
     : "";
   if (agent) {
     if (agent.certificate_sha256 !== cert || agent.revoked_at)
@@ -84,14 +85,14 @@ try {
     root + "/fixture.json",
     JSON.stringify(
       {
-        workspace_id: me.workspace_id,
-        agent_id: agent.id,
-        source_id: source.id,
+        workspace_id: fixtureId(me.workspace_id),
+        agent_id: fixtureId(agent.id),
+        source_id: fixtureId(source.id),
       },
       null,
       2,
     ) + "\n",
-    { mode: 0o600 },
+    { mode: 0o600, flag: constants.O_WRONLY | constants.O_CREAT | constants.O_TRUNC | constants.O_NOFOLLOW },
   );
   console.log(
     "Development agent enrolled over mTLS. Synthetic PostgreSQL source registered. IDs are in .local/agents/fixture.json; private keys and enrollment token remain in .local.",

@@ -4,12 +4,18 @@ The [workflow](../.github/workflows/ci.yml) runs on GitHub-hosted Linux x64 runn
 
 | Event | Checks | GHCR publication |
 | --- | --- | --- |
-| Branch push or pull request | Code quality, browser tests and security | No |
-| Monday at 07:17 UTC on the default branch | All checks plus production images, recovery rehearsal and integration suites | No |
-| Manual **Run workflow** | Same full run | No |
-| Push a version tag such as `v0.1.0-alpha.88` or `v1.0.0` | Same full run with tag validation | Only after the required jobs pass |
+| Branch push (except `dependabot/**`) or pull request | Code quality, browser tests and security | No |
+| Monday at 07:17 UTC on the default branch | All checks plus production images, recovery rehearsal and integration suites | Next alpha if main has changed |
+| Manual **Run workflow** | Same full run | Only with **Publish the next alpha** selected on main |
+| Push a version tag such as `v0.1.0-alpha.89` or `v1.0.0` | Same full run with tag validation | Only after the required jobs pass |
 
-## Before the first release
+## Weekly and on-demand alphas
+
+The first automatic tag is `v0.1.0-alpha.89`. Each new main commit eligible at release time receives the next number above the largest existing alpha in this series. Weekly builds still validate unchanged code. The alpha job skips already tagged commits, checks for open code scanning alerts when CodeQL runs, and refuses to tag a stale main commit. Only this job requests contents write permission. Allow the workflow to create alpha tags under any tag rules.
+
+The same workflow publishes the tested archives using the new tag. If publication fails after tagging, rerun the failed publication job while its artifact is available. Check all three package digests before deployment. Stable tags remain manual. The weekly workflow never deploys to a host.
+
+## Repository setup
 
 1. Enable Actions for the repository and allow the pinned GitHub actions. Keep normal workflow permissions read-only. Only the publication job requests package write access. The repository's GitHub token handles GHCR login. If the package names already exist, verify that the repository has write access to them.
 2. Protect the default branch and restrict creation, updates and deletion of `v*` tags to release maintainers. Tag reviewed commits from the protected branch. The workflow runs from the tagged commit.

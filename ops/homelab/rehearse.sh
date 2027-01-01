@@ -27,7 +27,7 @@ openssl rand 32 > "$ARCAVIN_BACKUP_KEY"
 "$lab" up
 verify() { NODE_EXTRA_CA_CERTS="$site/tls/server.crt" node ops/homelab/verify.mjs "$1" "$src"; }
 sql() { "$lab" compose exec -T database psql -XqAt -U arcavin_bootstrap -d arcavin -v ON_ERROR_STOP=1 "$@"; }
-verify seed
+expected=$(verify seed)
 for service in database worker api; do
  [[ $(docker inspect -f '{{len .HostConfig.PortBindings}}' "$("$lab" compose ps -q "$service")") == 0 ]]
 done
@@ -52,7 +52,7 @@ verify offline
 "$lab" compose up -d --wait database
 curl -fsS --retry 8 --retry-delay 1 --retry-all-errors --cacert "$site/tls/server.crt" "https://$STUDIO_BIND/health/ready" >/dev/null
 [[ $(docker inspect -f '{{.State.StartedAt}}' "$api_id") == "$api_started" ]]
-verify reconnected
+printf '%s' "$expected" | verify reconnected
 echo 'Crash recovery, retry receipts, role and container restrictions passed.'
 "$lab" compose stop worker
 sql < ops/homelab/seed.sql
@@ -85,9 +85,10 @@ AND NOT EXISTS (SELECT FROM metadata.agents WHERE enrolled_at IS NOT NULL)
 AND (SELECT count(*) FROM metadata.agent_jobs WHERE status='cancelled')=1
 AND EXISTS (SELECT FROM metadata.calculation_jobs WHERE lease_token IS NULL AND completed_generation<generation)") == t ]]
 "$lab" up
-verify restored
+printf '%s' "$expected" | verify restored
+unset expected
 echo "Restore through verified HTTPS read/write took $((SECONDS-started)) seconds."
-for i in {1..20}; do
+for _ in {1..20}; do
  [[ $(sql -c 'SELECT count(*) FROM metadata.calculation_jobs WHERE completed_generation<generation') == 0 ]] && break
  sleep 1
 done
@@ -106,7 +107,7 @@ WITH sample AS (
 )
 INSERT INTO metadata.automation_runs(automation_id,version,origin) SELECT id,1,'manual' FROM sample;
 SQL
-for i in {1..15}; do
+for _ in {1..15}; do
  [[ $(sql -c "SELECT count(*) FROM metadata.automation_runs WHERE state='queued'") == 0 ]] && break
  sleep 1
 done
@@ -117,7 +118,9 @@ done
  WHERE a.name='Scheduled check' AND a.script IS NOT NULL AND r.state='cancelled' AND r.reason='restore_cancelled')") == t ]]
 echo 'Restored script and three webhook states remain quarantined. Fresh isolated script passed.'
 
-export RUN_UID=$(id -u) RUN_GID=$(id -g) AGENT_DIR="$PWD/$site/agent"
+RUN_UID=$(id -u)
+RUN_GID=$(id -g)
+export RUN_UID RUN_GID AGENT_DIR="$PWD/$site/agent"
 export GATEWAY_BIND=127.0.0.1:19444
 remote() { docker compose -p "arcavin-remote-$tag" -f ops/homelab/agent.yaml -f ops/homelab/remote-test.yaml "$@"; }
 remote_check() { NODE_EXTRA_CA_CERTS="$site/tls/server.crt" node ops/homelab/remote-test.mjs "$1"; }
