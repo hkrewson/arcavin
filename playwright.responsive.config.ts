@@ -10,6 +10,10 @@ export default defineConfig({
       process.env["ARCAVIN_" + browserName.toUpperCase() + "_PATH"];
     return {
       name: browserName,
+      // Limit concurrent WebKit processes on shared Linux runners.
+      ...(process.env.CI && browserName === "webkit"
+        ? { workers: 1, timeout: 60_000 }
+        : {}),
       use: { browserName, launchOptions: { executablePath } },
     };
   }),

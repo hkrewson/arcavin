@@ -196,16 +196,7 @@ export async function pairAcceptance(
     sourceSql("UPDATE volumes SET pages=999 WHERE id=2");
     await start();
     assert(Number(sql("SELECT count(*) FROM metadata.sync_staging")) > 0);
-    execFileSync("bash", [
-      "-eo",
-      "pipefail",
-      "-c",
-      'docker compose exec -T database pg_dump -U arcavin_bootstrap -d "$1" -Fc | node ops/homelab/archive.mjs encrypt "$2" "$3"',
-      "archive",
-      db,
-      key,
-      archive,
-    ]);
+    execFileSync("bash", ["scripts/acceptance-archive.sh", db]);
     console.log("Encrypted staged pair archived.");
   }
 }
