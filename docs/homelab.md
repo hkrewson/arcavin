@@ -34,7 +34,7 @@ The gateway is opt-in. Install its own server chain, private key and client trus
 For [automatic registration](agents.md#p275-01--automatic-connection-registration), keep source definitions in the optional agent environment file. On each remote host load the matching Rust image, set ARCAVIN_IMAGE, and set AGENT_DIR to an absolute private directory containing config.json, the trust root, client identity, enrollment token and source URL files. Use paths under `/agent` in config.json. Use a read-only source role, explicit table allowlist and `allow_plaintext: false`. Ensure the configured names resolve from the container and the source certificate is trusted. No Docker socket or incoming agent port is required.
 
 ```sh
-RUN_UID=$(id -u) RUN_GID=$(id -g) docker compose -f ops/homelab/agent.yaml up -d
+bash ops/homelab/agent-up.sh
 ```
 
 ## Back up

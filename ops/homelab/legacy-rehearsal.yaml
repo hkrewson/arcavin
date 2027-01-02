@@ -1,0 +1,12 @@
+# Only for restoring pre-SEC-03B images on disposable rollback projects.
+services:
+  admin:
+    entrypoint: [/bin/sh, /launch.sh]
+    volumes:
+      - ./launch.sh:/launch.sh:ro
+  api:
+    entrypoint: [/bin/sh, /launch.sh]
+    volumes:
+      - ./launch.sh:/launch.sh:ro
+    healthcheck:
+      test: ["CMD","curl","-fsS","http://127.0.0.1:8080/health/ready"]

@@ -154,7 +154,7 @@ export async function resourceChecks(context) {
     const captureToStagedMs = Math.round(performance.now() - start);
     const agentPeakKiB = agents.map((agent) =>
       Number(
-        docker("exec", agent, "cat", "/proc/1/status").match(
+        docker("exec", agent, "/usr/local/bin/arcavin-runtime", "agent-status").match(
           /VmHWM:\s+(\d+)/,
         )[1],
       ),

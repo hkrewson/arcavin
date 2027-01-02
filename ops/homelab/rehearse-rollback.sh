@@ -31,7 +31,7 @@ verify_restore() {
 }
 api() {
   { printf 'Authorization: Bearer '; cat "$site/access/owner.token"; echo; } |
-    "$lab" compose exec -T api curl -fsS -H @- "http://127.0.0.1:8080/api/v1/$1" "${@:2}"
+    bash ops/homelab/rehearsal-curl.sh -fsS -H @- "http://127.0.0.1:8080/api/v1/$1" "${@:2}"
 }
 check_layout() {
   local row ws table field url request

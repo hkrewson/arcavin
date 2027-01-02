@@ -81,7 +81,7 @@ services:
       migrate:
         condition: service_completed_successfully
     healthcheck:
-      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8080/health/ready"]
+      test: ["CMD", "/usr/local/bin/arcavin-runtime", "ready"]
       interval: 5s
       timeout: 4s
       retries: 12

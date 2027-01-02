@@ -261,7 +261,7 @@ export async function scheduleBaseline(ctx) {
       );
       record.workerPeakBytes = peak;
       record.agentPeakKiB = Number(
-        docker("exec", agent, "cat", "/proc/1/status").match(
+        docker("exec", agent, "/usr/local/bin/arcavin-runtime", "agent-status").match(
           /VmHWM:\s+(\d+)/,
         )[1],
       );

@@ -11,9 +11,8 @@ x-runtime: &runtime
     driver: local
     options: {max-size: "10m", max-file: "3"}
   networks: [private]
-  entrypoint: [/bin/sh, /launch.sh]
+  entrypoint: [/usr/local/bin/arcavin-runtime]
   volumes:
-    - ./launch.sh:/launch.sh:ro
     - ${SITE}/app:/password:ro
   depends_on:
     database: {condition: service_healthy}
@@ -42,7 +41,6 @@ services:
     profiles: [tools]
     restart: "no"
     volumes:
-      - ./launch.sh:/launch.sh:ro
       - ${SITE}/migrator:/password:ro
       - ${SITE}/access:/access
     command: [arcavin-admin, migrate]
@@ -58,7 +56,7 @@ services:
       ARCAVIN_MYSQL_SNAPSHOTS: ${ARCAVIN_MYSQL_SNAPSHOTS:-false}
       ARCAVIN_SQLITE_SNAPSHOTS: ${ARCAVIN_SQLITE_SNAPSHOTS:-false}
     healthcheck:
-      test: ["CMD","curl","-fsS","http://127.0.0.1:8080/health/ready"]
+      test: ["CMD","/usr/local/bin/arcavin-runtime","ready"]
       interval: 3s
       timeout: 4s
       retries: 20
@@ -91,7 +89,7 @@ services:
         target: /ipc
         bind: {create_host_path: false}
     healthcheck:
-      test: ["CMD-SHELL", "test -S /ipc/runner.sock"]
+      test: ["CMD", "/usr/local/bin/node", "-e", "process.exit(require('node:fs').statSync('/ipc/runner.sock').isSocket()?0:1)"]
       interval: 3s
       timeout: 2s
       retries: 10
@@ -100,7 +98,6 @@ services:
     profiles: [scripts]
     command: [arcavin-worker, --scripts]
     volumes:
-      - ./launch.sh:/launch.sh:ro
       - ${SITE}/app:/password:ro
       - ${SITE}/script-ipc:/ipc:ro
     depends_on:
@@ -115,7 +112,6 @@ services:
     environment:
       ARCAVIN_WEBHOOK_ROUTES_FILE: /webhooks/routes.json
     volumes:
-      - ./launch.sh:/launch.sh:ro
       - ${SITE}/app:/password:ro
       - type: bind
         source: ${SITE}/webhooks
@@ -134,7 +130,6 @@ services:
       ARCAVIN_TLS_KEY_FILE: /tls/server.key
       ARCAVIN_CLIENT_CA_FILE: /tls/ca.crt
     volumes:
-      - ./launch.sh:/launch.sh:ro
       - ${SITE}/app:/password:ro
       - ${SITE}/gateway:/tls:ro
   studio:

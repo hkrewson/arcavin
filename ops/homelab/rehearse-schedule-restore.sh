@@ -44,7 +44,7 @@ if [[ $mode == pair ]]; then
   "$lab" compose up --wait -d api
   ws=$(sql "SELECT id FROM metadata.workspaces")
   { printf 'Authorization: Bearer '; cat "$site/access/owner.token"; echo; } |
-    "$lab" compose exec -T api curl -fsS -H @- "http://127.0.0.1:8080/api/v1/workspaces/$ws/sync/pairs" |
+    bash ops/homelab/rehearsal-curl.sh -fsS -H @- "http://127.0.0.1:8080/api/v1/workspaces/$ws/sync/pairs" |
     node -e 'const {enabled,pairs}=JSON.parse(require("node:fs").readFileSync(0));
       if (!enabled || pairs.length!==1 || pairs[0].capture_mode!=="separate" || pairs[0].interval_minutes!==null || pairs[0].next_run_at!==null)
         throw Error("Expected one manual pair")'
@@ -61,7 +61,7 @@ else
   "$lab" compose up --wait -d api
   ws=$(sql "SELECT id FROM metadata.workspaces")
   { printf 'Authorization: Bearer '; cat "$site/access/owner.token"; echo; } |
-    "$lab" compose exec -T api curl -fsS -H @- "http://127.0.0.1:8080/api/v1/workspaces/$ws/sync/health" |
+    bash ops/homelab/rehearsal-curl.sh -fsS -H @- "http://127.0.0.1:8080/api/v1/workspaces/$ws/sync/health" |
     node -e 'const [h]=JSON.parse(require("node:fs").readFileSync(0));
       const m=h.mirror;
       if (m.enabled || m.next_run_at || m.schedule_transfer!=="large" || !m.incremental ||

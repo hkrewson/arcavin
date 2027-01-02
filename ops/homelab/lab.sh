@@ -7,7 +7,22 @@ export RUN_UID=$(id -u) RUN_GID=$(id -g)
 name=${ARCAVIN_SITE:-main}
 [[ $name =~ ^[a-z][a-z0-9-]{0,40}$ ]] || exit 2
 export SITE="$PWD/.local/lab-$name"
-dc() { docker compose -f ops/homelab/compose.yaml -p "arcavin-lab-$name" "$@"; }
+files=(-f ops/homelab/compose.yaml)
+if [[ $name == rollback-* && -n ${ARCAVIN_IMAGE:-} ]]; then
+  # Old rollback fixtures used a shell launcher and curl.
+  if [[ $(docker image inspect -f '{{index .Config.Labels "io.arcavin.runtime"}}' "$ARCAVIN_IMAGE") != native ]]; then
+    files+=(-f ops/homelab/legacy-rehearsal.yaml)
+  fi
+fi
+dc() { docker compose "${files[@]}" -p "arcavin-lab-$name" "$@"; }
+case ${1:-} in
+  prepare|backup) ;;
+  compose)
+    case " $* " in
+      *" up "*|*" run "*|*" create "*) dc --profile '*' config --format json | node ops/homelab/verify-image.mjs --compose ;;
+    esac ;;
+  *) dc --profile '*' config --format json | node ops/homelab/verify-image.mjs --compose ;;
+esac
 db() { dc exec -T database "$@"; }
 sql() { db psql -XqAt -v ON_ERROR_STOP=1 -U arcavin_bootstrap -d arcavin "$@"; }
 fresh() {

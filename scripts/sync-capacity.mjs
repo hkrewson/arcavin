@@ -164,10 +164,9 @@ export async function capacityChecks(ctx) {
         "-e",
         "DATABASE_URL=postgres://arcavin_app:local-app-only@database:5432/" + db,
         "--entrypoint",
-        "sh",
+        "/usr/local/bin/arcavin-runtime",
         "arcavin-dev-api",
-        "-ec",
-        "/usr/local/bin/arcavin-worker --sync-once >&2; cat /sys/fs/cgroup/memory.peak",
+        "worker-peak",
       ),
     );
   for (const driver of ["postgresql", "mysql", "sqlite"]) {
@@ -270,7 +269,7 @@ export async function capacityChecks(ctx) {
         ),
       );
       const rss = Number(
-        docker("exec", agent, "cat", "/proc/1/status").match(
+        docker("exec", agent, "/usr/local/bin/arcavin-runtime", "agent-status").match(
           /VmHWM:\s+(\d+)/,
         )[1],
       );

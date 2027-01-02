@@ -21,10 +21,9 @@ export function workerPeak({ docker, db, workerSettings = [] }) {
       "DATABASE_URL=postgres://arcavin_app:local-app-only@database:5432/" + db,
       ...workerSettings.flatMap((setting) => ["-e", setting]),
       "--entrypoint",
-      "sh",
+      "/usr/local/bin/arcavin-runtime",
       "arcavin-dev-api",
-      "-ec",
-      "/usr/local/bin/arcavin-worker --sync-once >&2; cat /sys/fs/cgroup/memory.peak",
+      "worker-peak",
     ),
   );
   assert(peak > 0);

@@ -48,6 +48,11 @@ jobs:
           actionlint
           shellcheck scripts/ci/*.sh scripts/acceptance-archive.sh ops/homelab/build.sh ops/homelab/rehearse.sh
           node --test scripts/ci/*.test.mjs scripts/fixture-io.test.mjs
+      - name: Check container builds and rendered deployment privileges
+        run: |
+          trivy config --misconfig-scanners dockerfile --file-patterns 'dockerfile:.*Dockerfile.api' \
+            --severity HIGH,CRITICAL --exit-code 1 ops
+          node scripts/ci/deployment-policy.mjs
       - name: Scan history for secrets
         run: gitleaks git --redact --no-banner --log-opts="--all" .
       - name: Audit locked Rust and npm dependencies
@@ -226,21 +231,74 @@ jobs:
       contents: read
       actions: read
       packages: write
+      id-token: write
+      attestations: write
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [server, studio, script-runner]
+    env:
+      IMAGE: ${{ matrix.image }}
+      VERSION: ${{ needs.alpha.outputs.tag || github.ref_name }}
     steps:
+      - *checkout
+      - *node
       - *download
       - *load
-      - name: Publish versioned images to GHCR
+      - name: Stage the scanned platform manifest
+        id: stage
         env:
-          VERSION: ${{ needs.alpha.outputs.tag || github.ref_name }}
           GHCR_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          trap 'docker logout ghcr.io' EXIT
-          for name in server studio script-runner; do
-            ref="ghcr.io/${GITHUB_REPOSITORY,,}-$name:$VERSION"
-            docker tag "arcavin-$name:ci" "$ref"
-            docker push "$ref"
-            echo "- $ref" >> "$GITHUB_STEP_SUMMARY"
+          repo="ghcr.io/${GITHUB_REPOSITORY,,}-$IMAGE"
+          ref="$repo:stage-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          docker tag "arcavin-$IMAGE:ci" "$ref"
+          docker push --platform linux/amd64 "$ref" | tee "$RUNNER_TEMP/push.log"
+          digest=$(awk '/digest: sha256:/ {print $3}' "$RUNNER_TEMP/push.log")
+          [[ $digest =~ ^sha256:[0-9a-f]{64}$ ]]
+          config=$(docker buildx imagetools inspect --raw "$repo@$digest" | jq -er '.config.digest')
+          jq -e --arg id "$config" 'any(.metadata.component.properties[];
+            .name == "aquasecurity:trivy:ImageID" and .value == $id)' "$RUNNER_TEMP/images/$IMAGE.cdx.json"
+          echo "repo=$repo" >> "$GITHUB_OUTPUT"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - name: Sign digest and build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ steps.stage.outputs.repo }}
+          subject-digest: ${{ steps.stage.outputs.digest }}
+          push-to-registry: true
+          create-storage-record: false
+      - name: Sign CycloneDX inventory for the same digest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ steps.stage.outputs.repo }}
+          subject-digest: ${{ steps.stage.outputs.digest }}
+          sbom-path: ${{ runner.temp }}/images/${{ matrix.image }}.cdx.json
+          push-to-registry: true
+          create-storage-record: false
+      - name: Verify both signatures before assigning the version tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ steps.stage.outputs.repo }}
+          DIGEST: ${{ steps.stage.outputs.digest }}
+        run: |
+          set -euo pipefail
+          export ARCAVIN_REVISION="$GITHUB_SHA" ARCAVIN_SOURCE_REF="$GITHUB_REF"
+          export ARCAVIN_IMAGE="$REPO@$DIGEST" SCRIPT_IMAGE="$REPO@$DIGEST" STUDIO_IMAGE="$REPO@$DIGEST"
+          for delay in 0 5 15 30; do
+            sleep "$delay"
+            if node ops/homelab/verify-image.mjs "$IMAGE"; then
+              docker buildx imagetools create --prefer-index=false -t "$REPO:$VERSION" "$REPO@$DIGEST"
+              actual=$(docker buildx imagetools inspect "$REPO:$VERSION" --format '{{.Manifest.Digest}}')
+              [[ $actual == "$DIGEST" ]]
+              echo "- $REPO:$VERSION → $REPO@$DIGEST ($GITHUB_REF at $GITHUB_SHA)" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
           done
+          exit 1
+      - if: always()
+        run: docker logout ghcr.io
