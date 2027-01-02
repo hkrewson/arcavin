@@ -242,7 +242,7 @@ export async function withRunner(db,test){
       "DATABASE_URL=postgres://arcavin_app:local-app-only@database:5432/" + db,
       "--entrypoint",
       "/usr/local/bin/arcavin-worker",
-      "arcavin-dev-api",
+      process.env.ARCAVIN_TEST_IMAGE ?? "arcavin-dev-api",
       "--script-once",
     );
   docker("volume", "create", name);

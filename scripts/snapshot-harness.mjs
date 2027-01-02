@@ -22,7 +22,7 @@ export function workerPeak({ docker, db, workerSettings = [] }) {
       ...workerSettings.flatMap((setting) => ["-e", setting]),
       "--entrypoint",
       "/usr/local/bin/arcavin-runtime",
-      "arcavin-dev-api",
+      process.env.ARCAVIN_TEST_IMAGE ?? "arcavin-dev-api",
       "worker-peak",
     ),
   );
@@ -52,7 +52,7 @@ export function snapshotHarness({
     ...settings.flatMap((setting) => ["-e", setting]),
     "--entrypoint",
     "/usr/local/bin/arcavin-worker",
-    "arcavin-dev-api",
+    process.env.ARCAVIN_TEST_IMAGE ?? "arcavin-dev-api",
     "--sync-once",
   ];
   const tick = (settings) => docker(...workerArgs(settings));

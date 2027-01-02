@@ -88,9 +88,12 @@ try {
   } else await runIdentityChecks();
 } catch (error) {
   // Child-process output may contain diagnostics; never dump tokens, requests, or captured buffers.
-  const detail = error.stderr
-    ? String(error.stderr).slice(-1500)
-    : error.message;
+  const detail = process.argv.includes("--incident")
+    ? "incident check failed at " +
+      (error.stack?.split("\n").find(line => line.trim().startsWith("at ") && line.includes("scripts/"))?.trim() ?? "fixture startup")
+    : error.stderr
+      ? String(error.stderr).slice(-1500)
+      : error.message;
   console.error(
     `Identity integration failed after ${checks} API checks: ` +
       secrets.reduce((s, token) => s.replaceAll(token, "[REDACTED]"), detail),
@@ -127,6 +130,8 @@ async function runIdentityChecks() {
     "--name",
     container,
     "-e",
+    "ARCAVIN_STUDIO_ORIGIN=http://localhost:5182",
+    "-e",
     "ARCAVIN_PAIR_SNAPSHOTS=" + process.argv.includes("--pair-protocol"),
     "-e",
     "ARCAVIN_MIRROR_PAIRS=" + (process.argv.includes("--mirror-pairs") || process.argv.includes("--pair-reports") || process.argv.includes("--pair-full") || process.argv.includes("--pair-incremental")),
@@ -160,6 +165,7 @@ async function runIdentityChecks() {
       db,
       base,
       admin,
+      container,
       sql,
       owner,
       me,
@@ -217,6 +223,8 @@ async function runIdentityChecks() {
       sql,
       issue,
       edit,
+      view,
+      service,
     });
   const restartPhase = ["--phase-two", "--phase-five", "--phase-six"].find(
     (flag) => process.argv.includes(flag),
@@ -244,6 +252,10 @@ async function runIdentityChecks() {
   }
   if (process.argv.includes("--phase-six-browser"))
     return (await import("./phase-six-browser.mjs")).checkBoard({base,owner,path,request,viewer,reader:view.token});
+  if (process.argv.includes("--authorization"))
+    return (await import("./authorization-checks.mjs")).checkAuthorization({
+      base, request, sql, owner, me, path, editor, viewer, service, edit, view, issue,
+    });
   if (process.argv.includes("--acl"))
     return (await import("./acl-checks.mjs")).checkAccess({
       request,
@@ -292,7 +304,7 @@ async function runIdentityChecks() {
   assert.equal((await request(`${path}/tables`, edit.token)).length, 1);
   assert.deepEqual(
     await request(`${path}/tables/${a}/permissions`, edit.token),
-    { table_id: a, read: true, write: true, schema: false },
+    { table_id: a, read: true, write: true, schema: false, write_restriction: null },
   );
   assert.equal(
     (await request(`${path}/tables/${a}/permissions`, view.token)).write,
@@ -374,6 +386,7 @@ async function runIdentityChecks() {
     await (
       await import("./agent-checks.mjs")
     ).agentChecks({
+      container,
       viewer,
       request,
       sql,

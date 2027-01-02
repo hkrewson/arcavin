@@ -16,6 +16,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/access": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["activeAccess"];
+        put?: never;
+        post: operations["revokeAccess"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/claim": {
         parameters: {
             query?: never;
@@ -1800,6 +1816,20 @@ export interface components {
         };
         /** @enum {string} */
         Action: "workspace_read" | "workspace_manage" | "table_read" | "table_write" | "table_schema";
+        ActiveAccess: {
+            browser: boolean;
+            /** Format: date-time */
+            created_at: string;
+            current: boolean;
+            /** Format: date-time */
+            expires_at: string;
+            /** Format: uuid */
+            id: string;
+            label: string;
+            /** Format: date-time */
+            last_used_at?: string | null;
+            person: string;
+        };
         AddComment: {
             body: string;
             /** Format: uuid */
@@ -2052,6 +2082,12 @@ export interface components {
             /** Format: uuid */
             request_id: string;
         };
+        Challenge: {
+            enroll: boolean;
+            options?: unknown;
+            recovery: string[];
+            secret?: string | null;
+        };
         ChangeControl: {
             action: components["schemas"]["RecoveryAction"];
             /** Format: int64 */
@@ -2075,6 +2111,7 @@ export interface components {
         Claim: {
             code: string;
             password: string;
+            proof?: components["schemas"]["Proof"] | null;
             username: string;
         };
         Column: {
@@ -2681,6 +2718,7 @@ export interface components {
         };
         Login: {
             password: string;
+            proof?: components["schemas"]["Proof"] | null;
             username: string;
         };
         Manage: {
@@ -3008,6 +3046,7 @@ export interface components {
             schema: boolean;
             table_id: components["schemas"]["TableId"];
             write: boolean;
+            write_restriction?: components["schemas"]["WriteRestriction"] | null;
         };
         Preferences: {
             effective: components["schemas"]["Appearance"];
@@ -3067,6 +3106,10 @@ export interface components {
         ProfileEdit: {
             display_name: string;
             expected_name: string;
+        };
+        Proof: {
+            code?: string | null;
+            credential?: unknown;
         };
         Proposal: {
             action: components["schemas"]["Disposition"];
@@ -3463,6 +3506,10 @@ export interface components {
         };
         /** @enum {string} */
         ReviewState: "approved" | "rejected" | "revoked" | "invalidated";
+        RevokeAccess: {
+            /** Format: uuid */
+            id: string;
+        };
         /** @enum {string} */
         Role: "owner" | "editor" | "viewer";
         RotateAgent: {
@@ -4146,6 +4193,8 @@ export interface components {
             /** Format: int64 */
             version: number;
         };
+        /** @enum {string} */
+        WriteRestriction: "viewer_role" | "token_scope" | "table_grant";
     };
     responses: never;
     parameters: never;
@@ -4228,6 +4277,64 @@ export interface operations {
             };
         };
     };
+    activeAccess: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActiveAccess"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    revokeAccess: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RevokeAccess"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     claimAccount: {
         parameters: {
             query?: never;
@@ -4247,6 +4354,14 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Handle"];
+                };
+            };
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Challenge"];
                 };
             };
             401: {
@@ -4282,6 +4397,14 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Handle"];
+                };
+            };
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Challenge"];
                 };
             };
             401: {

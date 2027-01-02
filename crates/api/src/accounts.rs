@@ -49,6 +49,12 @@ pub async fn from_cookie(state: &AppState, h: &HeaderMap, resume: bool) -> Resul
 pub struct Handle {
     session_id: Uuid,
 }
+fn sign_in_response(step: SignIn) -> Response {
+    match step {
+        SignIn::Complete(session) => response(session),
+        SignIn::Pending(c) => (StatusCode::ACCEPTED, Json(c)).into_response(),
+    }
+}
 fn response(s: Session) -> Response {
     (
         [(
@@ -62,23 +68,23 @@ fn response(s: Session) -> Response {
     )
         .into_response()
 }
-#[utoipa::path(post,path="/api/v1/auth/login",operation_id="login",request_body=Login,responses((status=200,body=Handle),(status=401),(status=403)))]
+#[utoipa::path(post,path="/api/v1/auth/login",operation_id="login",request_body=Login,responses((status=200,body=Handle),(status=202,body=Challenge),(status=401),(status=403)))]
 pub async fn sign_in(
     State(s): State<AppState>,
     h: HeaderMap,
     ApiJson(input): ApiJson<Login>,
 ) -> Result<Response, ApiError> {
     headers_ok(&h)?;
-    Ok(response(login(&s.database, input).await?))
+    Ok(sign_in_response(login(&s.database, input).await?))
 }
-#[utoipa::path(post,path="/api/v1/auth/claim",operation_id="claimAccount",request_body=Claim,responses((status=200,body=Handle),(status=401),(status=403)))]
+#[utoipa::path(post,path="/api/v1/auth/claim",operation_id="claimAccount",request_body=Claim,responses((status=200,body=Handle),(status=202,body=Challenge),(status=401),(status=403)))]
 pub async fn activate(
     State(s): State<AppState>,
     h: HeaderMap,
     ApiJson(input): ApiJson<Claim>,
 ) -> Result<Response, ApiError> {
     headers_ok(&h)?;
-    Ok(response(claim(&s.database, input).await?))
+    Ok(sign_in_response(claim(&s.database, input).await?))
 }
 #[utoipa::path(get,path="/api/v1/auth/session",operation_id="resumeSession",responses((status=200,body=Handle),(status=401)))]
 pub async fn resume(State(s): State<AppState>, h: HeaderMap) -> Result<Json<Handle>, ApiError> {
@@ -132,4 +138,22 @@ pub async fn update(
 ) -> Result<Json<Receipt>, ApiError> {
     let a = from_cookie(&s, &h, false).await?;
     Ok(Json(manage(&s.database, &a, input).await?))
+}
+#[utoipa::path(get,path="/api/v1/auth/access",operation_id="activeAccess",responses((status=200,body=Vec<ActiveAccess>),(status=401)))]
+pub async fn access(
+    State(s): State<AppState>,
+    h: HeaderMap,
+) -> Result<Json<Vec<ActiveAccess>>, ApiError> {
+    let actor = from_cookie(&s, &h, false).await?;
+    Ok(Json(active_access(&s.database, &actor).await?))
+}
+#[utoipa::path(post,path="/api/v1/auth/access",operation_id="revokeAccess",request_body=RevokeAccess,responses((status=204),(status=401),(status=403)))]
+pub async fn revoke(
+    State(s): State<AppState>,
+    h: HeaderMap,
+    ApiJson(input): ApiJson<RevokeAccess>,
+) -> Result<StatusCode, ApiError> {
+    let actor = from_cookie(&s, &h, false).await?;
+    end_access(&s.database, &actor, input).await?;
+    Ok(StatusCode::NO_CONTENT)
 }

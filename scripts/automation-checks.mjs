@@ -13,7 +13,7 @@ export const automationTick = (db) =>
     "DATABASE_URL=postgres://arcavin_app:local-app-only@database:5432/" + db,
     "--entrypoint",
     "/usr/local/bin/arcavin-worker",
-    "arcavin-dev-api",
+    process.env.ARCAVIN_TEST_IMAGE ?? "arcavin-dev-api",
     "--automation-once",
   ]);
 
@@ -25,6 +25,8 @@ export async function checkAutomations({
   sql,
   issue,
   edit,
+  view,
+  service,
 }) {
   const tick = () => automationTick(db);
   const cmd = (body) => ({ request_id: randomUUID(), ...body });
@@ -69,6 +71,15 @@ export async function checkAutomations({
   const createBody = cmd({ definition: rule, expected_version: 0 });
   const first = await post(route, createBody);
   assert.deepEqual(await post(route, createBody), first);
+  const bot = await issue(service.id, ["workspace_read", "table_read", "table_write"]);
+  const restricted = await issue((await request("/me", owner)).principal_id, ["workspace_manage"]);
+  const runs = route + "/" + first.id + "/runs";
+  for (const credential of [edit, view, bot, restricted]) {
+    await request(runs, credential.token, 403);
+    await post(runs, cmd({ expected_version: first.version }), 403, credential.token);
+    await save(rule, null, 403, credential.token);
+  }
+  assert.deepEqual(await history(first.id), []);
   const create = (n) => cmd({ values: { [field]: String(n) } });
   const body = create(7);
   const row = await post(records, body, 201);

@@ -24,7 +24,7 @@ sql() {
 "$lab" restore "$archive"
 if [[ $mode == pair ]]; then
   export ARCAVIN_MIRROR_PAIRS=true
-  [[ $(sql "SELECT max(version) FROM metadata._sqlx_migrations WHERE success") == 60 ]]
+  [[ $(sql "SELECT max(version) FROM metadata._sqlx_migrations WHERE success") == 61 ]]
   [[ $(sql "SELECT count(*) FROM metadata.mirror_pairs") == 1 ]]
   [[ $(sql "SELECT count(*) FROM metadata.mirrors WHERE pair_id IS NOT NULL") == 2 ]]
   [[ $(sql "SELECT count(*) FROM metadata.agents WHERE enrolled_at IS NOT NULL") == 0 ]]

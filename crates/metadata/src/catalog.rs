@@ -78,10 +78,22 @@ pub async fn permissions(
     if !read {
         return Err(ServiceError::NotFound);
     }
+    // Only explain a readable table. Never return another principal's grants.
+    let write = arcavin_policy::allows(actor, ws, Some(table), &grants, Action::TableWrite);
+    let write_restriction = if write {
+        None
+    } else if !arcavin_policy::role_allows(actor.role, Action::TableWrite) {
+        Some(WriteRestriction::ViewerRole)
+    } else if !actor.scopes.contains(&Action::TableWrite) {
+        Some(WriteRestriction::TokenScope)
+    } else {
+        Some(WriteRestriction::TableGrant)
+    };
     Ok(PermissionsView {
+        write_restriction,
         table_id: table,
         read,
-        write: arcavin_policy::allows(actor, ws, Some(table), &grants, Action::TableWrite),
+        write,
         schema: arcavin_policy::allows(actor, ws, Some(table), &grants, Action::TableSchema),
     })
 }

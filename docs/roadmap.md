@@ -16,6 +16,20 @@ Arcavin is a self-hosted relational workspace. People can organize data in table
 | [17 · Private beta](backlog.md#phase-17) | Use Arcavin in a limited, monitored pilot | Is there enough evidence to expand the pilot, hold it or roll it back? |
 | [18 · Cloud data warehouses](backlog.md#phase-18) | Preview selected data, mirror tables and run live reports within query limits | Can an operator verify access, cost controls, data accuracy and recovery with the first read-only adapter? |
 
+## Security before public access
+
+[SEC-06](agent-security.md) passed local validation for P12-02, P12-03 and P13-04. [SEC-07](application-validation.md) passed locally on packaged Studio and API images. [SEC-08](incident-response.md) passed local P13-06 incident rehearsals. Open the [security validation dashboard](security-dashboard.html) for stage results and evidence. Update the [CSV tracker](security-tracker.csv) and run `npm run security:dashboard` after each review.
+
+The [security backlog](backlog.md#security-before-public-access) starts now alongside Phase 11. Keep installations private while this work proceeds. Use OWASP ASVS Level 2 as the verification baseline and record gaps for each release candidate.
+
+1. **Prevent and detect (SEC-01 and SEC-02).** Keep repository protections enabled and monitor deployed images daily between releases.
+2. **Remediate infrastructure (SEC-03A).** Prioritize the shared reverse proxy, management integration, database images and management agents. Verify backups, routing, access, data and recovery after each change.
+3. **Harden Arcavin images (SEC-03B).** Minimize runtime dependencies, check configuration and privileges, and require verifiable signatures, inventories and provenance for each deployed digest.
+4. **Protect accounts and data (SEC-04, SEC-05, SEC-06, SEC-07).** [SEC-04](studio-accounts.md#sec-04-verification) and [SEC-05](authorization-verification.md) are verified locally. Confirm the deployment origin, key, device enrollment and operator recovery at rollout. Verify identity, permissions, connectors and script isolation, then test the running application in a disposable environment.
+5. **Prepare operations (SEC-08, SEC-09, SEC-10).** Rehearse response and recovery, validate restricted ingress in isolation and obtain an independent assessment before deciding whether to allow remote access.
+
+Record separate decisions for identity-gated access and unrestricted public access. A passing build or review does not change network access. Reuse evidence in Phase 17 and reassess any changes since the review.
+
 ## Cloud data warehouse connectors
 
 Define the reusable connector contract alongside the isolated reader in [Phase 12](backlog.md#phase-12). Exercise permissions and credential rotation in [Phase 13](backlog.md#phase-13) with a test adapter. This keeps cloud accounts and billable queries out of the private beta requirements.

@@ -107,6 +107,50 @@
         ]
       }
     },
+    "/api/v1/auth/access": {
+      "get": {
+        "tags": [
+          "accounts"
+        ],
+        "operationId": "activeAccess",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ActiveAccess"
+                  }
+                }
+              }
+            }
+          },
+          "401": {}
+        }
+      },
+      "post": {
+        "tags": [
+          "accounts"
+        ],
+        "operationId": "revokeAccess",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevokeAccess"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "401": {},
+          "403": {}
+        }
+      }
+    },
     "/api/v1/auth/claim": {
       "post": {
         "tags": [
@@ -129,6 +173,15 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Handle"
+                }
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Challenge"
                 }
               }
             }
@@ -160,6 +213,15 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Handle"
+                }
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Challenge"
                 }
               }
             }
@@ -12914,6 +12976,51 @@
           "table_schema"
         ]
       },
+      "ActiveAccess": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "person",
+          "browser",
+          "current",
+          "created_at",
+          "expires_at"
+        ],
+        "properties": {
+          "browser": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "current": {
+            "type": "boolean"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "label": {
+            "type": "string"
+          },
+          "last_used_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "person": {
+            "type": "string"
+          }
+        }
+      },
       "AddComment": {
         "type": "object",
         "required": [
@@ -13884,6 +13991,31 @@
         },
         "additionalProperties": false
       },
+      "Challenge": {
+        "type": "object",
+        "required": [
+          "enroll",
+          "recovery"
+        ],
+        "properties": {
+          "enroll": {
+            "type": "boolean"
+          },
+          "options": {},
+          "recovery": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "secret": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
       "ChangeControl": {
         "type": "object",
         "required": [
@@ -13964,6 +14096,16 @@
           },
           "password": {
             "type": "string"
+          },
+          "proof": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Proof"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "username": {
             "type": "string"
@@ -16378,6 +16520,16 @@
           "password": {
             "type": "string"
           },
+          "proof": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Proof"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "username": {
             "type": "string"
           }
@@ -17671,6 +17823,17 @@
           },
           "write": {
             "type": "boolean"
+          },
+          "write_restriction": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/WriteRestriction",
+                "description": "First blocking boundary for an otherwise readable table."
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -17890,6 +18053,19 @@
           "expected_name": {
             "type": "string"
           }
+        },
+        "additionalProperties": false
+      },
+      "Proof": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "credential": {}
         },
         "additionalProperties": false
       },
@@ -19420,6 +19596,19 @@
           "revoked",
           "invalidated"
         ]
+      },
+      "RevokeAccess": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false
       },
       "Role": {
         "type": "string",
@@ -22000,6 +22189,14 @@
             "format": "int64"
           }
         }
+      },
+      "WriteRestriction": {
+        "type": "string",
+        "enum": [
+          "viewer_role",
+          "token_scope",
+          "table_grant"
+        ]
       }
     },
     "securitySchemes": {

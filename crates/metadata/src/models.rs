@@ -82,7 +82,17 @@ pub struct TableView {
     pub version: i64,
 }
 #[derive(Serialize, ToSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum WriteRestriction {
+    ViewerRole,
+    TokenScope,
+    TableGrant,
+}
+
+#[derive(Serialize, ToSchema)]
 pub struct PermissionsView {
+    /// First blocking boundary for an otherwise readable table.
+    pub write_restriction: Option<WriteRestriction>,
     pub table_id: TableId,
     pub read: bool,
     pub write: bool,

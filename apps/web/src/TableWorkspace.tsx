@@ -897,7 +897,12 @@ export function TableWorkspace({
               this page
             </span>
             {!permissions?.write && (
-              <span className="readonly-badge">Read only</span>
+              <span className="readonly-badge">
+                Read only
+                {permissions?.write_restriction === "viewer_role" && " · Viewer role"}
+                {permissions?.write_restriction === "token_scope" && " · Token lacks write access"}
+                {permissions?.write_restriction === "table_grant" && " · Table access is limited to reading"}
+              </span>
             )}
             <button
               className="quiet table-options"

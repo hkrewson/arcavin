@@ -165,11 +165,19 @@ test("read-only table hides writes and delete requires an explicit confirmation"
   ).toHaveCount(0);
   await page.route(path + "/" + id + "/permissions", (r) =>
     r.fulfill({
-      json: { table_id: id, read: true, write: false, schema: false },
+      json: {
+        table_id: id,
+        read: true,
+        write: false,
+        schema: false,
+        write_restriction: "table_grant",
+      },
     }),
   );
   await page.getByRole("button", { name: "Reload table", exact: true }).click();
-  await expect(page.getByText("Read only", { exact: true })).toBeVisible();
+  await expect(
+    page.getByText("Read only · Table access is limited to reading", { exact: true }),
+  ).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Add record", exact: true }),
   ).toHaveCount(0);

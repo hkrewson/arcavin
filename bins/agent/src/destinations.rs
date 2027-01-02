@@ -129,6 +129,40 @@ impl Config {
     }
 }
 
+// Credentials can be supplied through a URL file or environment sources.
+// Compare locally, never include the values in an error or offer.
+fn shares_reader(c: &Config, source: &SourceConfig) -> bool {
+    if c.connector == Connector::Sqlite || source.connector == Connector::Sqlite {
+        return false;
+    }
+    let writer = Password::File(c.password_file.clone()).read();
+    let overlaps = |user: &str, password: Option<String>| {
+        c.username.eq_ignore_ascii_case(user) || (writer.is_some() && writer == password)
+    };
+    if let Some(reader) = &source.network {
+        return matches!(&reader.password,Password::File(path) if path==&c.password_file)
+            || overlaps(&reader.username, reader.password.read());
+    }
+    let Some(path) = &source.database_url_file else {
+        return true;
+    };
+    if path == &c.password_file {
+        return true;
+    }
+    let Some(url) = fs::read_to_string(path)
+        .ok()
+        .and_then(|v| reqwest::Url::parse(v.trim()).ok())
+    else {
+        return true;
+    };
+    let decode = |s: &str| {
+        percent_encoding::percent_decode_str(s)
+            .decode_utf8_lossy()
+            .into_owned()
+    };
+    overlaps(&decode(url.username()), url.password().map(decode))
+}
+
 fn parse(bytes: &[u8], sources: &[SourceConfig]) -> Result<Vec<Config>, &'static str> {
     let invalid = "Invalid destination configuration";
     let mut configs: Vec<Config> = serde_json::from_slice(bytes).map_err(|_| invalid)?;
@@ -166,7 +200,9 @@ fn parse(bytes: &[u8], sources: &[SourceConfig]) -> Result<Vec<Config>, &'static
         || configs.iter().any(|c| {
             !c.offer().valid()
                 || !aliases.insert(&c.alias)
-                || sources.iter().any(|s| s.name == c.alias)
+                || sources
+                    .iter()
+                    .any(|s| s.name == c.alias || shares_reader(c, s))
                 || (c.connector != Connector::Sqlite
                     && (c.port == 0
                         || c.host.is_empty()
@@ -267,6 +303,27 @@ mod tests {
     use super::*;
     fn sample() -> serde_json::Value {
         serde_json::json!({"alias":"catalog","host":"warehouse.internal","port":5432,"database":"reporting","username":"publisher","password_file":"/private/credential","ca_file":"/private/root","table":{"schema":"public","table":"volumes"},"insert":true,"update":false})
+    }
+    #[test]
+    fn separate_reader_identity() {
+        let mut source: SourceConfig = serde_json::from_value(
+            serde_json::json!({"name":"read","tables":[{"schema":"public","table":"catalog"}]}),
+        )
+        .unwrap();
+        source.network = Some(NetworkSource {
+            host: "source".into(),
+            port: 5432,
+            database: "other".into(),
+            username: "publisher".into(),
+            password: Password::Value("fixture".into()),
+            ca: None,
+        });
+        let bytes = serde_json::to_vec(&vec![sample()]).unwrap();
+        assert!(parse(&bytes, std::slice::from_ref(&source)).is_err());
+        let network = source.network.as_mut().unwrap();
+        network.username = "reader".into();
+        network.password = Password::File("/private/credential".into());
+        assert!(parse(&bytes, &[source]).is_err());
     }
     #[test]
     fn credentials_stay_local_and_identity_changes_invalidate_approval() {

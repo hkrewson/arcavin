@@ -44,7 +44,8 @@ fn main() -> io::Result<()> {
             };
         }
         "arcavin-admin" => ("MIGRATION_DATABASE_URL", "arcavin_migrator"),
-        "arcavin-server" | "arcavin-worker" | "arcavin-agent-gateway" => {
+        "arcavin-agent-gateway" => ("DATABASE_URL", "arcavin_gateway"),
+        "arcavin-server" | "arcavin-worker" => {
             ("DATABASE_URL", "arcavin_app")
         }
         _ => return Err(io::Error::other("unknown command")),

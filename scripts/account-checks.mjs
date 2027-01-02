@@ -1,9 +1,28 @@
 import { fixtureFetch, readCredential } from "./fixture-io.mjs";
 import assert from "node:assert/strict";
 import { unlinkSync } from "node:fs";
-import { randomUUID } from "node:crypto";
+import { randomUUID, createHmac } from "node:crypto";
 
-export async function accounts({ db, base, admin, sql, owner, me, request }) {
+function otp(secret, offset = 0) {
+  const bits = [...secret]
+    .map((c) =>
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
+        .indexOf(c)
+        .toString(2)
+        .padStart(5, "0"),
+    )
+    .join("");
+  const key = Buffer.from(bits.match(/.{8}/g).map((b) => parseInt(b, 2)));
+  const counter = Buffer.alloc(8);
+  counter.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000) + offset));
+  const h = createHmac("sha1", key).update(counter).digest();
+  return String((h.readUInt32BE(h[19] & 15) & 0x7fffffff) % 1000000).padStart(
+    6,
+    "0",
+  );
+}
+
+export async function accounts({ db, container, base, admin, sql, owner, me, request }) {
   const path = "/workspaces/" + me.workspace_id;
   const password = randomUUID(),
     username = "alex";
@@ -17,6 +36,7 @@ export async function accounts({ db, base, admin, sql, owner, me, request }) {
       unlinkSync(file);
     }
   }
+  const factors = new Map();
   async function call(
     route,
     session,
@@ -25,6 +45,30 @@ export async function accounts({ db, base, admin, sql, owner, me, request }) {
     site = "same-origin",
     method = body ? "POST" : "GET",
   ) {
+    if (
+      status === 200 &&
+      ["/auth/claim", "/auth/login"].includes(route) &&
+      !body.proof
+    ) {
+      const step = await call(route, null, body, 202);
+      const user = body.username.toLowerCase();
+      if (step.enroll) {
+        assert.equal(step.recovery.length, 8);
+        const code = otp(step.secret);
+        factors.set(user, {
+          code,
+          recovery: step.recovery,
+          secret: step.secret,
+        });
+        body = { ...body, proof: { code } };
+      } else {
+        assert(!step.secret && !step.recovery.length);
+        const factor = factors.get(user);
+        const code = factor.recovery.shift();
+        factor.used = code;
+        body = { ...body, proof: { code } };
+      }
+    }
     const r = await fixtureFetch(base + "/api/v1" + route, {
       method,
       headers: {
@@ -41,6 +85,7 @@ export async function accounts({ db, base, admin, sql, owner, me, request }) {
       route + " expected " + status + " got " + r.status,
     );
     assert.equal(r.headers.get("cache-control"), "no-store");
+    if (status === 202 || status >= 400) assert(!r.headers.has("set-cookie"));
     if (r.status === 204) return;
     const d = await r.json();
     if (!d.session_id || !r.headers.has("set-cookie")) return d;
@@ -61,6 +106,56 @@ export async function accounts({ db, base, admin, sql, owner, me, request }) {
   await call("/auth/claim", null, { ...claim, password: "short" }, 400);
   const a = await call("/auth/claim", null, claim);
   await call("/auth/claim", null, claim, 401);
+  const login = { username, password };
+  await call("/auth/login", null, login, 202);
+  await call(
+    "/auth/login",
+    null,
+    { ...login, proof: { code: factors.get(username).code } },
+    401,
+  );
+  sql("UPDATE metadata.accounts SET challenge_until=now()-interval '1 second'");
+  await call(
+    "/auth/login",
+    null,
+    { ...login, proof: { code: factors.get(username).recovery[0] } },
+    401,
+  );
+  const nextStep = otp(factors.get(username).secret, 1);
+  await call("/auth/login", null, login, 202);
+  const extra = await call("/auth/login", null, {
+    ...login,
+    proof: { code: nextStep },
+  });
+  await call("/auth/login", null, { ...login, proof: { code: nextStep } }, 401);
+  sql(
+    "UPDATE metadata.access_tokens SET created_at=now()-interval '8 days',expires_at=now()-interval '1 second' WHERE id='" +
+      extra.key +
+      "'",
+  );
+  await call("/me", extra, null, 401);
+  const token = await call(
+    path + "/tokens",
+    a,
+    {
+      principal_id: me.principal_id,
+      label: "Test token",
+      scopes: ["workspace_read"],
+      expires_in_hours: 1,
+    },
+    201,
+  );
+  await request("/me", token.token);
+  if (process.argv.includes("--incident"))
+    return (await import("./incident-checks.mjs")).ownerIncident({
+      db, container, path, call, a, sql, issue, claim, request, token, factors, me,
+    });
+  const list = await call("/auth/access", a);
+  assert(list.some((v) => v.current && v.browser && v.expires_at));
+  assert(list.some((v) => v.id === token.id && v.last_used_at));
+  await call("/auth/access", a, { id: a.key }, 403);
+  await call("/auth/access", a, { id: token.id }, 204);
+  await request("/me", token.token, 401);
   await request("/me", owner, 401);
   await call(
     path + "/principals",
@@ -113,6 +208,8 @@ export async function accounts({ db, base, admin, sql, owner, me, request }) {
   await (
     await import("./appearance-checks.mjs")
   ).appearanceChecks(call, a, b, { username: "dev", password });
+  assert(!(await call("/auth/access", b)).some((v) => v.id === a.key));
+  await call("/auth/access", b, { id: a.key }, 403);
   await call("/auth/users", b, null, 403);
   await call(
     "/auth/users",
@@ -146,7 +243,14 @@ export async function accounts({ db, base, admin, sql, owner, me, request }) {
   await manage({ operation: "sign_out", id });
   await call("/me", c, null, 401);
   const d = await call("/auth/login", null, { username: "ALEX", password });
-  await call("/auth/logout", d, {}, 204);
+  await call("/auth/login", null, login, 202);
+  await call(
+    "/auth/login",
+    null,
+    { ...login, proof: { code: factors.get(username).used } },
+    401,
+  );
+  await call("/auth/access", a, { id: d.key }, 204);
   await call("/me", d, null, 401);
   const next = randomUUID();
   const fresh = await call("/auth/password", a, {
@@ -169,10 +273,20 @@ export async function accounts({ db, base, admin, sql, owner, me, request }) {
     code: issue(),
   });
   await call("/me", recovered);
+  await call("/auth/login", null, login, 202);
+  await call("/auth/login", null, { ...login, proof: { credential: {} } }, 401);
   sql(
-    "UPDATE metadata.login_limits SET attempts=10,until_at=now()+interval '5 minutes'",
+    "UPDATE metadata.login_limits SET attempts=0,until_at=now()+interval '5 minutes'",
   );
-  await call("/auth/login", null, { username, password }, 401);
+  await call("/auth/login", null, { username, password: next }, 401);
+  for (let n = 0; n < 10; n++)
+    await call(
+      "/auth/login",
+      null,
+      { ...login, proof: { code: "invalid" } },
+      401,
+    );
+  await call("/auth/login", null, login, 401);
   sql("UPDATE metadata.login_limits SET until_at=now()-interval '1 second'");
   const allowed = await call("/auth/login", null, { username, password });
   const rules = path + "/automations";
@@ -218,7 +332,7 @@ export async function accounts({ db, base, admin, sql, owner, me, request }) {
       },
       201,
     );
-    await (await import("./account-browser.mjs")).browserChecks(base, issue());
+    await (await import("./account-browser.mjs")).browserChecks(base, issue(), otp);
   }
   assert.equal(
     sql(

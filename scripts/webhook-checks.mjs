@@ -48,7 +48,7 @@ export async function webhooks({
       "DATABASE_URL=postgres://arcavin_app:local-app-only@database:5432/" + db,
       "--entrypoint",
       "/usr/local/bin/arcavin-worker",
-      "arcavin-dev-api",
+      process.env.ARCAVIN_TEST_IMAGE ?? "arcavin-dev-api",
       "--webhook-once",
     ]);
   try {

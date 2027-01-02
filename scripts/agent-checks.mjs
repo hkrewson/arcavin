@@ -7,6 +7,7 @@ import { resolve } from "node:path";
 import { randomUUID } from "node:crypto";
 import { createPki, issueIdentity, writeAgentConfig } from "./agent-pki.mjs";
 export async function agentChecks({
+  container,
   viewer,
   request,
   sql,
@@ -19,6 +20,21 @@ export async function agentChecks({
   secrets,
   base,
 }) {
+  sql(readFileSync("ops/postgres/dev-gateway.sql", "utf8"));
+  sql(readFileSync("ops/postgres/gateway.sql", "utf8"));
+  sql("SET ROLE arcavin_migrator; CREATE TABLE workspace.unrelated_fixture (id uuid, note text)");
+  for (const denied of [
+    "SELECT note FROM workspace.unrelated_fixture",
+    "UPDATE workspace.unrelated_fixture SET note='changed'",
+    "SELECT * FROM metadata.accounts",
+    "SELECT token_hash FROM metadata.access_tokens",
+    "UPDATE metadata.memberships SET role='owner' WHERE false",
+    "UPDATE metadata.principals SET disabled=false WHERE false",
+    "INSERT INTO metadata.agent_jobs DEFAULT VALUES",
+    "SELECT * FROM metadata.command_receipts",
+  ]) {
+    assert.throws(() => sql("SET ROLE arcavin_gateway; " + denied), /permission denied/);
+  }
   const tag = randomUUID().slice(0, 8),
     root = resolve(`.local/agent-test-${tag}`),
     gateway = `arcavin-gateway-${tag}`,
@@ -180,7 +196,7 @@ export async function agentChecks({
         : []),
     role = "agent",
     prepare = false,
-    image = "arcavin-dev-api",
+    image = process.env.ARCAVIN_TEST_IMAGE ?? "arcavin-dev-api",
   ) =>
     docker(
       prepare ? "create" : "run",
@@ -189,7 +205,7 @@ export async function agentChecks({
       "--name",
       role === "agent" ? agent : agent + "-peer",
       "--network",
-      "arcavin-dev_default",
+      (process.env.COMPOSE_PROJECT_NAME ?? "arcavin-dev") + "_default",
       "--user",
       `${process.getuid()}:${process.getgid()}`,
       "--read-only",
@@ -222,7 +238,7 @@ export async function agentChecks({
       "--name",
       gateway,
       "--network",
-      "arcavin-dev_default",
+      (process.env.COMPOSE_PROJECT_NAME ?? "arcavin-dev") + "_default",
       "--user",
       `${process.getuid()}:${process.getgid()}`,
       "--read-only",
@@ -235,7 +251,7 @@ export async function agentChecks({
       "-v",
       `${root}/server:/tls:ro`,
       "-e",
-      `DATABASE_URL=postgres://arcavin_app:local-app-only@database:5432/${db}`,
+      `DATABASE_URL=postgres://arcavin_gateway:local-gateway-only@database:5432/${db}`,
       "-e",
       "ARCAVIN_AGENT_BIND=0.0.0.0:8443",
       "-e",
@@ -246,7 +262,7 @@ export async function agentChecks({
       "ARCAVIN_CLIENT_CA_FILE=/tls/ca.crt",
       "--entrypoint",
       "/usr/local/bin/arcavin-agent-gateway",
-      "arcavin-dev-api",
+      process.env.ARCAVIN_TEST_IMAGE ?? "arcavin-dev-api",
     );
     port = JSON.parse(docker("inspect", gateway))[0].NetworkSettings.Ports[
       "8443/tcp"
@@ -467,6 +483,11 @@ export async function agentChecks({
     );
     assert.equal(renamedSource.name, "Secondary PostgreSQL");
     assert.equal(renamedSource.local_name, "fixture-postgres");
+    if (process.argv.includes("--incident"))
+      return await (await import("./incident-checks.mjs")).agentIncident({
+        root, gateway, container, sql, path, owner, request, enqueue, poll, transport,
+        otherSource, issuedOther, secrets,
+      });
     const rotate = issueIdentity(root, "rotated");
     const version = (await request(path + "/agents", owner)).find(
       (a) => a.id === issuedOther.agent_id,
@@ -554,6 +575,13 @@ export async function agentChecks({
       `postgres://arcavin_source_reader:local-reader-only@source:5432/${sourceDb}\n`,
       { mode: 0o600 },
     );
+    if (fixtures) {
+      writeFileSync(
+        root + "/agent/missing.url",
+        `postgres://arcavin_source_reader:local-reader-only@source:5432/missing_${tag}\n`,
+        { mode: 0o600 },
+      );
+    }
     writeFileSync(
       root + "/agent/writer.url",
       `postgres://source_bootstrap:local-source-only@source:5432/${sourceDb}\n`,

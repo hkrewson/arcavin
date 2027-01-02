@@ -60,10 +60,13 @@ services:
       migrate:
         condition: service_completed_successfully
   api:
+    configs: [fixture_mfa]
     build:
       context: .
       dockerfile: ops/Dockerfile.api
     environment:
+      ARCAVIN_MFA_KEY_FILE: /fixture_mfa
+      ARCAVIN_STUDIO_ORIGIN: http://localhost:${ARCAVIN_WEB_PORT:-5173}
       ARCAVIN_BIND: 0.0.0.0:8080
       ARCAVIN_MIRROR_PAIRS: ${ARCAVIN_MIRROR_PAIRS:-false}
       ARCAVIN_PAIR_SNAPSHOTS: ${ARCAVIN_PAIR_SNAPSHOTS:-false}
@@ -114,7 +117,7 @@ services:
     entrypoint: ["/usr/local/bin/arcavin-agent-gateway"]
     user: "${ARCAVIN_LOCAL_UID:-10001}:${ARCAVIN_LOCAL_GID:-10001}"
     environment:
-      DATABASE_URL: postgres://arcavin_app:local-app-only@database:5432/arcavin
+      DATABASE_URL: postgres://arcavin_gateway:local-gateway-only@database:5432/arcavin
       ARCAVIN_AGENT_BIND: 0.0.0.0:8443
       ARCAVIN_TLS_CERT_FILE: /tls/server.crt
       ARCAVIN_TLS_KEY_FILE: /tls/server.key
@@ -189,3 +192,7 @@ volumes:
   cargo-git:
   cargo-target:
   rust-toolchains:
+
+configs:
+  fixture_mfa:
+    file: ./tests/fixtures/dev-mfa.txt

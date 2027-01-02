@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Arcavin security validation</title>
+<style>
+*{box-sizing:border-box}body{background:#111b19;color:#eef7f2;font:15px/1.5 system-ui;margin:4vw}
+h1{letter-spacing:-.03em;margin:0}a{color:#89dfc2}small{display:block;color:#b6c7c2;margin-top:6px;font-weight:400}
+section{overflow:auto;max-height:73vh;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:14px 12px;border-bottom:1px solid #36504a;text-align:left;vertical-align:top}
+thead th{position:sticky;top:0;background:#20332e}th:first-child{min-width:235px}td:last-child{min-width:300px}
+.yes{color:#94e7bd}.hold,strong{color:#ffb697}.open,.na{color:#b6c7c2}.partial{color:#ffe4a6}
+select{font:inherit;color:inherit;background:#20332e;padding:6px;margin:0 12px}tr:hover{background:#182a25}
+</style><main><h1>Security validation</h1>
+<p><strong>Public access on hold</strong> · Reviewed evidence through 2027-01-02 UTC · <a href="security-tracker.csv">CSV ledger</a></p>
+<label>Show <select id="filter"><option value="">All controls</option><option value="hold">Blocked</option><option value="partial">Partial</option><option value="local">Local work awaiting CI</option><option value="runtime">Runtime checks outstanding</option></select></label>
+<span role="status" id="count">11 controls</span>
+<section tabindex="0" aria-label="Validation matrix"><table><thead><tr><th>Control and evidence</th><th>Implemented</th><th>Local</th><th>CI</th><th>Deployed</th><th>Runtime</th><th>Independent</th><th>Outstanding work and exceptions</th></tr></thead><tbody>
+<tr data-stage="yes na yes na yes open"><th scope="row"><a href="github-actions.md#sec-01-repository-review">SEC-01</a> · GitHub protections and dependency remediation<small>9688163 · 2027-01-01</small></th><td class="yes">Passed</td><td class="na">N/A</td><td class="yes">Passed</td><td class="na">N/A</td><td class="yes">Passed</td><td class="open">Pending</td>
+<td>Keep reviewing dependency alerts and updates.<small></small></td></tr>
+<tr data-stage="yes yes open yes partial open"><th scope="row"><a href="security-monitoring.md">SEC-02</a> · Continuous vulnerability monitoring<small>Four hosts · 2027-01-02</small></th><td class="yes">Passed</td><td class="yes">Passed</td><td class="open">Pending</td><td class="yes">Passed</td><td class="partial">Partial</td><td class="open">Pending</td>
+<td>Observe first scheduled daily scan and chat delivery.<small></small></td></tr>
+<tr data-stage="yes yes na yes hold open"><th scope="row"><a href="infrastructure-remediation.md">SEC-03A</a> · Infrastructure remediation<small>Shared infrastructure · 2027-01-02</small></th><td class="yes">Passed</td><td class="yes">Passed</td><td class="na">N/A</td><td class="yes">Passed</td><td class="hold">Blocked</td><td class="open">Pending</td>
+<td>Four hosts rejected stale data. Recheck fresh results and resolve or disposition infrastructure findings.<small></small></td></tr>
+<tr data-stage="yes yes yes yes hold open"><th scope="row"><a href="container-hardening.md">SEC-03B</a> · Arcavin container hardening and supply chain<small>v0.1.0-alpha.90 · 2027-01-02</small></th><td class="yes">Passed</td><td class="yes">Passed</td><td class="yes">Passed</td><td class="yes">Passed</td><td class="hold">Blocked</td><td class="open">Pending</td>
+<td>Verify running images with fresh feeds. Signed alpha.90 passed Actions run 53290411978.<small>One-time feed age exception for alpha.90 only.</small></td></tr>
+<tr data-stage="yes yes open open open open"><th scope="row"><a href="studio-accounts.md#sec-04-verification">SEC-04</a> · Authentication, MFA and sessions<small>Unreleased · 2027-01-02</small></th><td class="yes">Passed</td><td class="yes">Passed</td><td class="open">Pending</td><td class="open">Pending</td><td class="open">Pending</td><td class="open">Pending</td>
+<td>Local implementation verified. Provision the site key and exact origin, then confirm operator recovery and physical passkey use at rollout.<small></small></td></tr>
+<tr data-stage="yes yes open open open open"><th scope="row"><a href="authorization-verification.md">SEC-05</a> · Authorization and API verification<small>Unreleased · 2027-01-02</small></th><td class="yes">Passed</td><td class="yes">Passed</td><td class="open">Pending</td><td class="open">Pending</td><td class="open">Pending</td><td class="open">Pending</td>
+<td>Verified locally. Review service table grants before adding sensitive fields. Retain isolation, logging and ingress follow-up under SEC-06 through SEC-10.<small></small></td></tr>
+<tr data-stage="yes yes open open open open"><th scope="row"><a href="agent-security.md">SEC-06</a> · Remote agents and script isolation<small>Unreleased · 2027-01-02</small></th><td class="yes">Passed</td><td class="yes">Passed</td><td class="open">Pending</td><td class="open">Pending</td><td class="open">Pending</td><td class="open">Pending</td>
+<td>Verified locally. Run Linux CI, rehearse the upgrade and restore, then verify live role grants, reader policies and expiry alerts.<small></small></td></tr>
+<tr data-stage="yes yes open open open open"><th scope="row"><a href="application-validation.md">SEC-07</a> · Isolated application testing<small>Unreleased · 2027-01-02</small></th><td class="yes">Passed</td><td class="yes">Passed</td><td class="open">Pending</td><td class="open">Pending</td><td class="open">Pending</td><td class="open">Pending</td>
+<td>27 HTTPS checks passed twice locally. Confirm the packaged Linux images in workspace CI and retain their image IDs.<small></small></td></tr>
+<tr data-stage="yes yes open open open open"><th scope="row"><a href="incident-response.md">SEC-08</a> · Security logging and response<small>Unreleased · 2027-01-02</small></th><td class="yes">Passed</td><td class="yes">Passed</td><td class="open">Pending</td><td class="open">Pending</td><td class="open">Pending</td><td class="open">Pending</td>
+<td>Passed local owner and agent drills. Confirm Linux CI, host alert delivery, escalation ownership and live recovery timing.<small></small></td></tr>
+<tr data-stage="open open open open open open"><th scope="row"><a href="backlog.md#security-before-public-access">SEC-09</a> · Public ingress hardening<small>Unscheduled · 2027-01-02</small></th><td class="open">Pending</td><td class="open">Pending</td><td class="open">Pending</td><td class="open">Pending</td><td class="open">Pending</td><td class="open">Pending</td>
+<td>Validate TLS, host restrictions, identity gating with MFA, rate limits, headers and origin protection in isolation. Verify database and gateway stay private and rehearse rollback.<small></small></td></tr>
+<tr data-stage="open open open open open open"><th scope="row"><a href="backlog.md#security-before-public-access">SEC-10</a> · Independent assessment and readiness decision<small>Unscheduled · 2027-01-02</small></th><td class="open">Pending</td><td class="open">Pending</td><td class="open">Pending</td><td class="open">Pending</td><td class="open">Pending</td><td class="open">Pending</td>
+<td>Obtain independent review against ASVS Level 2. Resolve and independently retest critical and high risks. Record residual risk, scope, hold or proceed decision and rollback owner. Require separate authorization for exposure.<small></small></td></tr>
+</tbody></table></section>
+<p>Each stage reflects recorded evidence. Pending includes unverified work. N/A means the stage does not apply. Follow the control ID for evidence. This offline snapshot does not poll hosts or approve exposure.</p></main>
+<script>
+const select=document.querySelector('select');
+select.onchange=()=>{
+ let n=0;
+ for(const row of document.querySelectorAll('tbody tr')){
+ const s=row.dataset.stage.split(' '),v=select.value;
+ row.hidden=v==='local'?s[1]!=='yes'||s[2]!=='open':v==='runtime'?['yes','na'].includes(s[4]):!!v&&!s.includes(v);
+ if(!row.hidden)n++;
+ }
+ document.querySelector('#count').textContent=n+' of 11 controls';
+};
+</script></html>

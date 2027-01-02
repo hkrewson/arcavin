@@ -1,3 +1,4 @@
+import { ActiveSessions } from "./ActiveSessions";
 import { Brand } from "./Brand";
 import { AccountForm } from "./AccountForms";
 import { loadSection } from "./loadSection";
@@ -278,29 +279,31 @@ export function AccessPanel({
             disabled={busy}
             onReady={(key) => void connect(undefined, key)}
           />
-          <details className="token-option">
-            <summary>Use an API token</summary>
-            <form onSubmit={connect}>
-              <label htmlFor="access-token">Access token</label>
-              <input
-                id="access-token"
-                type="password"
-                autoComplete="off"
-                spellCheck={false}
-                value={draft}
-                onChange={(event) => setDraft(event.target.value)}
-                required
-                maxLength={256}
-              />
-              <p className="access-hint">
-                Kept only in memory. Reloading or disconnecting clears your
-                access.
-              </p>
-              <button className="primary" disabled={busy || !draft.trim()}>
-                {busy ? "Connecting…" : "Connect"}
-              </button>
-            </form>
-          </details>
+          {import.meta.env.DEV && (
+            <details className="token-option">
+              <summary>Use an API token</summary>
+              <form onSubmit={connect}>
+                <label htmlFor="access-token">Access token</label>
+                <input
+                  id="access-token"
+                  type="password"
+                  autoComplete="off"
+                  spellCheck={false}
+                  value={draft}
+                  onChange={(event) => setDraft(event.target.value)}
+                  required
+                  maxLength={256}
+                />
+                <p className="access-hint">
+                  Kept only in memory. Reloading or disconnecting clears your
+                  access.
+                </p>
+                <button className="primary" disabled={busy || !draft.trim()}>
+                  {busy ? "Connecting…" : "Connect"}
+                </button>
+              </form>
+            </details>
+          )}
         </>
       ) : (
         <>
@@ -411,6 +414,9 @@ export function AccessPanel({
                   onReady={(key) => void connect(undefined, key)}
                 />
               </details>
+            )}
+            {browser && section === "profile" && (
+              <ActiveSessions key={token.current} token={token.current} />
             )}
           </div>
           <div hidden={!visible}>

@@ -5,6 +5,7 @@ use ConnectorError::{ResultTooLarge, SourceDenied, SourceUnavailable, Unsupporte
 use transfer::{Assignment, Frame, Message, Plan, Row as WireRow};
 
 pub struct Capture {
+    rows: usize,
     pub begin: Vec<u8>,
     pub batches: Vec<Vec<u8>>,
     pub finish: Vec<u8>,
@@ -41,9 +42,21 @@ pub async fn capture(
     task: &Assignment,
     known: &transfer::Checkpoint,
 ) -> Result<Capture, ConnectorError> {
-    tokio::time::timeout(Duration::from_secs(8), read(config, task, known))
+    if !config.permits_transfer(task) {
+        return Err(SourceDenied);
+    }
+    let capture = tokio::time::timeout(Duration::from_secs(8), read(config, task, known))
         .await
-        .map_err(|_| ConnectorError::QueryTimeout)?
+        .map_err(|_| ConnectorError::QueryTimeout)??;
+    if config.reader_policy.is_some() {
+        let bytes = capture.begin.len()
+            + capture.finish.len()
+            + capture.batches.iter().map(Vec::len).sum::<usize>();
+        if !config.allow_capture(capture.rows, bytes) {
+            return Err(ResultTooLarge);
+        }
+    }
+    Ok(capture)
 }
 
 async fn read(
@@ -248,6 +261,7 @@ impl<'a> Builder<'a> {
             },
         )?;
         Ok(Capture {
+            rows: self.count,
             begin: self.begin,
             batches: self.batches,
             finish,

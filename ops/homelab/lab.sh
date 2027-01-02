@@ -27,10 +27,12 @@ db() { dc exec -T database "$@"; }
 sql() { db psql -XqAt -v ON_ERROR_STOP=1 -U arcavin_bootstrap -d arcavin "$@"; }
 fresh() {
  dc up -d --wait database
- [[ $(sql -c "SELECT count(*) FROM pg_roles WHERE rolname IN ('arcavin_app','arcavin_migrator')") == 0 &&
+ [[ $(sql -c "SELECT count(*) FROM pg_roles WHERE rolname IN ('arcavin_app','arcavin_migrator','arcavin_gateway')") == 0 &&
     $(sql -c "SELECT count(*) FROM pg_namespace WHERE nspname IN ('metadata','workspace')") == 0 ]] ||
     { echo 'Refusing initialized target. Choose a fresh ARCAVIN_SITE.' >&2; exit 1; }
- local app migrator
+ local app migrator gateway
+ gateway=$(cat "$SITE/gateway-password")
+ [[ $gateway =~ ^[0-9a-f]{64}$ ]]
  app=$(cat "$SITE/app")
  migrator=$(cat "$SITE/migrator")
  [[ $app =~ ^[0-9a-f]{64}$ && $migrator =~ ^[0-9a-f]{64}$ ]]
@@ -38,27 +40,62 @@ fresh() {
 BEGIN;
 REVOKE ALL ON DATABASE arcavin FROM PUBLIC;
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+CREATE ROLE arcavin_gateway NOLOGIN NOINHERIT PASSWORD '$gateway';
 CREATE ROLE arcavin_app NOLOGIN PASSWORD '$app';
 CREATE ROLE arcavin_migrator NOLOGIN PASSWORD '$migrator';
-GRANT CONNECT ON DATABASE arcavin TO arcavin_app,arcavin_migrator;
+GRANT CONNECT ON DATABASE arcavin TO arcavin_app,arcavin_migrator,arcavin_gateway;
 COMMIT;
 SQL
 }
-migrate() { dc run --rm --no-deps admin arcavin-admin migrate; }
+migrate() {
+ dc run --rm --no-deps admin arcavin-admin migrate
+ # Historic rollback targets predate the publishing schema and gateway role.
+ if [[ $name == rollback-* && $(sql -c "SELECT to_regclass('metadata.publish_controls') IS NULL") == t ]]; then
+   return
+ fi
+ [[ -f $SITE/gateway-password && ! -L $SITE/gateway-password ]] || {
+   echo 'Provision the gateway role first with lab.sh prepare-gateway.' >&2
+   exit 1
+ }
+ sql < ops/postgres/gateway.sql
+ sql -c 'ALTER ROLE arcavin_gateway LOGIN'
+}
 owner_code() {
  local code_file="owner-$(openssl rand -hex 12).code"
  dc run --rm --no-deps admin arcavin-admin owner-code "/access/$code_file"
  mv "$SITE/access/$code_file" "$SITE/access/owner.code"
 }
 case ${1:-} in
+ contain-owner)
+ [[ ${2:-} =~ ^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$ ]] || exit 2
+ running=$(dc --profile '*' ps --services --status running)
+ [[ $running == database ]] || { echo 'Keep only the database running during containment.' >&2; exit 1; }
+ sql -c "SET arcavin.incident_owner='$2'" -f - < ops/homelab/contain-owner.sql
+ echo 'Owner contained. Keep ingress closed and issue a fresh owner code.'
+ ;;
  owner-code) owner_code ;;
  prepare)
  mkdir -p .local
  mkdir "$SITE"
  mkdir "$SITE"/{access,tls,gateway,script-ipc}
- for f in database app migrator; do openssl rand -hex 32 > "$SITE/$f"; done
+ openssl rand 32 > "$SITE/mfa.key"
+ for f in database app migrator gateway-password; do openssl rand -hex 32 > "$SITE/$f"; done
  # The database container changes UID during initialization. Parent directory stays 0700.
  chmod 444 "$SITE/database"
+ ;;
+ prepare-gateway)
+ # One-time upgrade on a previously initialized site. Never reset an existing role.
+ [[ -f $SITE/app && ! -e $SITE/gateway-password &&
+    $(sql -c "SELECT count(*) FROM pg_roles WHERE rolname='arcavin_gateway'") == 0 ]]
+ gateway=$(openssl rand -hex 32)
+ [[ $gateway =~ ^[0-9a-f]{64}$ ]]
+ (set -C; printf '%s\n' "$gateway" > "$SITE/gateway-password")
+ sql <<SQL
+BEGIN;
+CREATE ROLE arcavin_gateway NOLOGIN NOINHERIT PASSWORD '$gateway';
+GRANT CONNECT ON DATABASE arcavin TO arcavin_gateway;
+COMMIT;
+SQL
  ;;
  init)
  fresh
@@ -110,5 +147,5 @@ SQL
  ;;
  up) dc up -d --wait database; migrate; dc up -d --wait api worker studio ;;
  compose) shift; dc "$@" ;;
- *) echo 'Expected prepare | init | owner-code | backup FILE | restore FILE | up | compose ...' >&2; exit 2 ;;
+ *) echo 'Expected prepare | prepare-gateway | init | contain-owner UUID | owner-code | backup FILE | restore FILE | up | compose ...' >&2; exit 2 ;;
 esac

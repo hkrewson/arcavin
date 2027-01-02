@@ -265,6 +265,7 @@ export async function checkAccess({
   await request(record, e, 404);
   await request(table, e, 404);
   safe(await request(url, e));
+  await request(table + "/records/export", e, 404);
   const viewLayout = path + "/grid-layouts/view/" + saved.id;
   await request(layout,e,404);
   await request(viewLayout,e,400,"PUT",prefs([layoutColumn(cost)]));

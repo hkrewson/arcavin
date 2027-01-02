@@ -7,6 +7,7 @@ pub use pilot::{publish, recover_destination};
 mod catalog;
 mod foreign_keys;
 mod integer;
+mod reader;
 pub mod snapshot;
 use arcavin_agent_protocol::*;
 use futures_util::TryStreamExt;
@@ -19,6 +20,7 @@ use std::{collections::BTreeMap, path::PathBuf, str::FromStr, time::Duration};
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct SourceConfig {
+    pub reader_policy: Option<reader::ReaderPolicy>,
     pub name: String,
     #[serde(skip)]
     pub network: Option<NetworkSource>,
@@ -76,6 +78,10 @@ impl SourceConfig {
         }) && !self.name.is_empty()
             && self.name.len() <= 120
             && (self.tables.is_empty() != self.schemas.is_empty())
+            && self
+                .reader_policy
+                .as_ref()
+                .is_none_or(reader::ReaderPolicy::valid)
             && catalog::valid_schemas(self)
             && self.tables.len() <= 100
             && self.tables.iter().all(valid_table)
@@ -170,7 +176,26 @@ async fn describe(
     })
 }
 pub async fn execute(config: &SourceConfig, operation: &Operation) -> Output {
+    if config
+        .reader_policy
+        .as_ref()
+        .is_some_and(|p| !p.permits(operation))
+    {
+        return Output::Error {
+            code: ConnectorError::SourceDenied,
+        };
+    }
     match tokio::time::timeout(Duration::from_secs(8), dispatch(config, operation)).await {
+        Ok(Ok(output))
+            if config
+                .reader_policy
+                .as_ref()
+                .is_some_and(|p| !p.output(&output)) =>
+        {
+            Output::Error {
+                code: ConnectorError::ResultTooLarge,
+            }
+        }
         Ok(Ok(output)) => output,
         Ok(Err(code)) => Output::Error { code },
         Err(_) => Output::Error {

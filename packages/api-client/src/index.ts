@@ -2434,3 +2434,15 @@ export const manageRelationship = (
     "POST",
     body,
   );
+
+export type ActiveAccess = components["schemas"]["ActiveAccess"];
+export type Challenge = components["schemas"]["Challenge"];
+export async function studioSignIn(path: "login" | "claim", body: unknown) {
+  const result = await studioRequest<
+    Challenge | components["schemas"]["Handle"]
+  >(path, "session:resume", body);
+  if ("enroll" in result) return result;
+  if (!uuid(result.session_id))
+    throw new ApiError("Invalid session", 0, "invalid_session");
+  return "session:" + result.session_id;
+}

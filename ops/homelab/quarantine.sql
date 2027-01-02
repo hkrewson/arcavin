@@ -41,6 +41,9 @@ DO $$ BEGIN
  END IF;
  IF to_regclass('metadata.accounts') IS NOT NULL THEN
    UPDATE metadata.accounts SET code_hash=NULL,code_until=NULL,password_hash=NULL;
+   IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='metadata' AND table_name='accounts' AND column_name='challenge') THEN
+     UPDATE metadata.accounts SET otp_seed=NULL,otp_step=NULL,passkey=NULL,recovery_hashes='{}',challenge=NULL,challenge_until=NULL;
+   END IF;
    DELETE FROM metadata.login_limits;
  END IF;
 END $$;

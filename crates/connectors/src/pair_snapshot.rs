@@ -9,8 +9,14 @@ impl SourceConfig {
         if !self.valid() {
             return Err(ConnectorError::SourceDenied);
         }
-        let bytes = serde_json::to_vec(&(&self.name, self.connector, &self.tables, &self.schemas))
-            .map_err(|_| ConnectorError::SourceDenied)?;
+        let bytes = serde_json::to_vec(&(
+            &self.name,
+            self.connector,
+            &self.tables,
+            &self.schemas,
+            &self.reader_policy,
+        ))
+        .map_err(|_| ConnectorError::SourceDenied)?;
         Ok(Sha256::digest(bytes).into())
     }
 
@@ -24,10 +30,13 @@ impl SourceConfig {
             || target != plan.target_digest.as_deref()
             || self.pair_policy()? != plan.policy
             || !plan.valid()
-            || plan
-                .members
-                .iter()
-                .any(|m| !catalog::allowed(self, &m.table))
+            || plan.members.iter().any(|m| {
+                !catalog::allowed(self, &m.table)
+                    || self
+                        .reader_policy
+                        .as_ref()
+                        .is_some_and(|p| !p.pair(&m.columns))
+            })
         {
             return Err(ConnectorError::SourceDenied);
         }

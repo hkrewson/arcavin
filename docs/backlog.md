@@ -1,6 +1,26 @@
 # Delivery backlog
 
-See the [roadmap](roadmap.md) for release decisions and [Phase 11](phase-11.md) for current work. All items below are planned. Follow the listed order within each phase unless a dependency or security finding changes priority. Close an item with reproducible evidence, remaining limitations and an updated status. Each phase ends with a review of its roadmap decision.
+See the [roadmap](roadmap.md) for release decisions and [Phase 11](phase-11.md) for current work. [SEC-01](github-actions.md#sec-01-repository-review) and [SEC-02](security-monitoring.md) are complete. [SEC-03A](infrastructure-remediation.md) and [SEC-03B](container-hardening.md) are active. [SEC-04](studio-accounts.md#sec-04-verification) is complete locally, including P13-02 and P13-03. [SEC-05](authorization-verification.md) is complete locally, including P13-01 and P13-05. See the [security tracker](security-tracker.csv) for status and follow-up. Other items below are planned unless marked otherwise. Follow the listed order within each phase unless a dependency or security finding changes priority. Close an item with reproducible evidence, remaining limitations and an updated status. Each phase ends with a review of its roadmap decision.
+
+## Security before public access
+
+[SEC-06](agent-security.md) passed local validation for P12-02, P12-03 and P13-04. [SEC-07](application-validation.md) passed locally on packaged Studio and API images. [SEC-08](incident-response.md) passed local P13-06 incident rehearsals. Open the [security validation dashboard](security-dashboard.html) for stage results and evidence. Update the [CSV tracker](security-tracker.csv) and run `npm run security:dashboard` after each review.
+
+Start with repository controls. Keep public ingress disabled. Track evidence against the [roadmap decision](roadmap.md#security-before-public-access) and reuse matching phase tests. Record each unresolved finding with severity, exposure, owner, review date and disposition.
+
+| ID | Work | Acceptance |
+| --- | --- | --- |
+| SEC-01 | GitHub protections and dependency remediation | Verify Dependabot alerts and security updates, secret scanning and push protection. Review initial alerts, CodeQL and outstanding dependency PRs. Test fixes, record deferred updates and verify affected alerts after merge. |
+| SEC-02 | Continuous vulnerability monitoring | Scan deployed digests daily, including infrastructure images, independently of weekly builds. Check advisory database freshness and CISA KEV. Test notifications for new findings and missed scans. |
+| SEC-03A | Infrastructure remediation | Verify the deployed digests and advisory freshness. Assess Traefik, Arcane MCP, PostgreSQL on both hosts, Arcane manager and agent. Record applicability and ownership. Stage patched versions with rollback, test routes and authentication, confirm database recovery and paired sync, then rescan. Document unresolved exposure and review dates. |
+| SEC-03B | Arcavin container hardening and supply chain | Minimize dependencies in the server, Studio and runner images. Assess remaining package findings for applicability. Scan container and deployment configuration, verify least privilege, sign images and bind inventories and provenance to digests. Demonstrate rejection of untrusted artifacts. |
+| SEC-04 | Authentication, MFA and sessions | Require an authenticator app or passkey for every human account. Test sign-in limits, recovery, expiry, revocation and session cookie protections. |
+| SEC-05 | Authorization and API verification | Use P13-01 and P13-05 to verify denied operations across roles, tokens, records, exports and automation. Test API request limits and restricted data handling. |
+| SEC-06 | Remote agents and script isolation | Verify P12-02, P12-03 and P13-04. Test revocation, destination restrictions, credential separation, script resource limits and isolation with disposable fixtures. |
+| SEC-07 | Isolated application testing | Exercise authenticated and anonymous flows against a disposable release candidate with synthetic data. Record scope, repeatable checks, findings and retest results. |
+| SEC-08 | Security logging and response | Verify redacted audit records and actionable alerts. Rehearse containment, credential rotation and recovery under P13-06. Record response times and ownership. |
+| SEC-09 | Public ingress hardening | Validate TLS, host restrictions, identity gating with MFA, rate limits, headers and origin protection in isolation. Verify database and gateway stay private and rehearse rollback. |
+| SEC-10 | Independent assessment and readiness decision | Obtain independent review against ASVS Level 2. Resolve and independently retest critical and high risks. Record residual risk, scope, hold or proceed decision and rollback owner. Require separate authorization for exposure. |
 
 ## Phase 12
 
@@ -24,12 +44,12 @@ Security and administration. Build on [identity policy](identity-policy.md) and 
 
 | ID | Work | Acceptance |
 | --- | --- | --- |
-| P13-01 | Threat model and access matrix | Trace owner, editor, viewer, service and backup access. Record denied operations and owners for unresolved risks. |
-| P13-02 | Multifactor sign-in and recovery | Test enrollment, challenges, recovery codes, rate limits, lost-device recovery and administrator lockout prevention. |
-| P13-03 | Session and token management | Show active access, expiry and last use. Revoke individual sessions and tokens and verify subsequent requests fail. |
+| P13-01 | Threat model and access matrix (SEC-05 complete locally) | Trace owner, editor, viewer, service and backup access. Record denied operations and owners for unresolved risks. |
+| P13-02 | Multifactor sign-in and recovery (SEC-04 complete locally) | Test enrollment, challenges, recovery codes, rate limits, lost-device recovery and administrator lockout prevention. |
+| P13-03 | Session and token management (SEC-04 complete locally) | Show active access, expiry and last use. Revoke individual sessions and tokens and verify subsequent requests fail. |
 | P13-04 | Secrets and certificate lifecycle | Warn before expiration. Rehearse rotation and revocation. Minimize agent backup contents and verify independent recovery keys and host-side encryption. |
 | P13-04A | Rehearse warehouse access changes | Use the P12-04A test adapter to rotate a connector-local identity, revoke access during a paged read and reject stale results. Check that credentials stay out of Studio, API responses and logs. |
-| P13-05 | Effective permissions and audit | Explain grants and denials across views, exports, interfaces, automations and source administration. Audit changes without exposing secrets or restricted values. |
+| P13-05 | Effective permissions and audit (SEC-05 complete locally) | Explain grants and denials across views, exports, interfaces, automations and source administration. Audit changes without exposing secrets or restricted values. |
 | P13-06 | Incident rehearsal | Simulate a lost agent identity and a compromised owner in isolation. Prove containment, recovery and rejection of stale work. |
 
 ## Phase 14
@@ -80,7 +100,7 @@ Private beta stabilization. Begin with a restricted audience and low-risk data a
 | P17-02 | Exercise real workflows | Track completion, errors, support requests and usability friction across the three applications over a defined pilot period. |
 | P17-03 | Performance and reliability | Measure concurrent editing, reporting, synchronization and recovery under sustained load. Compare against the agreed targets. |
 | P17-04 | Accessibility review | Test critical paths with keyboard, screen reader, zoom and physical phones. Retest defects with affected users. |
-| P17-05 | Independent security review | Review authentication, authorization, connectors, scripts, exports and recovery. Resolve and independently retest critical and high-risk findings before expansion. |
+| P17-05 | Independent security review | Refresh SEC-10 evidence for changes to authentication, authorization, connectors, scripts, exports and recovery. Resolve and independently retest critical and high-risk findings before expansion. |
 | P17-06 | Release decision | Publish evidence, known limits, open issues and rollback instructions. Record an explicit expand, hold or revert decision. |
 
 ## Phase 18

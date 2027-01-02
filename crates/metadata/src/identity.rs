@@ -55,7 +55,9 @@ pub async fn authenticate(pool: &PgPool, token: &str) -> Result<Actor, ServiceEr
     .fetch_optional(pool)
     .await?
     .ok_or(ServiceError::Unauthenticated)?;
-    actor_from(&row)
+    let actor = actor_from(&row)?;
+    sqlx::query("UPDATE metadata.access_tokens SET last_used_at=clock_timestamp() WHERE id=$1 AND (last_used_at IS NULL OR last_used_at<now()-interval '5 minutes') AND revoked_at IS NULL").bind(actor.token_id.0).execute(pool).await?;
+    Ok(actor)
 }
 // Re-check and hold token, identity and membership locks until the protected mutation commits.
 pub async fn locked_actor(
@@ -240,13 +242,18 @@ pub async fn issue_token(
     let expires_at = Utc::now() + Duration::hours(i64::from(input.expires_in_hours));
     sqlx::query("INSERT INTO metadata.access_tokens(id,workspace_id,principal_id,label,token_hash,scopes,table_ids,expires_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8)")
         .bind(id.0).bind(workspace.0).bind(input.principal_id.0).bind(label).bind(token_hash(&secret)).bind(input.scopes.iter().map(|s|s.as_str()).collect::<Vec<_>>())
-        .bind(input.table_ids.map(|ids|ids.into_iter().map(|id|id.0).collect::<Vec<_>>())).bind(expires_at).execute(&mut *tx).await?;
+        .bind(input.table_ids.as_ref().map(|ids|ids.iter().map(|id|id.0).collect::<Vec<_>>())).bind(expires_at).execute(&mut *tx).await?;
     event(
         &mut tx,
         &actor,
         "token.issued",
         id.0,
-        serde_json::json!({"principal_id":input.principal_id,"scopes":input.scopes}),
+        serde_json::json!({
+            "principal_id": input.principal_id,
+            "scopes": input.scopes,
+            "table_ids": input.table_ids,
+            "expires_at": expires_at
+        }),
     )
     .await?;
     tx.commit().await?;

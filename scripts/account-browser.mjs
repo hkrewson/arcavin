@@ -5,7 +5,7 @@ import { chromium, expect } from "@playwright/test";
 import { createServer } from "vite";
 import { resolve } from "node:path";
 import { randomUUID, randomBytes } from "node:crypto";
-export async function browserChecks(base, code) {
+export async function browserChecks(base, code, otp) {
   const server = await createServer({
     root: resolve("apps/web"),
     server: {
@@ -27,7 +27,19 @@ export async function browserChecks(base, code) {
       page.getByRole("button", { name, exact: true }).first().click();
     const fill = (name, value) =>
       page.getByLabel(name, { exact: true }).first().fill(value);
-    await page.goto("http://127.0.0.1:5182");
+    const cdp = await context.newCDPSession(page);
+    await cdp.send("WebAuthn.enable");
+    await cdp.send("WebAuthn.addVirtualAuthenticator", {
+      options: {
+        protocol: "ctap2",
+        transport: "internal",
+        hasResidentKey: true,
+        hasUserVerification: true,
+        isUserVerified: true,
+        automaticPresenceSimulation: true,
+      },
+    });
+    await page.goto("http://localhost:5182");
     await button("Set up or recover");
     await fill("One-time code", code);
     await fill("Username", "alex");
@@ -35,8 +47,12 @@ export async function browserChecks(base, code) {
     await fill("New password", pw);
     await fill("Confirm password", pw);
     await button("Set password");
+    await page.getByLabel("I saved my recovery codes").check();
+    await button("Create passkey");
     await page.getByRole("button", { name: /user menu$/ }).click();
     await button("Profile");
+    await page.getByText("Sessions and API tokens", { exact: true }).click();
+    await expect(page.getByText(/this browser\)/)).toBeVisible();
     await button("Edit name");
     await fill("Display name", "Alex Smith");
     await button("Save name");
@@ -172,6 +188,7 @@ export async function browserChecks(base, code) {
     await fill("Username", "alex");
     await fill("Password", pw);
     await button("Sign in to Studio");
+    await button("Use passkey");
     await button("Settings");
     await button("People");
     await expect(page.getByText("People & permissions")).toBeVisible();
@@ -187,6 +204,9 @@ export async function browserChecks(base, code) {
     await fill("New password", memberPassword);
     await fill("Confirm password", memberPassword);
     await button("Set password");
+    await page.getByLabel("I saved my recovery codes").check();
+    await fill("Authenticator code", otp(await page.locator(".factor code").innerText()));
+    await page.getByLabel("Authenticator code").press("Enter");
     await page.getByRole("button", { name: /user menu$/ }).click();
     await expect(
       page.getByRole("button", { name: "Sign out" }).first(),

@@ -104,6 +104,10 @@ pub(super) fn load(
             }
         }
         let mut source = SourceConfig {
+            reader_policy: fields
+                .remove("READER_POLICY")
+                .map(|v| serde_json::from_str(&v).map_err(|_| INVALID))
+                .transpose()?,
             schemas,
             name: alias.clone(),
             connector,

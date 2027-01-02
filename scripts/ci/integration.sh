@@ -16,6 +16,11 @@ case "$1" in
     npm run test:brand -- --docker
     npm run test:migrations
     npm run test:accounts:browser
+    npm run test:authorization
+    npm run test:agent-security
+    npm run test:incident
+    ARCAVIN_IMAGE=arcavin-server:ci STUDIO_IMAGE=arcavin-studio:ci SCRIPT_IMAGE=arcavin-script-runner:ci npm run test:application
+    python3 scripts/security-dashboard.py --check
     npm run test:acl
     npm run test:phase-six
     npm run test:phase-six:browser
@@ -39,6 +44,9 @@ case "$1" in
     npm run test:sync:schedule-health
     npm run test:sync:accessibility ;;
   pairs)
+    npm run test:agents
+    npm run test:sync:postgres
+    npm run test:connectors
     npm run test:sync:mixed-reports
     npm run test:sync:pair-reports
     npm run test:sync:pairs

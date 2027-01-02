@@ -24,12 +24,20 @@ The same workflow publishes the tested archives using the new tag. If publicatio
 
 ## Checks and evidence
 
+The workspace integration job runs [SEC-07](application-validation.md) against the packaged images. Review the image IDs and browser result in the integration log. The same job runs [SEC-08](incident-response.md) owner and agent drills and checks the offline operator commands using a local logger fixture.
+
 - Rust formatting, Clippy with warnings denied, workspace tests, API contract drift, TypeScript, Studio production build, browser tests, CSV, themes, accessibility, performance and Python operator tests run on ordinary changes.
 - Actionlint and ShellCheck check the workflow and CI scripts. Gitleaks scans the checked-out history with redaction. Trivy checks locked Cargo and npm dependencies including development dependencies. Both npm lockfiles also receive an npm audit. High or critical dependency findings fail the check.
 - The image job builds the server, Studio and isolated script runner. It saves each image once, scans the saved archive and generates a CycloneDX software bill of materials. The [image policy](../scripts/ci/image-policy.mjs) blocks every critical finding and every high finding with a published fix. Unfixed highs remain visible in the job summary and JSON reports. Counts are per affected package and can include the same advisory in multiple packages. Scanner failures or missing operating system inventories also block publication.
 - Image reports and inventories are kept for 14 days. The tested archives are kept for two days. Integration and publication download the same artifact by ID and verify SHA-256 checksums before loading. Rerun the full workflow if the archives have expired.
 - The recovery exercise covers crash recovery, encrypted restore, isolated scripts and remote import. Three [integration suites](../scripts/ci/integration.sh) cover workspace behavior, scheduled synchronization and paired refreshes. Run this script only on a disposable runner because it assigns development image tags and exercises a database outage.
 - [Dependabot](../.github/dependabot.yml) checks for updates weekly. Review changes to the pinned tool URLs and archive checksums in [tool.sh](../scripts/ci/tool.sh) together.
+
+## SEC-01 repository review
+
+On 2027-01-01, the maintainer account enabled Dependabot alerts, automatic security updates, secret scanning and push protection for `hkrewson/arcavin`. Read-back confirmed all four settings and security updates were unpaused. Weekly version updates remain separate. Automatic security updates create proposals for review. No automatic merging was enabled.
+
+At `9688163`, the open alert lists for Dependabot, secret scanning and CodeQL were empty. GitHub did not provide historical secret scan completion status. Gitleaks 8.30.1 found no leaks across all 17 commits in the local refs. This is a point-in-time check. Image findings remain tracked separately under SEC-02 and SEC-03B.
 
 ## Image names
 

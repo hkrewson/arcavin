@@ -100,6 +100,7 @@ export function fixtures(tag, root, docker) {
     writeFileSync(root + "/agent/publisher.secret", writerPassword, {
       mode: 0o600,
     });
+    writeFileSync(root + "/agent/invalid.secret", randomUUID(), { mode: 0o600 });
     const target = {
       alias: "catalog",
       host: pgHost,
@@ -172,7 +173,7 @@ export function fixtures(tag, root, docker) {
         {
           ...target,
           alias: "bad-login",
-          password_file: "/agent/reader.secret",
+          password_file: "/agent/invalid.secret",
         },
       ]),
     );
@@ -199,6 +200,8 @@ export function fixtures(tag, root, docker) {
       "MYSQL_ROOT_PASSWORD=" + secret,
       "-v",
       dir + ":/fixture:ro",
+      "--tmpfs",
+      "/var/lib/mysql:rw,nosuid,nodev,size=768m",
       "mysql:8.4",
       "--ssl-ca=/fixture/ca.crt",
       "--ssl-cert=/fixture/mysql.crt",
@@ -380,7 +383,7 @@ export function fixtures(tag, root, docker) {
             db,
           "--entrypoint",
           "/usr/local/bin/arcavin-worker",
-          "arcavin-dev-api",
+          process.env.ARCAVIN_TEST_IMAGE ?? "arcavin-dev-api",
           "--automation-once",
         ),
       targetSql: (query) =>
@@ -559,7 +562,7 @@ export function fixtures(tag, root, docker) {
             db,
           "--entrypoint",
           "/usr/local/bin/arcavin-worker",
-          "arcavin-dev-api",
+          process.env.ARCAVIN_TEST_IMAGE ?? "arcavin-dev-api",
           "--sync-once",
         );
       };

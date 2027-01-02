@@ -39,6 +39,18 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
         .max_connections(5)
         .acquire_timeout(Duration::from_secs(2))
         .connect_lazy(&env::var("DATABASE_URL")?)?;
+    let restricted: bool = sqlx::query_scalar(
+        "SELECT current_user='arcavin_gateway'
+      AND NOT pg_has_role(current_user,'arcavin_app','MEMBER')
+      AND NOT pg_has_role(current_user,'arcavin_migrator','MEMBER')
+      AND NOT has_any_column_privilege(current_user,'metadata.accounts','SELECT,INSERT,UPDATE')
+      AND NOT has_column_privilege(current_user,'metadata.access_tokens','token_hash','SELECT')",
+    )
+    .fetch_one(&pool)
+    .await?;
+    if !restricted {
+        return Err("Restricted gateway identity required".into());
+    }
     let app = arcavin_api::agent_router(pool);
     let listener = tokio::net::TcpListener::bind(
         env::var("ARCAVIN_AGENT_BIND").unwrap_or_else(|_| "127.0.0.1:8443".into()),

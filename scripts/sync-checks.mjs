@@ -5,7 +5,7 @@ import {randomUUID,randomBytes,createHash} from 'node:crypto';
 import {mkdirSync,writeFileSync} from 'node:fs';
 export async function syncChecks({checkTransfer,request,sql,docker,db,owner,ws,view,edit,sourceId,sourceSql,sourceDb,enqueue,result,base}){
  const root=`/workspaces/${ws}`, key='00000000-0000-4000-8000-000000000001';
- const tick=()=>docker('run','--rm','--network','arcavin-dev_default','-e',`DATABASE_URL=postgres://arcavin_app:local-app-only@database:5432/${db}`,'--entrypoint','/usr/local/bin/arcavin-worker','arcavin-dev-api','--sync-once');
+ const tick=()=>docker('run','--rm','--network','arcavin-dev_default','-e',`DATABASE_URL=postgres://arcavin_app:local-app-only@database:5432/${db}`,'--entrypoint','/usr/local/bin/arcavin-worker',process.env.ARCAVIN_TEST_IMAGE ?? 'arcavin-dev-api','--sync-once');
  const tableRef={schema:'public',table:'inventory'};
  // Hold a writer lock until extraction is waiting on its SELECT. The snapshot was
  // already established by the agent's role/catalog reads; it must see pre-commit data.
@@ -42,7 +42,7 @@ export async function syncChecks({checkTransfer,request,sql,docker,db,owner,ws,v
  let run=await start();await request(path+'/sync',owner,409,'POST',{request_id:randomUUID()});
  await until(run,'staged');assert.equal((await records()).records.length,0);assert.equal((await get()).fields.length,0);
  // Every tick uses a new process: the staged snapshot must survive process exit/restart.
- await Promise.all([1,2].map(()=>promisify(execFile)('docker',['run','--rm','--network','arcavin-dev_default','-e',`DATABASE_URL=postgres://arcavin_app:local-app-only@database:5432/${db}`,'--entrypoint','/usr/local/bin/arcavin-worker','arcavin-dev-api','--sync-once'])));
+ await Promise.all([1,2].map(()=>promisify(execFile)('docker',['run','--rm','--network','arcavin-dev_default','-e',`DATABASE_URL=postgres://arcavin_app:local-app-only@database:5432/${db}`,'--entrypoint','/usr/local/bin/arcavin-worker',process.env.ARCAVIN_TEST_IMAGE ?? 'arcavin-dev-api','--sync-once'])));
  await until(run,'published');assert.equal(sql(`SELECT count(*) FROM metadata.audit_events WHERE event_type='table.sync_published' AND data->>'run_id'='${run.id}'`),'1');table=await get();let rows=(await records()).records;
  assert.equal(rows.length,3);assert.equal(table.fields.length,3);assert(rows.every(r=>r.source.present));
  const initial=await quality();assert.deepEqual([initial.published_run_id,initial.present,initial.retained,initial.missing_keys,initial.duplicate_keys],[run.id,3,0,0,0]);

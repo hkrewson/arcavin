@@ -47,7 +47,12 @@ services:
   api:
     <<: *runtime
     command: [arcavin-server]
+    volumes:
+      - ${SITE}/app:/password:ro
+      - ${SITE}/mfa.key:/mfa.key:ro
     environment:
+      ARCAVIN_MFA_KEY_FILE: /mfa.key
+      ARCAVIN_STUDIO_ORIGIN: ${ARCAVIN_STUDIO_ORIGIN:-https://localhost:9443}
       ARCAVIN_BIND: "0.0.0.0:8080"
       ARCAVIN_MIRROR_PAIRS: ${ARCAVIN_MIRROR_PAIRS:-false}
       ARCAVIN_PAIR_SNAPSHOTS: ${ARCAVIN_PAIR_SNAPSHOTS:-false}
@@ -130,7 +135,7 @@ services:
       ARCAVIN_TLS_KEY_FILE: /tls/server.key
       ARCAVIN_CLIENT_CA_FILE: /tls/ca.crt
     volumes:
-      - ${SITE}/app:/password:ro
+      - ${SITE}/gateway-password:/password:ro
       - ${SITE}/gateway:/tls:ro
   studio:
     <<: *runtime

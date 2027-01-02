@@ -1,9 +1,15 @@
 import { fixtureFetch, fixtureId, readCredential } from "./fixture-io.mjs";
 // Provisions only the local synthetic source. Owner credentials never leave localhost.
 import { execFileSync } from "node:child_process";
-import { existsSync, writeFileSync, constants } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, constants } from "node:fs";
 import { resolve } from "node:path";
 import { createPki, fingerprint, writeAgentConfig } from "./agent-pki.mjs";
+for (const file of ["dev-gateway.sql", "gateway.sql"]) {
+  execFileSync("docker", [
+    "compose", "exec", "-T", "database", "psql", "-X", "-U",
+    "arcavin_bootstrap", "-d", "arcavin", "-v", "ON_ERROR_STOP=1",
+  ], { input: readFileSync("ops/postgres/" + file) });
+}
 const root = resolve(".local/agents"),
   base = `http://127.0.0.1:${process.env.ARCAVIN_API_PORT || 8080}`;
 const owner = readCredential(".local/owner.token");

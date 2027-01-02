@@ -1,6 +1,8 @@
+mod factor;
 use crate::identity::{new_secret, token_hash};
 use crate::*;
 use argon2::{Argon2, PasswordHash, PasswordHasher, PasswordVerifier};
+pub use factor::{Challenge, Proof, SignIn};
 use serde::{Deserialize, Serialize};
 use std::path::Path;
 use utoipa::ToSchema;
@@ -103,12 +105,14 @@ pub async fn owner_code(pool: &PgPool, path: &Path) -> ResultOf<()> {
 #[derive(Deserialize, ToSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Login {
+    proof: Option<Proof>,
     username: String,
     password: String,
 }
 #[derive(Deserialize, ToSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Claim {
+    proof: Option<Proof>,
     username: String,
     password: String,
     code: String,
@@ -140,7 +144,7 @@ async fn session(mut tx: Tx<'_>, id: Uuid, action: &str) -> ResultOf<Session> {
     tx.commit().await?;
     Ok(Session { secret, id: token })
 }
-pub async fn login(pool: &PgPool, input: Login) -> ResultOf<Session> {
+pub async fn login(pool: &PgPool, input: Login) -> ResultOf<SignIn> {
     ready(pool).await?;
     let name = username(&input.username).map_err(|_| ServiceError::Unauthenticated)?;
     limit(pool, &name).await?;
@@ -159,13 +163,17 @@ pub async fn login(pool: &PgPool, input: Login) -> ResultOf<Session> {
         .ok_or(ServiceError::Unauthenticated)?;
     let mut tx = pool.begin().await?;
     sqlx::query("SELECT principal_id FROM metadata.accounts WHERE principal_id=$1 AND password_hash=$2 FOR UPDATE").bind(id).bind(hash).fetch_optional(&mut *tx).await?.ok_or(ServiceError::Unauthenticated)?;
+    if let Some(c) = factor::verify(&mut tx, id, &name, None, input.proof).await? {
+        tx.commit().await?;
+        return Ok(SignIn::Pending(c));
+    }
     sqlx::query("UPDATE metadata.login_limits SET attempts=0 WHERE bucket=$1")
         .bind(&token_hash(&name)[..4])
         .execute(&mut *tx)
         .await?;
-    session(tx, id, "account.login").await
+    session(tx, id, "account.login").await.map(SignIn::Complete)
 }
-pub async fn claim(pool: &PgPool, input: Claim) -> ResultOf<Session> {
+pub async fn claim(pool: &PgPool, input: Claim) -> ResultOf<SignIn> {
     ready(pool).await?;
     let name = username(&input.username)?;
     if !strong(&input.password) {
@@ -179,8 +187,18 @@ pub async fn claim(pool: &PgPool, input: Claim) -> ResultOf<Session> {
     .fetch_optional(pool)
     .await?
     .ok_or(ServiceError::Unauthenticated)?;
-    let encoded = work(move || encode(&input.password)).await?;
+    limit(pool, &hash).await?;
+    let encoded = if input.proof.is_some() {
+        Some(work(move || encode(&input.password)).await?)
+    } else {
+        None
+    };
     let mut tx = pool.begin().await?;
+    sqlx::query("SELECT principal_id FROM metadata.accounts WHERE principal_id=$1 AND code_hash=$2 AND code_until>clock_timestamp() AND (username IS NULL OR username=$3) FOR UPDATE").bind(id).bind(&hash).bind(&name).fetch_optional(&mut *tx).await?.ok_or(ServiceError::Unauthenticated)?;
+    if let Some(c) = factor::verify(&mut tx, id, &name, Some(hash.clone()), input.proof).await? {
+        tx.commit().await?;
+        return Ok(SignIn::Pending(c));
+    }
     sqlx::query("UPDATE metadata.accounts SET username=$1,password_hash=$2,code_hash=NULL,code_until=NULL WHERE principal_id=$3 AND code_hash=$4 AND code_until>clock_timestamp() AND (username IS NULL OR username=$1) RETURNING principal_id").bind(&name).bind(encoded).bind(id).bind(hash).fetch_optional(&mut *tx).await?.ok_or(ServiceError::Unauthenticated)?;
     sqlx::query("UPDATE metadata.principals SET display_name=$1 WHERE id=$2")
         .bind(name)
@@ -188,7 +206,9 @@ pub async fn claim(pool: &PgPool, input: Claim) -> ResultOf<Session> {
         .execute(&mut *tx)
         .await?;
     revoke(&mut tx, id).await?;
-    session(tx, id, "account.claimed").await
+    session(tx, id, "account.claimed")
+        .await
+        .map(SignIn::Complete)
 }
 
 #[derive(Deserialize, ToSchema)]
@@ -263,7 +283,7 @@ pub async fn change(pool: &PgPool, a: &Actor, input: ChangePassword) -> ResultOf
     })
     .await?;
     let mut tx = pool.begin().await?;
-    sqlx::query("UPDATE metadata.accounts SET password_hash=$1,code_hash=NULL,code_until=NULL WHERE principal_id=$2 AND password_hash=$3 RETURNING principal_id").bind(new).bind(id).bind(old).fetch_optional(&mut *tx).await?.ok_or(ServiceError::Unauthenticated)?;
+    sqlx::query("UPDATE metadata.accounts SET password_hash=$1,challenge=NULL,challenge_until=NULL,code_hash=NULL,code_until=NULL WHERE principal_id=$2 AND password_hash=$3 RETURNING principal_id").bind(new).bind(id).bind(old).fetch_optional(&mut *tx).await?.ok_or(ServiceError::Unauthenticated)?;
     locked_actor(&mut tx, a).await?;
     revoke(&mut tx, id).await?;
     session(tx, id, "account.password_changed").await
@@ -416,4 +436,48 @@ mod tests {
         assert!(!matches_password("invalid", &hash));
         assert!(strong(value));
     }
+}
+
+#[derive(Serialize, ToSchema, sqlx::FromRow)]
+pub struct ActiveAccess {
+    pub id: Uuid,
+    pub label: String,
+    pub person: String,
+    pub browser: bool,
+    pub current: bool,
+    pub created_at: chrono::DateTime<chrono::Utc>,
+    pub expires_at: chrono::DateTime<chrono::Utc>,
+    pub last_used_at: Option<chrono::DateTime<chrono::Utc>>,
+}
+#[derive(Deserialize, ToSchema)]
+#[serde(deny_unknown_fields)]
+pub struct RevokeAccess {
+    id: Uuid,
+}
+
+pub async fn active_access(pool: &PgPool, a: &Actor) -> ResultOf<Vec<ActiveAccess>> {
+    let mut tx = pool.begin().await?;
+    let actor = locked_actor(&mut tx, a).await?;
+    let rows=sqlx::query_as("SELECT t.id,t.label,p.display_name AS person,t.session_seen IS NOT NULL AS browser,t.id=$4 AS current,t.created_at,
+ least(t.expires_at,t.session_seen+interval '12 hours') AS expires_at,coalesce(t.session_seen,t.last_used_at) AS last_used_at
+ FROM metadata.access_tokens t JOIN metadata.principals p ON t.principal_id=p.id
+ WHERE t.workspace_id=$1 AND (t.principal_id=$2 OR $3) AND t.revoked_at IS NULL AND NOT p.disabled AND t.schedule_table IS NULL AND t.expires_at>clock_timestamp() AND (t.session_seen IS NULL OR t.session_seen>clock_timestamp()-interval '12 hours')
+ ORDER BY t.created_at DESC").bind(actor.workspace_id.0).bind(actor.principal_id.0).bind(actor.role==Role::Owner).bind(actor.token_id.0).fetch_all(&mut *tx).await?;
+    tx.commit().await?;
+    Ok(rows)
+}
+pub async fn end_access(pool: &PgPool, a: &Actor, input: RevokeAccess) -> ResultOf<()> {
+    let mut tx = pool.begin().await?;
+    let actor = locked_actor(&mut tx, a).await?;
+    sqlx::query("UPDATE metadata.access_tokens SET revoked_at=clock_timestamp() WHERE workspace_id=$1 AND (principal_id=$2 OR $3) AND id=$4 AND id<>$5 AND schedule_table IS NULL AND revoked_at IS NULL AND expires_at>clock_timestamp() RETURNING id").bind(actor.workspace_id.0).bind(actor.principal_id.0).bind(actor.role==Role::Owner).bind(input.id).bind(actor.token_id.0).fetch_optional(&mut *tx).await?.ok_or(ServiceError::Forbidden)?;
+    event(
+        &mut tx,
+        &actor,
+        "account.access_revoked",
+        input.id,
+        serde_json::json!({}),
+    )
+    .await?;
+    tx.commit().await?;
+    Ok(())
 }

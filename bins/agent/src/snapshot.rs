@@ -108,7 +108,7 @@ pub async fn execute(
     let Message::Open { plan } = &open.message else {
         return;
     };
-    let capture = match source {
+    let capture = match source.filter(|s| s.permits_transfer(&task)) {
         Some(source) => {
             let Ok(known) = checkpoint(client, url, open, plan).await else {
                 return;

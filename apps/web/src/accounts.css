@@ -345,3 +345,32 @@
   font-size: var(--small);
   color: var(--accent);
 }
+
+.factor pre,
+.factor code {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  user-select: all;
+}
+.factor label {
+  display: block;
+  margin: 14px 0;
+}
+.access-panel .factor input[type="checkbox"] {
+  width: auto;
+  min-height: auto;
+}
+.access-list {
+  list-style: none;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.access-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--small);
+  line-height: 1.6;
+}

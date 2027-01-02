@@ -21,3 +21,14 @@ arcavin-policy = { path = "../policy" }
 
 [lints]
 workspace = true
+
+[dependencies.webauthn-rs]
+version = "=0.6.3"
+default-features = false
+features = ["danger-allow-state-serialisation"]
+
+[dependencies.totp-rs]
+version = "=6.0.0"
+
+[dependencies.ring]
+version = "=0.17.14"

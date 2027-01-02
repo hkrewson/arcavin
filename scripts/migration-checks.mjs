@@ -107,7 +107,9 @@ export function upgradeChecks(sql, admin) {
     WHERE interval_minutes IS NOT NULL`);
   assert.equal(sql("SELECT count(*)>0 FROM metadata.mirrors WHERE schedule_transfer='large'"), "t");
   const alpha79 = () => sql(`SELECT md5(string_agg(
-    ((to_jsonb(m)-'pair_id')::text || to_jsonb(t)::text),',' ORDER BY m.table_id))
+    ((to_jsonb(m)-'pair_id')::text ||
+      (CASE WHEN t.session_seen IS NULL THEN to_jsonb(t)-'last_used_at'
+       ELSE to_jsonb(t)-'last_used_at'-'revoked_at' END)::text),',' ORDER BY m.table_id))
     FROM metadata.mirrors m JOIN metadata.access_tokens t ON t.id=m.token_id`);
   const original = alpha79();
   sql("ALTER TABLE metadata.agents ADD COLUMN pair_offer_at boolean");
@@ -130,6 +132,7 @@ export function upgradeChecks(sql, admin) {
   admin("migrate");
   admin("migrate");
   assert.equal(clock(), saved);
+  assert.equal(sql("SELECT count(*)>0 AND bool_and(revoked_at IS NOT NULL AND last_used_at IS NULL) FROM metadata.access_tokens WHERE session_seen IS NOT NULL"), "t");
   assert.equal(sql("SELECT capture_mode FROM metadata.mirror_pairs"), "separate");
   assert.equal(sql("SELECT bool_and(pair_offer_at IS NULL AND cardinality(pair_snapshot_v1)=0) FROM metadata.agents"),"t");
   assert.equal(alpha79(), original);
@@ -160,15 +163,25 @@ export function upgradeChecks(sql, admin) {
   assert(recovery && !/ALTER ROLE|COMMIT;/i.test(quarantine));
   sql(`INSERT INTO metadata.pair_snapshot_leases(pair_id,attempt,binding,expires_at)
     VALUES('${ws}',gen_random_uuid(),decode(repeat('ab',32),'hex'),now()+interval '20 seconds')`);
+  sql(`INSERT INTO metadata.accounts(principal_id,username,password_hash,code_hash,code_until,otp_seed,otp_step,recovery_hashes,challenge,challenge_until)
+    VALUES('${ws}','fixture','placeholder','fixture',now(),decode('abcd','hex'),1,ARRAY['fixture'],'{}',now())`);
+  assert.equal(sql("SELECT EXISTS(SELECT FROM metadata.access_tokens WHERE revoked_at IS NULL)"), "t");
   sql(`${quarantine}
     DO $$ BEGIN
       IF EXISTS(SELECT FROM metadata.pair_snapshot_leases) THEN
         RAISE EXCEPTION 'Restore retained a snapshot lease';
       END IF;
+      IF EXISTS(SELECT FROM metadata.access_tokens WHERE revoked_at IS NULL) OR
+         EXISTS(SELECT FROM metadata.accounts WHERE password_hash IS NOT NULL
+           OR code_hash IS NOT NULL OR code_until IS NOT NULL OR otp_seed IS NOT NULL
+           OR otp_step IS NOT NULL OR passkey IS NOT NULL OR cardinality(recovery_hashes)>0
+           OR challenge IS NOT NULL OR challenge_until IS NOT NULL) THEN
+        RAISE EXCEPTION 'Restore retained account or token access';
+      END IF;
     END $$;
     ROLLBACK;`);
   assert.equal(sql("SELECT count(*) FROM metadata.pair_snapshot_leases"), "1");
-  console.log("Restore quarantine cleared the outstanding shared snapshot lease.");
+  console.log("Restore quarantine cleared account credentials, tokens and the shared snapshot lease.");
   console.log(
     "Schedule migration eligibility, populated v2 upgrade, failed v3 rollback, connector capability upgrade, backfill and repeat migration passed.",
   );

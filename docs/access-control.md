@@ -26,6 +26,10 @@ A [saved view](saved-views.md) starts with all rows and only the selected column
 - Fields inherit table or view access by default. **A new field on a shared table is shared immediately.** Use a saved view for explicit selection. A formula is hidden if any input in its dependency chain is hidden. A restricted record cannot be deleted.
 - Owners retain administrative access. Viewers cannot write. Token scopes and table limits still apply. Formula and source-owned fields remain read-only. Access changes are audited. Open clients refresh periodically. Previously received data cannot be recalled.
 
+## Why a table is read-only
+
+Studio shows whether the viewer role, the current token or the table grant prevents editing. A writable table can still contain protected fields. Personal field rules apply to human members. Review service table grants whenever you add sensitive fields. See the [access matrix](authorization-verification.md) for exports, published interfaces and background work.
+
 ## API and rollout
 
 Under `/api/v1/workspaces/{workspace}`, an owner with full scopes can read the directory with `GET /acl` and submit one change with `POST /acl`. For a rule, send exactly one of `principal_id` and `group_id`, the `table_id`, and optionally a `field_id` or `view_id`. Levels are 0 for deny, 1 for read, 2 for edit and null to remove the rule. For example, substitute the IDs of a group and a table to grant read access.
