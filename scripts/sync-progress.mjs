@@ -125,7 +125,10 @@ export async function progressChecks(context) {
       } else await summary.click();
       return p;
     }
-    const [page, other] = await Promise.all([login(), login(accessibility)]);
+    // Finish the cold Vite load before opening the second isolated context.
+    // Both pages remain open for the concurrent edit and conflict checks.
+    const page = await login();
+    const other = await login(accessibility);
     if (schedule) {
       const { scheduleStudio } = await import("./schedule-studio.mjs");
       await scheduleStudio(context, { page, other, login, button, url });
