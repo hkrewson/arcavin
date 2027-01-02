@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { preview } from "vite";
+import { createServer } from "vite";
 
 // Only used with the isolated identity harness and its disposable workspace.
 export async function checkBoard({
@@ -53,10 +53,10 @@ export async function checkBoard({
     200,
   );
   const row = () => request(url + "/records/" + record.id, owner);
-  const server = await preview({
+  // Scoped token sign-in is available only on the disposable development server.
+  const server = await createServer({
     root: "apps/web",
-    configFile: false,
-    preview: {
+    server: {
       host: "127.0.0.1",
       port: 0,
       strictPort: true,
@@ -65,6 +65,7 @@ export async function checkBoard({
   });
   let browser;
   try {
+    await server.listen();
     browser = await chromium.launch({
       executablePath: process.env.ARCAVIN_CHROMIUM_PATH,
     });
@@ -319,7 +320,7 @@ export async function checkBoard({
       "Whole-view counts, scoped fields, independent pages and last-card moves passed.",
     );
     console.log(
-      "Compiled board passed drag confirmation, scoped move and creation with a hidden filter.",
+      "Board passed drag confirmation, scoped move and creation with a hidden filter.",
     );
     const dated = await request(url, owner);
     const date = dated.fields.find((f) => f.name === "Review date").id;

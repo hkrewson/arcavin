@@ -91,6 +91,7 @@ try {
     verify(policy.includes(directive), "content policy");
   await session(401);
   await page.getByRole("button", { name: "Sign in to Studio" }).waitFor();
+  assert.equal(await page.locator(".token-option").count(), 0, "Packaged Studio must omit token sign-in");
   verify((await menu.count()) === 0, "signed out");
   const cdp = await ctx.newCDPSession(page);
   await cdp.send("WebAuthn.enable");

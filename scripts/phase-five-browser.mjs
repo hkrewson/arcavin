@@ -1,13 +1,13 @@
 import { goToPage } from "./workspace-navigation.mjs";
 import { chromium, expect } from "@playwright/test";
-import { preview } from "vite";
+import { createServer } from "vite";
 
-// Serve the compiled client on loopback and proxy only to the disposable API.
+// Serve the client on loopback and proxy only to the disposable API.
 export async function checkStudio(base, token, revoke) {
-  const server = await preview({
+  // Scoped token sign-in is available only on the disposable development server.
+  const server = await createServer({
     root: "apps/web",
-    configFile: false,
-    preview: {
+    server: {
       host: "127.0.0.1",
       port: 0,
       strictPort: true,
@@ -16,6 +16,7 @@ export async function checkStudio(base, token, revoke) {
   });
   let browser;
   try {
+    await server.listen();
     browser = await chromium.launch({
       executablePath: process.env.ARCAVIN_CHROMIUM_PATH,
     });
@@ -29,6 +30,7 @@ export async function checkStudio(base, token, revoke) {
     await page.getByText("Use an API token", { exact: true }).click();
     await page.getByLabel("Access token").fill(token);
     await button("Connect").click();
+    await page.locator(".signed-in").waitFor();
     await goToPage(page, "Tables");
     const cells = page.locator(".studio-grid td[data-search-cell]");
     await expect(cells.first()).toHaveText("Plot 1");
@@ -87,7 +89,7 @@ export async function checkStudio(base, token, revoke) {
     await expect(cells).toHaveCount(0, { timeout: 15000 });
     await expect(page.locator(".editing")).toHaveCount(0);
     console.log(
-      "Compiled Studio passed paste preview, grouped undo, keyboard and touch ranges, last-page navigation and live revocation during editing.",
+      "Studio passed paste preview, grouped undo, keyboard and touch ranges, last-page navigation and live revocation during editing.",
     );
   } finally {
     await browser?.close();
