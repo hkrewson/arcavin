@@ -111,7 +111,11 @@ for _ in {1..15}; do
  [[ $(sql -c "SELECT count(*) FROM metadata.automation_runs WHERE state='queued'") == 0 ]] && break
  sleep 1
 done
-[[ $(sql -c "SELECT count(*) FROM metadata.automation_runs WHERE script_dry_run AND script_message='1'") == 1 ]]
+if [[ $(sql -c "SELECT count(*) FROM metadata.automation_runs WHERE script_dry_run AND script_message='1'") != 1 ]]; then
+  sql -c "SELECT state, reason, script_dry_run FROM metadata.automation_runs WHERE automation_id IN (SELECT id FROM metadata.automations WHERE name='Script check')"
+  echo 'Isolated script did not return the expected record count.' >&2
+  exit 1
+fi
 [[ $(sql -c "SELECT NOT EXISTS (SELECT FROM metadata.automation_runs r JOIN metadata.automations a ON a.id=r.automation_id
  WHERE a.name IN ('Scheduled check','Notification check') AND (a.enabled OR r.state='queued' OR r.script_message IS NOT NULL OR r.delivery IN ('pending','sending','retry')))
  AND EXISTS (SELECT FROM metadata.automation_runs r JOIN metadata.automations a ON a.id=r.automation_id

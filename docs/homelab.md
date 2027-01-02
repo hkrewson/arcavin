@@ -12,7 +12,7 @@ ops/homelab/build.sh
 "$lab" prepare
 ```
 
-The build installs locked dependencies, checks API contracts and TypeScript, then packages Rust release binaries, the compiled Studio assets and the isolated script runner. Set ARCAVIN_IMAGE, STUDIO_IMAGE and SCRIPT_IMAGE to unique release tags before building and retain those values for every operation. Defaults use local tags. Record the source revision and image IDs with each deployment.
+The build installs locked dependencies, checks API contracts and TypeScript, then packages Rust release binaries, the compiled Studio assets and the isolated script runner. Use unqualified local tags starting with `arcavin-` for source builds. Retain ARCAVIN_IMAGE, STUDIO_IMAGE and SCRIPT_IMAGE across operations. For published images, skip the build and follow the [signed release instructions](container-hardening.md) before running the lab commands. Record the source revision and image IDs with each deployment.
 
 Prepare creates a private directory under `.local/lab-main`, with independent random bootstrap, migration and application passwords. Preserve this directory across updates. PostgreSQL needs to read its bootstrap file after changing UID, so that file is readable inside the private 0700 directory. Keep the directory permissions intact. The runtime containers receive only their own password file. Database URLs are assembled inside the application containers and remain visible to privileged operators.
 
