@@ -1,13 +1,25 @@
 use super::*;
 use ring::aead::{AES_256_GCM, Aad, LessSafeKey, Nonce, UnboundKey};
 use serde_json::{Value, from_value, json};
-use webauthn_rs::prelude::{Passkey, Url, Webauthn, WebauthnBuilder};
+use webauthn_rs::prelude::{
+    Passkey, PublicKeyCredential, RegisterPublicKeyCredential, Url, Webauthn, WebauthnBuilder,
+};
 
 #[derive(Deserialize, ToSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Proof {
     code: Option<String>,
-    credential: Option<Value>,
+    #[schema(value_type = Option<Value>)]
+    credential: Option<Credential>,
+}
+
+// Deserialize once in the size-limited request extractor. The WebAuthn verifier
+// still checks the signed response against the server-held challenge.
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum Credential {
+    Registration(Box<RegisterPublicKeyCredential>),
+    Authentication(Box<PublicKeyCredential>),
 }
 
 #[derive(Serialize, ToSchema)]
@@ -181,26 +193,34 @@ pub(super) async fn verify(
         (None, Some(credential)) => {
             let state = pending.state.ok_or(DENIED)?;
             let rp = relying_party()?;
-            if enroll {
-                passkey = Some(
-                    rp.finish_passkey_registration(
-                        &from_value(credential).map_err(|_| DENIED)?,
-                        &from_value(state).map_err(|_| DENIED)?,
-                    )
-                    .map_err(|_| DENIED)?,
-                );
-            } else {
-                let result = rp
-                    .finish_passkey_authentication(
-                        &from_value(credential).map_err(|_| DENIED)?,
-                        &from_value(state).map_err(|_| DENIED)?,
-                    )
-                    .map_err(|_| DENIED)?;
-                passkey
-                    .as_mut()
-                    .ok_or(DENIED)?
-                    .update_credential(&result)
-                    .ok_or(DENIED)?;
+            match credential {
+                Credential::Registration(input)
+                    if enroll && input.type_ == "public-key" && !input.raw_id.is_empty() =>
+                {
+                    passkey = Some(
+                        rp.finish_passkey_registration(
+                            &input,
+                            &from_value(state).map_err(|_| DENIED)?,
+                        )
+                        .map_err(|_| DENIED)?,
+                    );
+                }
+                Credential::Authentication(input)
+                    if !enroll && input.type_ == "public-key" && !input.raw_id.is_empty() =>
+                {
+                    let result = rp
+                        .finish_passkey_authentication(
+                            &input,
+                            &from_value(state).map_err(|_| DENIED)?,
+                        )
+                        .map_err(|_| DENIED)?;
+                    passkey
+                        .as_mut()
+                        .ok_or(DENIED)?
+                        .update_credential(&result)
+                        .ok_or(DENIED)?;
+                }
+                _ => return Err(DENIED),
             }
         }
         _ => return Err(DENIED),

@@ -274,7 +274,7 @@ export async function accounts({ db, container, base, admin, sql, owner, me, req
   });
   await call("/me", recovered);
   await call("/auth/login", null, login, 202);
-  await call("/auth/login", null, { ...login, proof: { credential: {} } }, 401);
+  await call("/auth/login", null, { ...login, proof: { credential: {} } }, 400);
   sql(
     "UPDATE metadata.login_limits SET attempts=0,until_at=now()+interval '5 minutes'",
   );
